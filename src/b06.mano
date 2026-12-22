@@ -1,0 +1,234 @@
+# Banco 0x06: el sonido, en 0x8000. Tres voces de musica y dos de efectos.
+L 0x8000 v_cuadro  Un cuadro de musica
+L 0x8003 v_empieza  Empezar la musica de 0xEE1B
+L 0x8006 v_calla  Callar
+D 0x8009 0x801E CEROS_06  Ceros
+D 0x8152 0x8167 SIN_USO_PRIORIDAD  Codigo que nadie llama: pide el efecto H si su prioridad L no es menor que la del que suena (0xED03)
+F 0x8152 21
+D 0x801E 0x8152 RAM_SONIDO  Lo que se copia a 0xED00 al encender: fichas a cero, nueve registros, instrumentos y las 12 notas (b02:AF8A copia 0x200)
+F 0x8009 16
+F 0x801E 16
+B 0x8167 ===== UN CUADRO DE MUSICA =====
+L 0x8167 suena  Las tres voces de la musica y las dos de los efectos
+C 0x816A parada
+C 0x8170 no son los efectos
+C 0x8173 al preparar, voz 0
+C 0x8176 la voz 1
+C 0x8194 la voz 3
+C 0x81A2 ahora los efectos
+L 0x81A9 suena_fin  Uno menos en la cuenta
+L 0x81B1 suena_parada  Volumen a cero
+L 0x81B7 calla  Volumen a cero y sin fundido
+C 0x81BE ninguna voz apagada
+L 0x81C2 escribe_psg  E al registro D, si la voz no la tiene tomada un efecto
+C 0x81C8 0: son los efectos
+C 0x81CF marca de efecto de su voz
+C 0x81DA tomada: no se escribe
+L 0x81DC escribe_psg_ya  Al chip
+C 0x81DF el mezclador lleva el bit 7 a 1
+L 0x81E7 escribe_psg_b  Escrito
+B 0x81ED ===== LAS ORDENES DE LAS PARTITURAS =====
+L 0x81ED o_FF  0xFF n: envolvente del PSG, su periodo o su forma
+C 0x81F4 tres bytes por salto
+L 0x81FE sub_FF_0  Salir del bucle en la ultima vuelta
+L 0x8201 sub_FF_1  Envolvente del PSG
+L 0x8204 sub_FF_2  Su periodo y su forma
+L 0x8207 sub_FF_3  Nada
+L 0x820A o_nada  0xF9: liga la nota con la siguiente
+L 0x820B o_F4  0xF4 0: el vibrato entero; 0xF4 n: solo una parte
+C 0x820D n
+L 0x8226 o_F4_a  Seis partes
+C 0x8227 tres bytes por salto
+L 0x8234 sub_F4_1  Quitar el vibrato
+L 0x8237 sub_F4_2  Ponerlo
+L 0x823A sub_F4_3  La espera
+L 0x823D sub_F4_4  La velocidad
+L 0x8240 sub_F4_5  El paso
+L 0x8243 sub_F4_6  La anchura
+L 0x8246 vib_espera  Cuadros antes de empezar
+L 0x824F vib_velocidad  Cuadros por paso
+L 0x8258 vib_paso  Cuanto cambia el periodo en cada paso
+L 0x8269 vib_ancho  Pasos por lado; el primero, la mitad
+L 0x8274 vib_si  Con vibrato
+L 0x8279 vib_no  Sin vibrato
+L 0x827E o_F3  0xF3 n: cuadros antes del final en que suelta la nota
+L 0x8284 o_F2  0xF2: desafinado, y se olvida la nota anterior
+L 0x8293 o_salto  0xFF 0: en la ultima vuelta de un bucle, se sale por aqui
+C 0x8298 apunta a la cuenta
+L 0x82A1 o_salto_a  Es la ultima: a la salida del bucle
+L 0x82A7 o_F5  0xF5: pone la cuenta de un bucle
+C 0x82AF la copia de fabrica
+L 0x82B4 o_F6  0xF6: cierra un bucle
+C 0x82BD vuelve atras
+L 0x82C1 o_F6_a  Acabado: repone la cuenta
+L 0x82CA fundido  Cada ED01 cuadros, un punto menos de volumen
+C 0x82CD sin fundido
+C 0x82DD el volumen
+L 0x82EC fundido_fin  Esta voz ya esta a cero
+C 0x82F4 que voz es
+L 0x82FC fundido_bit  Su bit
+L 0x8300 fundido_todas  Cuando estan todas, se para la musica
+C 0x8307 las seis marcas
+C 0x830A no vuelve a quien llamo
+L 0x831B repone_registros  Al acabar un efecto, los registros de la musica
+C 0x831F nueve, desde el 2
+L 0x8322 repone_reg_a  Uno
+L 0x832B chip_a_cero  Los once registros
+L 0x8330 chip_a_cero_a  Tono
+L 0x833B chip_a_cero_b  Volumen
+C 0x8341 el mezclador: tres tonos y sin ruido
+L 0x835B efectos  Arranca el que se pida y mueve sus dos voces
+C 0x8366 ¿piden uno?
+L 0x837A efectos_b  La segunda voz
+L 0x838A efectos_fin  Ya
+L 0x8393 vibrato  Balancea el periodo de la nota
+C 0x8397 sin vibrato
+C 0x839E la orden que se esta tocando
+C 0x83A0 un silencio no vibra
+C 0x83A3 al empezar la nota
+C 0x83C4 la primera vez, media anchura
+L 0x83CD vibrato_a  La espera
+L 0x83D8 vibrato_b  Cuadros por paso
+C 0x83ED cambia de signo
+L 0x8406 vibrato_c  El paso de ahora
+L 0x840C vibrato_d  Se suma al periodo
+C 0x841F a la octava de la nota
+L 0x842B vibrato_e  Una octava
+L 0x8431 vibrato_f  A sus dos registros
+B 0x843E ===== UNA VOZ =====
+L 0x843E voz  Un cuadro: fundido, duracion, envolvente y, al acabar la nota, la siguiente
+C 0x8445 un cuadro menos
+C 0x844A ¿toca soltarla?
+C 0x8456 no, si la orden que viene la liga
+L 0x845F voz_ligada  Ligada: se queda como esta
+L 0x8463 voz_envolvente  El volumen de este cuadro
+L 0x8473 sin_uso_8473  Nadie llega
+L 0x847C lee_partitura  La nota o la orden siguiente
+L 0x848B lee_ligada  0xF9 o 0xFD: ligada
+L 0x8492 lee_normal  Suelta
+L 0x8496 lee_byte  Un 0 acaba la partitura
+C 0x849A a donde vuelve
+C 0x84A2 si no vuelve, es un efecto y se acabo
+C 0x84B0 la musica se apaga
+C 0x84BF la voz queda libre
+C 0x84D2 y repone los registros
+L 0x84D6 lee_vuelve  El primero de la vuelta
+L 0x84D7 lee_dura  De 0x00 a 0xEF, los cuadros que dura
+C 0x84D8 0xF0 en adelante, una orden
+C 0x84DD el bit 7: silencio
+L 0x84E6 lee_nota  Detras, la nota: octava y nota
+C 0x84EE ligada a otra igual: no cambia nada
+L 0x84F7 lee_nota_a  La nota
+C 0x84FC las 12 notas, en 0xEE1C
+C 0x850A mas el desafinado
+C 0x8517 cada octava es la mitad del periodo
+L 0x8523 lee_octava  Una octava
+L 0x8529 lee_apunta  La musica apunta sus registros, por si un efecto se los quita
+L 0x853E lee_tono  A los dos registros del tono
+L 0x8555 lee_env_psg  Con la envolvente del chip
+C 0x855B volumen 16
+C 0x8568 la forma de la envolvente
+L 0x8570 lee_env  Con la suya: empieza el ataque
+L 0x8587 lee_vibrato  El vibrato, desde el principio
+L 0x8595 lee_volumen  El volumen, apuntado y al chip
+L 0x85AF lee_volumen_a  Al chip
+L 0x85B5 lee_fin  Por donde va
+L 0x85BC lee_silencio  Silencio
+L 0x85CC lee_suelta  Suelta la envolvente
+L 0x85E1 lee_orden  0xF0 a 0xFF: a su rutina, y vuelve a leer
+C 0x85E3 vuelta empujada
+C 0x85EA tres bytes por salto
+L 0x85F4 t_F0  A la orden 0xF0
+L 0x85F7 t_F1  A la orden 0xF1
+L 0x85FA t_F2  A la orden 0xF2
+L 0x85FD t_F3  A la orden 0xF3
+L 0x8600 t_F4  A la orden 0xF4
+L 0x8603 t_F5  A la orden 0xF5
+L 0x8606 t_F6  A la orden 0xF6
+L 0x8609 t_F7  A la orden 0xF7
+L 0x860C t_F8  A la orden 0xF8
+L 0x860F t_F9  A la orden 0xF9
+L 0x8612 t_FA  A la orden 0xFA
+L 0x8615 t_FB  A la orden 0xFB
+L 0x8618 t_FC  A la orden 0xFC
+L 0x861B t_FD  A la orden 0xFD
+L 0x861E t_FE  A la orden 0xFE
+L 0x8621 t_FF  A la orden 0xFF
+L 0x86CE o_F0  0xF0 n: el instrumento n
+L 0x8707 o_F1  0xF1 n: volumen
+L 0x8660 o_F7  0xF7 n: tono y ruido de la voz
+L 0x86A0 o_F8  0xF8 n: el ruido
+L 0x86B1 o_FA  0xFA: seis bytes de envolvente
+L 0x86E2 o_FB  0xFB: un punto mas de volumen
+L 0x86F5 o_FC  0xFC: uno menos
+L 0x864C o_FD  0xFD: duracion, y nota ligada
+L 0x8656 o_FE  0xFE: duracion, sin nota
+L 0x8624 sub_env  Forma de la envolvente del chip, y a usarla
+L 0x8636 sub_env_periodo  Su periodo
+D 0x8644 0x864C SIN_USO_8644  Un registro y su valor al PSG: nadie llega
+L 0x867D o_F7_a  Donde caen sus dos bits en el registro 7
+C 0x8662 bit 0 tono, bit 3 ruido
+C 0x867C apuntado, por si acaba el efecto
+L 0x8687 o_F7_b  Gira la mascara
+L 0x868F o_F7_c  Gira los suyos
+C 0x8695 los dos puertos van aparte
+C 0x86A2 registro 6
+C 0x86AA el de un efecto no se apunta
+C 0x86B5 a su ficha
+C 0x86BD seis bytes
+C 0x86C8 empieza el ataque
+C 0x86D1 los instrumentos, en 0xEDD1
+C 0x86E8 ya esta al maximo
+C 0x86FB ya esta a cero
+C 0x870A en un fundido no se sube el volumen
+L 0x8715 o_F1_a  Sin la envolvente del chip
+L 0x8726 volumen_cero  Los tres registros del volumen
+L 0x872B volumen_cero_a  Uno
+L 0x8732 voz_muda  Su volumen, a cero
+B 0x873E ===== LA ENVOLVENTE =====
+L 0x873E envolvente  Bit 4 ataque, 5 caida, 6 sostenida, 7 en marcha
+L 0x874F env_sube  Hasta 255, y a la caida
+L 0x8760 env_cae  Hasta su nivel
+L 0x8775 env_cae_a  No baja de ahi
+L 0x8776 env_cae_b  Y a sostenerse
+L 0x8786 env_sostiene  Baja despacio
+L 0x8796 env_sostiene_a  Hasta cero
+L 0x87A6 env_suelta  Soltada: baja a su paso
+L 0x87B0 env_suelta_a  Puesto
+L 0x87B3 env_volumen  A = nivel x (volumen + 1) / 256
+L 0x87C3 env_volumen_a  Una suma por punto
+B 0x87C9 ===== EMPEZAR UN EFECTO O UNA MUSICA =====
+L 0x87C9 empieza_efecto  Cuatro bytes por efecto: las partituras de sus dos voces
+C 0x87D8 la primera
+C 0x87EC sin segunda
+L 0x87FB empieza_efecto_a  El mezclador que tenia la musica
+L 0x8806 apaga_voz  La voz de la musica se queda muda
+L 0x880A prepara_voces  Las tres fichas de la musica
+L 0x8829 prepara_voz  A cero, con sus registros y su partitura
+C 0x882F 8, 9 y 10
+C 0x8837 0, 2 y 4
+L 0x8841 voz_a_cero  35 bytes
+L 0x8853 voz_partitura  13 bytes por musica, 4 por voz: donde empieza y a donde vuelve
+C 0x885F 13 x la musica
+C 0x887D a donde vuelve
+C 0x8887 20 para el fundido
+L 0x8896 empieza_musica  Prepara las voces, limpia el chip y a sonar
+D 0x88B1 0x8967 MUSICAS  14 musicas de 13 bytes: tres voces, cada una con su principio y su vuelta, y un 0
+D 0x8967 0x89C3 EFECTOS  23 efectos de 4 bytes: las partituras de sus dos voces (0 si no hay segunda)
+D 0x89C3 0xAFEB PARTITURAS  Las partituras: ordenes 0xF0 a 0xFF, y notas de dos bytes (cuadros, octava y nota)
+F 0x88B1 w6,1
+F 0x8967 w2
+F 0x89C3 16
+D 0xAFEB 0xC000 LIBRE_06  0xFF hasta el final del banco
+F 0xAFEB 16
+C 0x82A7 cuantos bytes atras
+C 0x82AE ahi esta la cuenta
+C 0x82B1 y detras, su copia
+C 0x82C1 la copia de fabrica
+C 0x82C4 repuesta
+C 0x82C5 detras de la orden
+C 0x838A repone los registros
+C 0x85A9 0xEDC4 + la voz
+C 0x85AE fallo: A ya no es el volumen, es 0xED; al acabar un efecto las voces suenan un cuadro a volumen 13
+L 0x81E9 escribe_psg_b_81E9
+L 0x8596 lee_volumen_8596

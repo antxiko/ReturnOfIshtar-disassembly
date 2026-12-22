@@ -1,0 +1,4 @@
+# Banco 0x0D: datos.
+D 0x8000 0xC000 ENEMIGOS_0D  128 dibujos de 16 x 16 a 16 tonos: las clases por debajo de la 0x2C, numeros 0x80 a 0xFF
+F 0x8000 8
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

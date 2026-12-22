@@ -1,0 +1,9 @@
+# Banco 0x0B: datos. En 0x8000 (b00) y en 0x4000 (b01, b02 y b03).
+D 0x8000 0xA780 TITULO  El titulo: casillas de 8 x 8 a 16 colores, solo las que marca b03:B051
+D 0xA780 0xB280 FINAL  22 dibujos de 16 x 16 de la pantalla de fin
+D 0xB280 0xBA80 LETRAS  256 letras de 8 x 8
+D 0xBA80 0xC000 BANDA  11 dibujos de 16 x 16 de la fila del pie
+F 0x8000 4
+F 0xA780 8
+F 0xB280 8
+F 0xBA80 8

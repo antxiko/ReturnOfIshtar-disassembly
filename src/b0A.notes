@@ -1,0 +1,14 @@
+# Banco 0x0A: datos. En 0x8000 (b00) y en 0x4000 (b01 y b07).
+D 0x8000 0x9A80 DIBUJOS_0A  53 dibujos de 16 x 16 (128 bytes): las clases 0x3E a 0x40
+D 0x9A80 0xAA80 SPRITES  512 casillas de 8 x 8 de un color: los sprites de los hechizos, del disparo y del cursor
+D 0xAA80 0xB320 LETREROS  69 letreros de dos lineas de 16 letras: los nombres de las clases 0x00 a 0x41, POISON, PARALYZE y los dos
+D 0xB320 0xB420 PUERTAS  Donde empiezan las puertas de cada piso (128)
+D 0xB420 0xBCE0 PUERTAS_LISTAS  Las puertas: X / 2, Y / 2, clase, X e Y de llegada y piso + 1; un 0xFF acaba
+D 0xBCE0 0xC000 LIBRE_0A  0xFF hasta el final del banco
+F 0x8000 8
+F 0x9A80 8
+F 0xAA80 16
+F 0xB320 w8
+F 0xB420 6
+F 0xBCE0 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

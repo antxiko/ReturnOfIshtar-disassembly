@@ -1,0 +1,5 @@
+# Banco 0x08: datos, en la ventana 0x4000.
+D 0x4000 0x5180 ENTRADA  35 dibujos de 16 x 16: Ki coge la vara en el piso 0; la carga sigue con los de detras
+D 0x5180 0x8000 FIGURAS_1  93 dibujos de 16 x 16: Gil y Ki
+F 0x4000 8
+F 0x5180 8

@@ -1,0 +1,479 @@
+# Banco 0x03: en 0x8000. Datos de los pisos, la presentacion y el menu del principio.
+D 0x8000 0x80A0 FORMAS  Diez dibujos de 4 x 4 casillas: la puerta falsa, las ocho con el color de su cerradura y la que no la tiene
+D 0x80A0 0x81A0 OBJETOS  Donde empiezan los objetos de cada piso (128)
+D 0x81A0 0x8CE2 OBJETOS_LISTAS  Los objetos: X, Y y clase; un 0x80 acaba cada piso
+D 0x8CE2 0x94E2 NOMBRES_PISOS  El nombre de cada piso, 16 letras
+D 0x94E2 0x9CE2 NOMBRES_HECHIZOS  El de cada hechizo, dos lineas de 16 letras
+F 0x8000 4
+F 0x80A0 w8
+F 0x81A0 3
+F 0x8CE2 16
+F 0x94E2 16
+B 0x9CE2 ===== LA PRESENTACION =====
+L 0x9CE2 presenta  namco PRESENTS, y a dar vueltas a las pantallas hasta que se pulse algo
+C 0x9CE2 toda la paleta, a negro
+C 0x9CE3 desde el color 0
+L 0x9CEB presenta_a  Un color
+C 0x9CF4 sin desplazamiento
+C 0x9CFE el logotipo, dos filas de letras con dibujo
+L 0x9D14 presenta_b  Su segunda fila
+L 0x9D2A presenta_c  Y debajo
+D 0x9D2D 0x9D3A T_PRESENTS  "PRESENTS"
+D 0x9D01 0x9D14 T_LOGO1  La mitad de arriba del logotipo de Namco
+D 0x9D17 0x9D2A T_LOGO2  La de abajo
+L 0x9D3A presenta_d  Los colores de verdad, y a verlo
+C 0x9D3E la pagina 3
+C 0x9D45 un rato
+C 0x9D48 siete pasos de color
+L 0x9D4D presenta_e  Los colores 14 y 15 se van apagando
+C 0x9D5E y un rato entre paso y paso
+L 0x9D61 presenta_f  La espera
+C 0x9D70 la linea en que empieza a subir
+L 0x9D76 pantalla_siguiente  Titulo, historia, titulo, reparto, titulo y equipo
+C 0x9D7A seis
+L 0x9D7F pantalla_sig_a  Cual toca
+L 0x9D93 pantalla_titulo  El titulo
+C 0x9D9E hasta que sube 24 filas
+L 0x9DA9 pantalla_historia  La historia, y la demostracion del piso en que se quedo
+C 0x9DB4 85 filas
+C 0x9DC1 la partida, guardada
+C 0x9DC4 con 7 de MP
+C 0x9DCD y 15 de vida
+L 0x9DD5 pantalla_reparto  Los enemigos, y la demostracion del piso 0x34
+C 0x9DE0 77 filas
+C 0x9DEC piso 0x34
+C 0x9DF4 con 5.000 de MP
+C 0x9DFA y 573 de vida
+L 0x9E02 pantalla_equipo  El equipo, y la demostracion del piso 0x4C
+C 0x9E19 piso 0x4C
+C 0x9E21 con 10.000 de MP
+C 0x9E27 y 765 de vida
+L 0x9E2D va_demo  A la demostracion: 0x80 pasos
+L 0x9E3C guarda_partida  Lo que tenia el jugador
+L 0x9E55 sube_texto  El texto sube punto a punto con R#23, borrando la linea que entra
+C 0x9E61 una fila de 256 x 8
+C 0x9E73 su interrupcion
+L 0x9E79 sube_texto_a  Ocho puntos por fila
+C 0x9E82 borra copiando una fila vacia
+C 0x9E88 la fila siguiente
+C 0x9E8D 1.024 lineas de VRAM
+C 0x9E96 da la vuelta en la 768
+L 0x9E99 sube_texto_b  ¿Se ha llegado?
+C 0x9EA4 la ultima
+L 0x9EB2 sube_texto_c  Hasta que suba ocho
+C 0x9EB9 ¿han pulsado?
+L 0x9EBF sube_texto_d  La ultima fila
+L 0x9ECB late  El corazon de la historia: 128 cambios del color 11
+C 0x9ED1 el color 11
+L 0x9EE8 late_a  Fuerte o flojo
+L 0x9EF0 late_b  La espera
+B 0x9EF9 ===== LOS TEXTOS DE LA PRESENTACION =====
+L 0x9EF9 historia  43 lineas
+L 0xA4FF reparto  Los enemigos, por familias
+L 0xAA29 equipo  El equipo del recreativo y el del MSX
+B 0xAD80 ===== EL TITULO =====
+L 0xAD80 si_pulsa_sale  Si alguien pulsa, al menu
+L 0xAD84 a_elegir  Sin interrupcion, y a elegir partida
+L 0xAD93 pulsa  Acarreo si hay un boton o el espacio, M o N
+C 0xADA2 boton A
+C 0xADA6 boton B
+C 0xADA9 fila 8: el espacio
+C 0xADB2 fila 4: M y N
+L 0xADC0 int_sube  Una linea mas: R#23
+L 0xADD3 titulo  Dibujo del titulo, el logotipo y las dos lineas de derechos
+C 0xADD4 la VRAM entera, del color 6
+C 0xADDF los dibujos, en b0B:8000
+C 0xADEB en la columna 4
+C 0xADFD 19 filas
+L 0xADFF titulo_a  Una
+D 0xAE09 0xAE17 T_NAMCO2  El logotipo de Namco
+L 0xAE17 titulo_b  Los derechos
+D 0xAE1A 0xAE35 T_DERECHOS  "@ 1984 1986 1988 NAMCO"
+L 0xAE35 titulo_c  Y la segunda linea
+D 0xAE38 0xAE4F T_RESERVED  "ALL RIGHT RESERVED"
+L 0xAE4F titulo_d  Vuelve
+L 0xAE50 titulo_fila  Tres bytes: un bit por casilla; solo se guardan las que no estan vacias
+L 0xAE52 titulo_fila_a  Ocho casillas
+L 0xAE57 titulo_fila_b  Una
+C 0xAE5D 8 x 8 puntos
+L 0xAE61 titulo_fila_c  La siguiente
+C 0xAE74 otra vez a la columna 4
+L 0xAF36 borra_colores  La tabla de colores de los sprites y todo lo de detras, a cero
+C 0xAF39 32.768 bytes
+L 0xAF40 borra_colores_a  Uno
+L 0xAF49 fondo_seis  La VRAM entera, del color 6
+C 0xAF5C los 65.536 que faltan
+L 0xAF61 espera_o_pulsa  Un rato, si no pulsan
+L 0xAF64 espera_o_a  Mira
+L 0xAF72 pon_vram_bios  Prepara la VRAM para escribir en DE, con el puerto de la BIOS
+C 0xAF7C la VRAM alta: 0x10000 mas
+C 0xAF80 R#14
+L 0xAF9C paleta_titulo  Los 16 colores de la presentacion
+L 0xAFAC paleta_titulo_a  Tres bytes: azul, rojo y verde
+L 0xB022 copia_bloque  HL apunta a 12 registros: copia rapida
+C 0xB025 R#32
+C 0xB02E doce
+D 0xB051 0xB08A TITULO_MASCARA  19 filas de 24 casillas: un bit por cada una que lleva dibujo
+D 0xB08A 0xB0A6 COLORES_SE_VAN  Los colores 14 y 15 en siete pasos
+D 0xB0A6 0xB0D6 PALETA_TITULO  Los 16 colores: azul, rojo y verde
+F 0xB051 3
+F 0xB08A 4
+F 0xB0A6 3
+B 0xB0D6 ===== EL MENU =====
+L 0xB0D6 v_menu_juego  Elegir partida
+L 0xB0D9 int_menu_juego  La interrupcion: cuenta y manda los dos sprites
+C 0xB0E3 siete bytes
+L 0xB0EB menu_juego  Please Select Game Type
+C 0xB0F5 32 lineas de color 3
+L 0xB0F9 menu_juego_a  Una
+C 0xB119 los dos cursores
+D 0xB124 0xB140 T_TYPE  "Please Select Game Type"
+L 0xB140 menu_juego_b  La primera opcion
+D 0xB143 0xB150 T_NEW  "NEW GAME"
+L 0xB150 menu_juego_c  La segunda
+D 0xB153 0xB16A T_LAST_GAME  "LAST GAME CONTINUE"
+L 0xB16A menu_juego_d  La tercera
+D 0xB16D 0xB188 T_PASSWORD  "PASSWORD GAME CONTINUE"
+L 0xB188 menu_juego_e  Y al pie
+D 0xB18E 0xB19C T_CREDIT  "CREDIT 00": un adorno, no hay monedas
+D 0xB1B1 0xB1BF T_SRAM  "SRAM INIT"
+L 0xB1BF menu_juego_f  Empieza en la segunda opcion
+L 0xB1C8 menu_mueve  Cada 16 cuadros
+C 0xB1D9 abajo
+C 0xB1E4 tres opciones, o cuatro si hay PAC
+L 0xB1E8 menu_mueve_a  Esa
+L 0xB1ED menu_mueve_b  Arriba
+L 0xB1FB menu_mueve_c  Esa
+L 0xB1FE menu_mueve_d  El cursor
+C 0xB202 dos filas por opcion
+L 0xB20F menu_mueve_e  ¿Boton?
+C 0xB21B la ultima partida
+C 0xB21F palabra de paso
+C 0xB223 borrar la SRAM
+L 0xB229 menu_sram  SRAM INIT OK ?
+D 0xB234 0xB247 T_SRAM_OK  "SRAM INIT OK ?"
+L 0xB247 menu_sram_a  NO
+D 0xB24A 0xB251 T_NO  "NO"
+L 0xB251 menu_sram_b  YES
+D 0xB254 0xB25C T_YES  "YES"
+L 0xB25C menu_sram_c  Cada 16 cuadros
+L 0xB27A menu_sram_d  Esa
+L 0xB27F menu_sram_e  Arriba
+L 0xB28C menu_sram_f  Esa
+L 0xB28F menu_sram_g  El cursor
+L 0xB2A0 menu_sram_h  ¿Boton?
+C 0xB2AC NO: al menu
+L 0xB2B1 menu_nueva_p  Partida nueva: nombre y sexo
+L 0xB2B9 menu_ultima_p  La ultima
+C 0xB2C5 si no hay ni PAC ni partida de antes, acarreo
+L 0xB2CA menu_palabra_p  La palabra de paso
+L 0xB2DB menu_palabra_q  Nombre, sexo y palabra
+L 0xB2E4 menu_sale  Sin interrupcion y con los sprites fuera
+B 0xB2FB ===== ESCRIBIR LA PALABRA DE PASO =====
+L 0xB2FB pide_palabra  Diez letras, con un teclado en la pantalla
+D 0xB304 0xB31E T_INPUT_PASS  "Please Input Password"
+L 0xB31E pide_pal_1  Las letras
+D 0xB321 0xB333 T_P1  "A B C D E F G"
+L 0xB333 pide_pal_2  Fila a fila
+D 0xB336 0xB348 T_P2  "H I J K L M N"
+L 0xB348 pide_pal_3  La tercera
+D 0xB34B 0xB35D T_P3  "O P Q R S T U"
+L 0xB35D pide_pal_4  La cuarta
+D 0xB360 0xB372 T_P4  "V W X Y Z 2 3"
+L 0xB372 pide_pal_5  La quinta
+D 0xB375 0xB387 T_P5  "4 5 6 7 8 9 <"
+L 0xB387 pide_pal_6  Los huecos
+D 0xB38A 0xB399 T_P6  "----------"
+L 0xB399 pide_pal_7  La rutina de texto, a la RAM
+L 0xB3A7 pide_pal_a  Cada ocho cuadros
+C 0xB3B8 arriba
+L 0xB3C5 pide_pal_b  Fila
+L 0xB3CA pide_pal_c  A la derecha
+C 0xB3D2 siete columnas
+L 0xB3D7 pide_pal_d  Columna
+L 0xB3DC pide_pal_e  Abajo
+C 0xB3E4 cinco filas
+L 0xB3E9 pide_pal_f  Fila
+L 0xB3EE pide_pal_g  A la izquierda
+L 0xB3FB pide_pal_h  Columna
+L 0xB3FE pide_pal_i  El cursor, y la letra que senala
+C 0xB403 16 lineas por fila
+C 0xB410 16 puntos por columna
+C 0xB41C 21 bytes entre las filas del teclado
+C 0xB42C las letras se leen del texto de la pantalla
+C 0xB43A la letra que toca
+C 0xB43E boton A
+C 0xB447 "<": borra
+C 0xB44F diez letras
+L 0xB458 pide_pal_j  Boton B: borra
+L 0xB460 pide_pal_k  Una menos
+L 0xB46C pide_pal_l  El segundo sprite, debajo de la letra
+L 0xB482 pide_pal_fin  Las diez
+B 0xB490 ===== ESCRIBIR LOS NOMBRES =====
+L 0xB490 pide_nombre  Tres letras para cada jugador
+D 0xB499 0xB4B4 T_NAME  "Please Input Your Name"
+L 0xB4B4 pide_nom_1  Las letras
+D 0xB4B7 0xB4C9 T_N1  "A B C D E F G"
+L 0xB4C9 pide_nom_2  Fila a fila
+D 0xB4CC 0xB4DE T_N2  "H I J K L M N"
+L 0xB4DE pide_nom_3  La tercera
+D 0xB4E1 0xB4F3 T_N3  "O P Q R S T U"
+L 0xB4F3 pide_nom_4  La cuarta
+D 0xB4F6 0xB508 T_N4  "V W X Y Z . <"
+L 0xB508 pide_nom_5  Los huecos, uno a cada lado
+D 0xB50B 0xB526 T_N5  "---                ---"
+L 0xB526 pide_nom_6  La rutina de texto, a la RAM
+L 0xB534 pide_nom_a  Cada ocho cuadros
+C 0xB545 arriba
+L 0xB552 pide_nom_b  Fila
+L 0xB557 pide_nom_c  A la derecha
+C 0xB55F siete columnas
+L 0xB564 pide_nom_d  Columna
+L 0xB569 pide_nom_e  Abajo
+C 0xB571 cuatro filas
+L 0xB576 pide_nom_f  Fila
+L 0xB57B pide_nom_g  A la izquierda
+L 0xB588 pide_nom_h  Columna
+L 0xB58B pide_nom_i  El cursor, y la letra que senala
+C 0xB5A9 21 bytes entre las filas del teclado
+C 0xB5B9 las letras se leen del texto de la pantalla
+C 0xB5C1 las tres primeras, a la izquierda
+C 0xB5C8 las otras, a la derecha
+L 0xB5CB pide_nom_j  La letra que toca
+C 0xB5DA y la que habia
+L 0xB5DD pide_nom_k  A o B
+C 0xB5EA "<": borra
+C 0xB5F2 seis letras
+L 0xB5FB pide_nom_l  Boton B: borra
+L 0xB5FF pide_nom_m  Una menos
+L 0xB60B pide_nom_n  El segundo sprite, debajo de la letra
+C 0xB613 columna 5 o 21
+L 0xB61B pide_nom_o  Su X
+L 0xB628 pide_nom_fin  Los dos nombres, a 0xE405
+C 0xB634 el segundo
+B 0xB63D ===== EL SEXO =====
+L 0xB63D pide_sexo  El de cada jugador: solo cambia las claves
+D 0xB64A 0xB665 T_SEX  "Please Select Your Sex"
+L 0xB665 pide_sexo_1  Los dos a la vez
+D 0xB668 0xB67F T_MALE  "MALE          MALE"
+L 0xB67F pide_sexo_2  Y debajo
+D 0xB682 0xB69B T_FEMALE  "FEMALE        FEMALE"
+L 0xB69B pide_sexo_3  Select and Push Button
+L 0xB69E pide_sexo_a  El primero, cada 20 cuadros
+L 0xB6B7 pide_sexo_b  Cambia
+L 0xB6C0 pide_sexo_c  El cursor
+C 0xB6DC su marca
+L 0xB6E9 pide_sexo_d  El segundo
+L 0xB702 pide_sexo_e  Cambia
+L 0xB70B pide_sexo_f  El otro cursor
+C 0xB727 su marca
+L 0xB72B dice_boton_b3  Select and Push Button
+D 0xB72E 0xB749 T_PUSH3  "Select and Push Button"
+L 0xB749 dice_boton_b3_fin  Vuelve
+C 0xB74A en la del mando 1
+L 0xB80C borra_pantalla_b3  192 lineas de la pagina 0, sin interrupcion
+L 0xB821 espera_hl  HL vueltas
+L 0xB827 r_palabra  Se copia a 0xEAE9: 23 espacios
+D 0xB82A 0xB845 T_HUECO_23  23 espacios
+L 0xB845 r_palabra_fin  Vuelve
+D 0xB846 0xB886 CURSORES  Los dos sprites de los menus, de 16 x 16
+D 0xB886 0xB9C6 DEMO_1  La demostracion del piso donde se quedo la partida: rumbo de Ki, de Gil, botones y boton de antes
+D 0xB9C6 0xBB06 DEMO_2  La del piso 0x34
+D 0xBB06 0xBC46 DEMO_3  La del piso 0x4C
+D 0xBC46 0xC000 LIBRE_03  0xFF hasta el final del banco
+F 0xB846 16
+F 0xB886 4
+F 0xB9C6 4
+F 0xBB06 4
+F 0xBC46 16
+D 0x9F02 0x9F26 T_9F02  Columna 1, fila 2: "(letra grande)IL the Golden Knight went to"
+D 0x9F2C 0x9F34 T_9F2C  Columna 1, fila 3: "(letra grande)"
+D 0x9F3A 0x9F5E T_9F3A  Columna 1, fila 4: "(letra grande) the tower to defeat DRUAGA."
+D 0x9F64 0x9F88 T_9F64  Columna 1, fila 6: "There are many monsters waiting"
+D 0x9F8E 0x9FAB T_9F8E  Columna 1, fila 8: "there, as well as traps."
+D 0x9FB1 0x9FD5 T_9FB1  Columna 1, fila 10: "But GIL overcoees the obstacles"
+D 0x9FDB 0x9FF9 T_9FDB  Columna 1, fila 12: "courageously. The Goddess"
+D 0x9FFF 0xA01F T_9FFF  Columna 1, fila 14: "ISHTAR saw GIL fighting and"
+D 0xA025 0xA046 T_A025  Columna 1, fila 16: "compassionately provides GIL"
+D 0xA04C 0xA06E T_A04C  Columna 1, fila 18: "with powers to defeat DRUAGA."
+D 0xA074 0xA098 T_A074  Columna 1, fila 20: "And GIL fights on with the help"
+D 0xA09E 0xA0BF T_A09E  Columna 1, fila 22: "of the shinning Blue Crystal"
+D 0xA0C5 0xA0E5 T_A0C5  Columna 1, fila 24: "Rod to defeat DRUAGA and to"
+D 0xA0EB 0xA10E T_A0EB  Columna 1, fila 26: "seal DRUAGA's magic power with"
+D 0xA114 0xA127 T_A114  Columna 1, fila 28: "The Ruby Mace."
+D 0xA12D 0xA14E T_A12D  Columna 1, fila 31: "(letra grande)ecause DRUAGA's magic was"
+D 0xA154 0xA15C T_A154  Columna 1, fila 32: "(letra grande)"
+D 0xA162 0xA184 T_A162  Columna 1, fila 33: "(letra grande) dispelled, GIL's lover KI"
+D 0xA18A 0xA1AE T_A18A  Columna 1, fila 35: "could return to human form. And"
+D 0xA1B4 0xA1D8 T_A1B4  Columna 1, fila 37: "the tower which was restored by"
+D 0xA1DE 0xA201 T_A1DE  Columna 1, fila 39: "DRUAGA's magic power, returned"
+D 0xA207 0xA22A T_A207  Columna 1, fila 41: "ruins again, so the exit could"
+D 0xA230 0xA24F T_A230  Columna 1, fila 43: "not be found. The original"
+D 0xA255 0xA275 T_A255  Columna 1, fila 45: "resident of the tower, QUOX"
+D 0xA27B 0xA298 T_A27B  Columna 1, fila 47: "Dragon, went back to his"
+D 0xA29E 0xA2C2 T_A29E  Columna 1, fila 49: "dwelling because DRUAGA's magic"
+D 0xA2C8 0xA2E5 T_A2C8  Columna 1, fila 51: "was dispelled. But other"
+D 0xA2EB 0xA30C T_A2EB  Columna 1, fila 53: "monsters lost the power that"
+D 0xA312 0xA336 T_A312  Columna 1, fila 55: "controlled them and became more"
+D 0xA33C 0xA35F T_A33C  Columna 1, fila 57: "fierce, and kept on wanderring"
+D 0xA365 0xA37B T_A365  Columna 1, fila 59: "inside the tower."
+D 0xA381 0xA3A2 T_A381  Columna 1, fila 62: "(letra grande)lthough they had defeated"
+D 0xA3A8 0xA3B0 T_A3A8  Columna 1, fila 63: "(letra grande)"
+D 0xA3B6 0xA3DA T_A3B6  Columna 1, fila 64: "(letra grande) DRUAGA, the world was still"
+D 0xA3E0 0xA404 T_A3E0  Columna 1, fila 66: "sealed in darkness. To save the"
+D 0xA40A 0xA42E T_A40A  Columna 1, fila 68: "world, GIL and KI must take out"
+D 0xA434 0xA457 T_A434  Columna 1, fila 70: "the Blue Crystal Rod, which is"
+D 0xA45D 0xA47C T_A45D  Columna 1, fila 72: "the center of the power of"
+D 0xA482 0xA4A3 T_A482  Columna 1, fila 74: "Goddess ISHTAR safely out of"
+D 0xA4A9 0xA4B8 T_A4A9  Columna 1, fila 76: "the tower."
+D 0xA4BE 0xA4DB T_A4BE  Columna 4, fila 80: "The world is waiting for"
+D 0xA4E1 0xA4FE T_A4E1  Columna 4, fila 82: "" The Return of ISHTAR ""
+D 0xA508 0xA511 T_A508  Columna 14, fila 2: "CAST"
+D 0xA517 0xA523 T_A517  Columna 12, fila 5: "VAMPIRE"
+D 0xA529 0xA544 T_A529  Columna 2, fila 7: "Light Violet    Orange"
+D 0xA54A 0xA55D T_A54A  Columna 9, fila 8: "Green    Black"
+D 0xA563 0xA56D T_A563  Columna 13, fila 11: "SLIME"
+D 0xA573 0xA592 T_A573  Columna 3, fila 13: "Green Slime    Black Slime"
+D 0xA598 0xA5B4 T_A598  Columna 5, fila 14: "Red Slime    Blue Slime"
+D 0xA5BA 0xA5D9 T_A5BA  Columna 2, fila 15: "Yellow Slime    Pink Slime"
+D 0xA5DF 0xA603 T_A5DF  Columna 1, fila 16: "D.Green Slime    D.Yellow Slime"
+D 0xA609 0xA611 T_A609  Columna 14, fila 19: "BAT"
+D 0xA617 0xA632 T_A617  Columna 2, fila 21: "Light Violet    Orange"
+D 0xA638 0xA653 T_A638  Columna 1, fila 22: "Blue(HAMBRABI)   Black"
+D 0xA659 0xA663 T_A659  Columna 13, fila 25: "SNAKE"
+D 0xA669 0xA67B T_A669  Columna 9, fila 27: "Green    Blie"
+D 0xA681 0xA695 T_A681  Columna 8, fila 28: "Orange    Black"
+D 0xA69B 0xA6A4 T_A69B  Columna 14, fila 31: "OOZE"
+D 0xA6AA 0xA6C7 T_A6AA  Columna 4, fila 33: "Green Ooze    Black Ooze"
+D 0xA6CD 0xA6E7 T_A6CD  Columna 6, fila 34: "Red Ooze    Blue Ooze"
+D 0xA6ED 0xA70A T_A6ED  Columna 3, fila 35: "Yellow Ooze    Pink Ooze"
+D 0xA710 0xA732 T_A710  Columna 2, fila 36: "D.Green Ooze    D.Yellow Ooze"
+D 0xA738 0xA745 T_A738  Columna 12, fila 39: "MAGICIAN"
+D 0xA74B 0xA760 T_A74B  Columna 10, fila 41: "Mage    Sorcerer"
+D 0xA766 0xA77A T_A766  Columna 9, fila 42: "Druid    Wizard"
+D 0xA780 0xA7A1 T_A780  Columna 4, fila 43: "Hyper Mage    Hyper Sorcerer"
+D 0xA7A7 0xA7C7 T_A7A7  Columna 3, fila 44: "Hyper Druid    Hyper Wizard"
+D 0xA7CD 0xA7D7 T_A7CD  Columna 13, fila 47: "ROPER"
+D 0xA7DD 0xA7FA T_A7DD  Columna 3, fila 49: "Green Roper    Red Roper"
+D 0xA800 0xA81F T_A800  Columna 4, fila 50: "Blue Roper    Yellow Roper"
+D 0xA825 0xA841 T_A825  Columna 6, fila 51: "AC Roper    Green Roper"
+D 0xA847 0xA863 T_A847  Columna 5, fila 52: "Red Roper    Blue Roper"
+D 0xA869 0xA874 T_A869  Columna 13, fila 55: "KNIGHT"
+D 0xA87A 0xA89A T_A87A  Columna 3, fila 57: "Blue Knight    Blue Captain"
+D 0xA8A0 0xA8BD T_A8A0  Columna 2, fila 58: "Black Knight    Blue Eye"
+D 0xA8C3 0xA8E6 T_A8C3  Columna 1, fila 59: "Black Captain    Mirror Knight"
+D 0xA8EC 0xA90E T_A8EC  Columna 1, fila 60: "Golden Mirror    Hyper Knight"
+D 0xA914 0xA934 T_A914  Columna 3, fila 61: "Steel Hyper    Silver Hyper"
+D 0xA93A 0xA959 T_A93A  Columna 2, fila 62: "Golden Hyper    Lizard Man"
+D 0xA95F 0xA97E T_A95F  Columna 4, fila 63: "Pink Sword    Black Lizard"
+D 0xA984 0xA9A3 T_A984  Columna 2, fila 64: "Brown Lizard    Red Knight"
+D 0xA9A9 0xA9C9 T_A9A9  Columna 3, fila 65: "Blue Shield    Akynd Knight"
+D 0xA9CF 0xA9E1 T_A9CF  Columna 9, fila 68: "WILL 'O' WISP"
+D 0xA9E7 0xAA01 T_A9E7  Columna 5, fila 70: "Blue Wisp    Red Wisp"
+D 0xAA07 0xAA12 T_AA07  Columna 13, fila 73: "ARCHIN"
+D 0xAA18 0xAA28 T_AA18  Columna 10, fila 75: "Land Archin"
+D 0xAA32 0xAA3C T_AA32  Columna 13, fila 2: "STAFF"
+D 0xAA42 0xAA5A T_AA42  Columna 6, fila 5: "ORIGINAL GAME STAFF"
+D 0xAA60 0xAA70 T_AA60  Columna 2, fila 8: "GAME DESIGN"
+D 0xAA76 0xAA90 T_AA76  Columna 9, fila 10: "MASANOBU "EVEZOO" END"
+D 0xAA96 0xAAA7 T_AA96  Columna 2, fila 13: "GAME PROGRAM"
+D 0xAAAD 0xAAC5 T_AAAD  Columna 11, fila 15: "THOMAS AKYND KNIGHT"
+D 0xAACB 0xAADE T_AACB  Columna 2, fila 18: "MUSIC COMPOSER"
+D 0xAAE4 0xAAF4 T_AAE4  Columna 19, fila 20: "ZUNKO ODAWA"
+D 0xAAFA 0xAB0F T_AAFA  Columna 2, fila 23: "CHARACTER DESIGN"
+D 0xAB15 0xAB2F T_AB15  Columna 9, fila 25: "YOU-ICHIROH SHINOZAKI"
+D 0xAB35 0xAB55 T_AB35  Columna 3, fila 27: "& THE RETURN OF ISHTAR TEAM"
+D 0xAB5B 0xAB71 T_AB5B  Columna 7, fila 32: "MSX VERSION STAFF"
+D 0xAB77 0xAB88 T_AB77  Columna 2, fila 35: "GAME PROGRAM"
+D 0xAB8E 0xABA2 T_AB8E  Columna 15, fila 37: "TIPPER HIRAKAWA"
+D 0xABA8 0xABBA T_ABA8  Columna 2, fila 40: "MUSIC PROGRAM"
+D 0xABC0 0xABC9 T_ABC0  Columna 26, fila 42: "YK-2"
+D 0xABCF 0xABDF T_ABCF  Columna 2, fila 45: "COOPERATION"
+D 0xABE5 0xAC02 T_ABE5  Columna 6, fila 47: "TADASHI "NANIWA" FUJIOKA"
+D 0xAC08 0xAC1B T_AC08  Columna 16, fila 49: "PRITTY OHTSUKA"
+D 0xAC21 0xAC32 T_AC21  Columna 18, fila 51: "AKIRA HIBIKI"
+D 0xAC38 0xAC49 T_AC38  Columna 2, fila 54: "GAME TESTING"
+D 0xAC4F 0xAC66 T_AC4F  Columna 12, fila 56: "YOSHINARI KARAKAMA"
+D 0xAC6C 0xAC80 T_AC6C  Columna 15, fila 58: "PUHTAROH KOYAJI"
+D 0xAC86 0xAC99 T_AC86  Columna 16, fila 60: "ICHIROH TEZUKA"
+D 0xAC9F 0xACB8 T_AC9F  Columna 2, fila 63: "MUSIC & SOUND EFFECT"
+D 0xACBE 0xACD0 T_ACBE  Columna 17, fila 65: "HIDEYA NAGATA"
+D 0xACD6 0xACE6 T_ACD6  Columna 19, fila 67: "NAOKI HORII"
+D 0xACEC 0xAD00 T_ACEC  Columna 15, fila 69: "& DP-B-MAG TEAM"
+D 0xAD06 0xAD20 T_AD06  Columna 2, fila 72: "EDITORIAL SUPERVISION"
+D 0xAD26 0xAD3F T_AD26  Columna 10, fila 74: "TAROH "MOMO" OHHASHI"
+D 0xAD45 0xAD54 T_AD45  Columna 2, fila 77: "MANAGEMENT"
+D 0xAD5A 0xAD66 T_AD5A  Columna 2, fila 79: "PRODUCE"
+D 0xAD6C 0xAD7F T_AD6C  Columna 16, fila 81: "NAMCOT (KOHNO)"
+C 0xAFB2 el rojo a la mitad alta
+C 0xAFB6 con el azul
+C 0xAFB9 rojo y azul
+C 0xAFBB verde
+B 0xB7F5 --- copia de b00:778A ---
+L 0xB7F5 pon_vram_b3  Prepara la VRAM para escribir en DE (+ 0x10000 no: DE son los 16 bits)
+B 0xB7B0 --- copia de b02:B062 ---
+L 0xB7B0 rumbo_b3  De los cuatro bits del mando a 0 (nada) o 1 a 8 desde arriba, hacia la derecha
+C 0xB7B6 arriba y derecha
+C 0xB7BC abajo y derecha
+C 0xB7C2 abajo e izquierda
+C 0xB7C8 arriba e izquierda
+C 0xB7CD arriba
+C 0xB7D2 abajo
+C 0xB7D7 izquierda
+C 0xB7DC derecha
+B 0xB74A --- copia de b02:B95C ---
+L 0xB74A mando_menu_b3  El mando 1 o el teclado, con el boton de uno en uno
+C 0xB769 ¿ha tocado algo del mando?
+C 0xB772 GTSTCK 0: los cursores
+C 0xB778 fila 8: el espacio
+C 0xB781 fila 4: M y N
+L 0xB791 mando_menu_a_b3  El boton B
+L 0xB796 mando_menu_b_b3  El boton solo cuenta al soltarlo
+L 0xB7A1 mando_menu_c_b3  ¿Estaba pulsado?
+L 0xB7AA mando_menu_d_b3  Nada
+B 0xAE85 --- copia de b02:B84F ---
+L 0xAE85 escribe_b3  Detras del call: columna, fila, color de la letra, color del fondo, letras y 0xFF
+C 0xAE85 el banco de las letras
+C 0xAE8A su sitio: no vuelve ahi
+C 0xAE95 8 puntos por letra
+C 0xAEA3 8 lineas
+C 0xAEB0 8 x 8
+C 0xAEB9 el color, en las dos mitades del byte
+C 0xAECB el del fondo igual
+L 0xAED4 escribe_a_b3  Una letra
+C 0xAEE1 0xFF: sigue detras
+L 0xAEE3 escribe_b_b3  Ocho bytes por letra, en b0B:B280
+C 0xAEEF ocho lineas
+L 0xAEF1 escribe_c_b3  Una
+C 0xAEF3 cuatro parejas de puntos
+L 0xAEF5 escribe_d_b3  Dos puntos
+L 0xAF09 escribe_e_b3  El de la derecha
+L 0xAF1A escribe_f_b3  Los dos
+C 0xAF25 a la VRAM
+B 0xAFC0 --- copia de b02:B8EC ---
+L 0xAFC0 dibuja_b3  DE a la VRAM con una HMMC; los puertos, de la BIOS
+C 0xAFC3 R#36, el destino
+C 0xAFE0 el primer byte va en R#44
+L 0xAFF2 dibuja_a_b3  Mientras la orden siga
+C 0xAFF9 CE: ¿sigue?
+C 0xAFFD TR: ¿pide byte?
+L 0xB006 dibuja_b_b3  Ya
+L 0xB00A espera_vdp_bios_b3  Hasta que acabe la orden anterior
+L 0xB014 lee_estado_b3  A = el registro de estado A
+C 0xB014 el puerto, de la BIOS
+C 0xB01B R#15
+B 0xAF8E --- copia de b02:B94E ---
+L 0xAF8E wrtvdp_bios_b3  A al registro B
+C 0xAF8F el puerto, de la BIOS
+C 0xAF93 el de control
+C 0xAF97 bit 7: es un registro
+B 0xB7DF --- copia de b02:B9C2 ---
+L 0xB7DF sprites_menu_b3  Los dos del menu, fuera
+L 0xB7E5 sprites_menu_a_b3  Uno
+C 0xB7E5 Y = 0xD8
+C 0xB7E8 X
+C 0xB7EB dibujo 0 y 4
+C 0xB7F0 cuatro patrones por sprite
+L 0x9ECD late_9ECD
+L 0xAF03 escribe_d_b3_AF03
+L 0xAF14 escribe_e_b3_AF14

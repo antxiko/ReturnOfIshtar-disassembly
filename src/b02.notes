@@ -1,0 +1,1341 @@
+# Banco 0x02: en 0x8000. Los pisos por dentro, el arranque, los mandos, los menus de clave y el PAC.
+B 0xA9B2 ===== VECTORES =====
+L 0xA9B2 w_elige_piso  Please Select Start Room
+L 0xA9B5 w_muertos  GAME OVER, y lo que gana Ki
+L 0xA9B8 w_ensena_clave  NEXT ROOM IS ... AND ROOM PASS IS ...
+L 0xA9BB w_lee_palabra  Descifrar la palabra de paso
+L 0xA9BE w_mira_clave  Comprobar la clave del piso
+L 0xA9C1 w_fuegos  Sacar fuegos fatuos
+L 0xA9C4 w_felicita  El texto del final
+L 0xA9C7 w_banda  La fila de dibujos del pie
+L 0xA9CA w_mandos  Leer los dos mandos
+L 0xA9CD w_teclas  Leer una fila del teclado
+L 0xA9D0 w_enciende  El arranque
+L 0xA9D3 w_aprendidos  Los hechizos que alcanza la MP
+L 0xA9D6 w_puntos  Los puntos del final
+L 0xA9D9 w_busca_pac  Buscar el PAC
+L 0xA9DC w_pac_partida  Partida guardada
+L 0xA9DF w_pac_piso  ¿Se conoce la clave de ese piso?
+L 0xA9E2 w_fichas  Las fichas de Ki y Gil para el piso
+L 0xA9E5 w_color_escudo  El color del escudo
+L 0xA9E8 w_puerta_abre  La puerta de Ki, abierta
+L 0xA9EB w_puerta_cierra  Y cerrada
+L 0xA9EE w_letrero_paso  WOW !, A CHUTE ! o THANK YOU, segun por donde se vaya
+L 0xA9F1 w_letrero_demo  DEMONSTRATION
+L 0xA9F4 w_color_muro  El color del muro
+L 0xA9F7 w_paleta  La paleta
+L 0xA9FA w_gil_sube  Gil, una casilla
+L 0xA9FD w_gil_derecha  Una
+L 0xAA00 w_gil_baja  Una
+L 0xAA03 w_gil_izquierda  Una
+L 0xAA06 w_tiempos  120 en todos los pisos
+L 0xAA09 w_pac_borra  Borrar el PAC
+L 0xAA0C w_palabra  La palabra de paso de la partida
+L 0xAA0F int_menu  La interrupcion de los menus: cuenta y manda dos sprites
+C 0xAA1C siete bytes
+L 0xAA21 pon_tiempos  Los 128 pisos, a 0x0120
+C 0xAA36 sin sprites
+L 0xAA41 gil_sube  Si no esta en la primera fila de la ventana
+L 0xAA52 gil_derecha_paso  Si no esta en la columna 30
+L 0xAA64 gil_baja  Si no esta en la fila 20
+L 0xAA76 gil_izquierda_paso  Si no esta en la columna 0
+L 0xAA87 color_muro  El color 10, distinto cada 32 pisos
+C 0xAA8A piso / 32
+C 0xAA92 tres bytes por color
+C 0xAA9F lo pone la rutina de la paleta
+D 0xAAA1 0xAAAD COLOR_MURO  Azul, rojo y verde del color 10 en cada tramo de 32 pisos
+F 0xAAA1 3
+L 0xAAAD pon_paleta  Los 16 colores
+L 0xAAB3 pon_colores  B colores desde el A: R#16 y el puerto de la paleta
+L 0xAABC pon_colores_a  Tres bytes: azul, rojo y verde
+C 0xAAC6 rojo arriba, azul abajo
+C 0xAAC9 y el verde
+D 0xAAD0 0xAB00 PALETA  Los 16 colores: azul, rojo y verde
+F 0xAAD0 3
+L 0xAB00 letrero_demo  Solo en la demostracion
+D 0xAB08 0xAB1A T_DEMO  "DEMONSTRATION"
+L 0xAB1A letrero_fin  Repone el banco
+L 0xAB1F letrero_paso  Al cruzar: por el hueco, por el hombre del 0x58 o por la escalera
+C 0xAB22 una trampa
+C 0xAB28 el hombre del piso 0x58
+C 0xAB2C la escalera del piso 0x70
+D 0xAB35 0xAB3F T_WOW  "WOW !"
+L 0xAB41 letrero_trampa  A CHUTE !
+D 0xAB47 0xAB55 T_CHUTE  "A CHUTE !"
+L 0xAB57 letrero_hombre58  THANK YOU
+D 0xAB5D 0xAB6B T_THANK  "THANK YOU"
+L 0xAB6B letrero_vuelve  Repone el banco
+L 0xAB70 puerta_cierra  El dibujo de la puerta cerrada, 4 x 4 casillas; la del centro es A
+C 0xAB7B la fila de abajo
+C 0xAB85 el color de la cerradura
+L 0xABA8 puerta_abre  El de la abierta en la casilla de Ki; A = la que habia en el centro
+C 0xABB1 Y x 128 + X
+C 0xABB9 fila 1, columna 2
+C 0xABCA 125 mas alla: la fila siguiente
+L 0xABFC color_escudo  El escudo de Ki cambia de color segun lo que aguanta
+C 0xAC04 con el Thunder Bolt no
+C 0xAC06 sus cuatro sprites
+C 0xAC1A hasta 8
+C 0xAC24 hasta 17
+C 0xAC2E hasta 125
+C 0xAC38 hasta 188
+C 0xAC42 hasta 511
+C 0xAC4A de ahi en adelante
+L 0xAC4F color_escudo_1  Morado
+C 0xAC4F 0x25: amarillo
+L 0xAC54 color_escudo_2  Rojo oscuro
+L 0xAC59 color_escudo_3  Amarillo
+L 0xAC5E color_escudo_4  Verde oscuro
+L 0xAC63 color_escudo_5  Blanco
+L 0xAC65 color_escudo_pon  Sus 64 lineas
+L 0xAC6D color_escudo_a  Una
+L 0xAC73 fichas  Ki y Gil a cero, menos el sitio, la MP, la experiencia y la vida
+C 0xAC85 los sprites del pie, fuera
+C 0xACA7 0x40 bytes
+C 0xACCE los dos miran abajo
+C 0xACD9 Gil, dos casillas a la derecha
+C 0xACE7 Ki
+C 0xACED Gil
+C 0xACF0 si repite el piso no se le repone nada
+C 0xACFC la MP
+C 0xAD02 y la vida
+L 0xAD08 fichas_a  El tiempo del piso
+C 0xAD1E dos bytes por piso
+C 0xAD32 el marcador en blanco
+L 0xAD3F fichas_b  La vida de ahora, la barra y la maxima
+C 0xAD4E "/"
+L 0xADA0 cifras_tiempo  El tiempo, a sus tres letras
+C 0xADAC sin ceros delante
+L 0xADB0 cifras_tiempo_a  La segunda
+L 0xADC4 cifras_tiempo_b  La tercera
+B 0xADCF ===== LOS PUNTOS =====
+L 0xADCF puntos  El nombre de los jugadores y los puntos, que son la MP de Ki
+C 0xADD2 las tres rutinas de texto, a la RAM
+C 0xADF0 el nombre del primero
+C 0xADFB y el del segundo, tres letras cada uno
+L 0xAE17 puntos_a  La MP pasada a BCD, sumando de uno en uno
+L 0xAE36 puntos_b  Dos cifras por byte
+C 0xAE4B las tres rutinas, desde la RAM
+L 0xAE59 r_como_ki  Se copia a 0xEACA: "    as KI"
+D 0xAE5C 0xAE6B T_AS_KI  "    as KI"
+L 0xAE6B r_como_ki_fin  Vuelve
+L 0xAE6C r_como_gil  Se copia a 0xEAE9: "    as GIL"
+D 0xAE6F 0xAE7E T_AS_GIL  "    as GIL"
+L 0xAE7E r_como_gil_fin  Vuelve
+L 0xAE7F r_puntos  Se copia a 0xEB08: "KI's MP 000000 Pts."
+D 0xAE82 0xAE9A T_PUNTOS  "KI's MP 000000 Pts."
+L 0xAE9A r_puntos_fin  Vuelve
+B 0xAE9B ===== QUE HECHIZOS HAY APRENDIDOS =====
+L 0xAE9B aprendidos  De cada libro, cuantos: los que cuestan menos de la mitad de la MP que queda
+C 0xAE9B del 13 al 1
+C 0xAEA8 11
+C 0xAEB5 8
+C 0xAEC2 9
+C 0xAECF 12
+C 0xAEDC 11
+L 0xAEEA aprendidos_libro  El mas caro que se pueda; IX = su gasto
+C 0xAEF0 el gasto x 2
+C 0xAEF8 llega
+D 0xAF00 0xAF80 GASTO_B2  La MP que gasta cada hechizo (la misma tabla que b00:4A4F)
+F 0xAF00 w8
+B 0xAF80 ===== EL ARRANQUE =====
+L 0xAF80 enciende  Sin clic de teclas, el sonido a la RAM, SCREEN 5 y a buscar el PAC
+C 0xAF90 512 bytes, desde b06:801E
+C 0xAF9C el bit 1 de R#1: sprites de 16 x 16
+C 0xAFA1 borde negro
+C 0xAFA7 SCREEN 5
+C 0xAFAB y otra vez desde la SUBROM
+C 0xAFAD 0x01B5: CHGMDP, con su paleta
+C 0xAFB8 192 lineas
+B 0xAFC6 ===== LOS MANDOS =====
+L 0xAFC6 mandos  Ki: mando 1, o cursores, espacio y M o N; Gil: mando 2, o W, X, A y D
+C 0xAFCA en la demostracion no se leen
+C 0xAFED Gil, del mando 2
+C 0xAFF4 Ki, del mando 1
+C 0xB000 ¿ha tocado algo del mando?
+C 0xB006 GTSTCK 0: los cursores
+C 0xB00C fila 8: el espacio
+C 0xB015 fila 4: M y N
+C 0xB01B M
+C 0xB01F N
+L 0xB024 mandos_a  El boton B, con M o con N
+C 0xB029 los dos botones, a los bits 4 y 5
+L 0xB02C mandos_gil  Si el mando 2 no dice nada
+C 0xB031 fila 5: W y X
+C 0xB041 fila 2: A
+C 0xB04C fila 3: D
+L 0xB062 rumbo  De los cuatro bits del mando a 0 (nada) o 1 a 8 desde arriba, hacia la derecha
+C 0xB068 arriba y derecha
+C 0xB06E abajo y derecha
+C 0xB074 abajo e izquierda
+C 0xB07A arriba e izquierda
+C 0xB07F arriba
+C 0xB084 abajo
+C 0xB089 izquierda
+C 0xB08E derecha
+L 0xB091 banda  16 dibujos de b0B:BA80 a la linea 0xD8
+C 0xB0AB los ultimos 5 leen ya fuera del banco
+L 0xB0B0 banda_a  Uno
+B 0xB0C2 ===== EL TEXTO DEL FINAL =====
+L 0xB0C2 felicita  La banda, el mapa de la calle y el texto
+C 0xB0D3 todo a la casilla 0x8C
+C 0xB0DC del banco 9
+C 0xB0E5 48 filas de 32 casillas
+L 0xB0E7 felicita_a  Una
+D 0xB0FE 0xB114 T_CONGRAT  "CONGRATULATION !!"
+D 0xB117 0xB12D T_RETURNED  "YOU RETURNED FROM"
+D 0xB130 0xB148 T_TOWER  "THE TOWER OF DRUAGA"
+D 0xB14B 0xB169 T_ROD  "WITH THE BLUE CRYSTAL ROD"
+D 0xB16C 0xB181 T_OVER  "THE GAME IS OVER"
+D 0xB184 0xB197 T_THANKS  "THANK YOU FROM"
+D 0xB19A 0xB1B0 T_AMUSEMENT  "AMUSEMENT CREATER"
+D 0xB1B3 0xB1C1 T_NAMCO  El logotipo de Namco, nueve letras de dibujo
+B 0xB1C6 ===== LOS FUEGOS FATUOS =====
+L 0xB1C6 fuegos  Sin tiempo: uno de cada diez pasos sale uno donde no se vea, si hay sitio
+C 0xB1C9 en el piso 0x67 no
+C 0xB1CC con los registros cambiados
+L 0xB1D5 fuegos_a  Una ficha libre
+C 0xB1DC uno de cada diez
+C 0xB1E3 una X cualquiera
+C 0xB1E9 una Y cualquiera
+C 0xB1F2 a la vista, no
+C 0xB1FA 31 bytes a cero
+C 0xB218 con 9.999 de vida
+C 0xB220 rojo o azul
+L 0xB233 fuegos_b  La siguiente ficha
+B 0xB239 ===== ELEGIR PISO =====
+L 0xB239 elige_piso  Arriba y abajo cambian de piso; un boton lo elige, y luego su clave
+D 0xB24F 0xB26C T_START_ROOM  "Please Select Start Room"
+L 0xB285 elige_piso_a  Cada ocho cuadros
+C 0xB28B 8 cuadros
+C 0xB2A6 su nombre
+L 0xB2B6 elige_piso_b  128 menos el numero: el piso de la torre
+C 0xB2B8 hasta 0xFE
+L 0xB2C6 elige_piso_c  Tres cifras
+C 0xB2E9 abajo: uno menos
+L 0xB2F6 elige_piso_d  Arriba: uno mas
+C 0xB2FE hasta el 0x7E
+L 0xB302 elige_piso_e  Ese
+L 0xB305 elige_piso_f  ¿Boton?
+C 0xB310 en otro color
+C 0xB319 sin PAC hay que saberse la clave
+C 0xB31F con el, basta con haberla visto
+B 0xB323 ===== ESCRIBIR LA CLAVE DEL PISO =====
+L 0xB323 pide_clave  Tres letras, con un teclado en la pantalla
+D 0xB329 0xB348 T_ROOM_PASS  "Please input Room Password"
+D 0xB34B 0xB35D T_K1  "A B C D E F G"
+D 0xB360 0xB372 T_K2  "H I J K L M N"
+D 0xB375 0xB387 T_K3  "O P Q R S T U"
+D 0xB38A 0xB39C T_K4  "V W X Y Z 2 3"
+D 0xB39F 0xB3B1 T_K5  "4 5 6 7 8 9 <"
+D 0xB3B4 0xB3BC T_HUECOS  "---"
+L 0xB3BC pide_clave_z  La rutina de texto, a la RAM
+L 0xB3CF pide_clave_a  Cada ocho cuadros
+C 0xB3E0 arriba
+L 0xB3ED pide_clave_b  Fila
+L 0xB3F2 pide_clave_c  A la derecha
+C 0xB3FA siete columnas
+L 0xB3FF pide_clave_d  Columna
+L 0xB404 pide_clave_e  Abajo
+C 0xB40C cinco filas
+L 0xB411 pide_clave_f  Fila
+L 0xB416 pide_clave_g  A la izquierda
+L 0xB423 pide_clave_h  Columna
+L 0xB426 pide_clave_i  El cursor, y la letra que senala
+C 0xB42B 16 lineas por fila
+C 0xB438 16 puntos por columna
+C 0xB444 18 bytes entre las filas del teclado
+C 0xB454 las letras se leen del propio texto de la pantalla
+C 0xB45E la letra que toca
+C 0xB466 boton A
+C 0xB46F "<": borra
+C 0xB477 tres letras
+L 0xB481 pide_clave_j  Boton B: borra
+L 0xB489 pide_clave_k  Una menos
+L 0xB495 pide_clave_l  El segundo sprite, debajo de la letra
+L 0xB4AB pide_clave_fin  Las tres, a comprobar
+L 0xB4C5 clave_sobra  Con el PAC no se pide: acarreo
+B 0xB4D2 ===== LAS CLAVES =====
+L 0xB4D2 ensena_clave_piso  NEXT ROOM IS ... AND ROOM PASS IS ...
+C 0xB4D6 la pagina 0
+C 0xB4F9 16 letras por piso
+C 0xB510 la clave
+D 0xB521 0xB532 T_NEXT  "NEXT ROOM IS"
+D 0xB538 0xB54D T_PASS_IS  "AND ROOM PASS IS"
+L 0xB558 clave_piso  Tres letras: del piso y de la suma del nombre y los dos sexos
+C 0xB55B los pisos 0x40 mas arriba tienen la misma
+L 0xB561 clave_de  A = piso (0 a 0x3F)
+C 0xB562 la primera, los bits altos del piso
+C 0xB56A la suma de ocho bytes
+L 0xB571 clave_suma  Uno
+C 0xB576 la segunda: los dos bits bajos del piso y los tres altos de la suma
+C 0xB586 la tercera: los cinco bajos
+L 0xB58E mira_clave  ¿Es la escrita la del piso?
+L 0xB597 mira_clave_a  Tres letras
+L 0xB5A2 mira_clave_b  Una
+L 0xB5AC mira_clave_no  No: acarreo
+B 0xB5AE ===== AL MORIR =====
+L 0xB5AE muertos  GAME OVER y la palabra de paso; Ki sube si ha ganado cuatro veces su MP en experiencia
+C 0xB5B6 en la demostracion no
+C 0xB5D6 su MP x 4
+L 0xB5DC muertos_a  65.535
+L 0xB5DF muertos_b  ¿MP a cero?
+C 0xB5E4 menos la experiencia
+C 0xB5E8 no llega
+L 0xB5EA muertos_sube  Gana la mitad de su MP, y 3.000 como mucho
+C 0xB5F7 3.000
+L 0xB604 muertos_c  Como mucho 65.535
+C 0xB611 y la vida maxima de Gil, lo mismo, hasta 99
+L 0xB61C muertos_d  Pasado a BCD
+L 0xB622 muertos_e  De uno en uno
+C 0xB63D como mucho 999
+L 0xB648 muertos_f  Apuntada
+L 0xB64D muertos_g  La experiencia, a cero
+L 0xB653 muertos_h  Se guarda en el PAC
+L 0xB656 muertos_i  A otra partida
+L 0xB65D muertos_j  Sin MP: 7 y 15 de vida
+L 0xB66B dice_palabra  GAME OVER y YOUR LAST PASSWORD WERE ...
+D 0xB671 0xB67F T_GAME_OVER  "GAME OVER"
+D 0xB682 0xB69E T_LAST  "YOUR LAST PASSWORD WERE"
+L 0xB69E dice_palabra_a  La rutina de texto, a la RAM, con las diez letras
+B 0xB6BF ===== LA PALABRA DE PASO =====
+L 0xB6BF cifra  De la MP, la experiencia, la vida y el nombre a diez letras
+C 0xB6C4 la suma del nombre y los dos sexos
+L 0xB6C6 cifra_a  Ocho bytes
+C 0xB6CA la MP
+C 0xB6D2 la experiencia
+C 0xB6DA la vida maxima, corrida cuatro bits
+C 0xB6ED la suma de todo
+C 0xB6F0 cuatro bits, para los que han quedado libres
+C 0xB6F4 fallo: el resultado se queda en A; falta un `ld h,a` y esos bits van a cero
+C 0xB6F8 y los dos bajos, aparte: 50 bits
+C 0xB703 diez letras
+L 0xB705 cifra_b  Cinco bits por letra
+L 0xB708 cifra_c  Los siete bytes, un bit a la izquierda
+L 0xB70E cifra_d  Uno
+C 0xB713 cae uno
+L 0xB720 letra  A = una de las 32 letras de la clave
+L 0xB72B descifra  Las diez letras otra vez a numeros; acarreo si no cuadra
+C 0xB72B diez
+L 0xB734 descifra_a  Cada letra, a su numero
+L 0xB73A descifra_b  ¿Es esta?
+L 0xB741 descifra_c  Su numero
+C 0xB749 los 50 bits, a siete bytes
+C 0xB75D el primero
+C 0xB781 el segundo
+C 0xB798 el tercero
+C 0xB7C3 el cuarto
+C 0xB7D8 el quinto
+C 0xB7EB el sexto
+C 0xB7F2 el septimo
+C 0xB7F3 la MP
+C 0xB7F9 la experiencia
+C 0xB7FF la vida, cuatro bits a la derecha
+C 0xB815 y se vuelve a cifrar
+C 0xB81E diez letras
+L 0xB820 descifra_d  ¿Sale la misma?
+L 0xB82A descifra_no  No: acarreo
+D 0xB82C 0xB84F LETRAS_CLAVE  "5QDM8T3PVOYH7CEI4K2WSXFLA9GURB6Z" y tres que no usa nadie, "JN<"
+B 0xB84F ===== TEXTO =====
+L 0xB84F escribe  Detras del call: columna, fila, color de la letra, color del fondo, letras y 0xFF
+C 0xB84F el banco de las letras
+C 0xB854 su sitio: no vuelve ahi
+C 0xB85F 8 puntos por letra
+C 0xB86D 8 lineas
+C 0xB87A 8 x 8
+C 0xB883 el color, en las dos mitades del byte
+C 0xB895 el del fondo igual
+L 0xB89E escribe_a  Una letra
+C 0xB8A7 0xFF: sigue detras
+L 0xB8A9 escribe_b  Ocho bytes por letra, en b0B:B280
+C 0xB8B5 ocho lineas
+L 0xB8B7 escribe_c  Una
+C 0xB8B9 cuatro parejas de puntos
+L 0xB8BB escribe_d  Dos puntos
+L 0xB8C7 escribe_e  El de la derecha
+L 0xB8D0 escribe_f  Los dos
+C 0xB8DB a la VRAM
+L 0xB8EC dibuja  DE a la VRAM con una HMMC; los puertos, de la BIOS
+C 0xB8EF R#36, el destino
+C 0xB90C el primer byte va en R#44
+L 0xB91E dibuja_a  Mientras la orden siga
+C 0xB925 CE: ¿sigue?
+C 0xB929 TR: ¿pide byte?
+L 0xB932 dibuja_b  Ya
+L 0xB936 espera_vdp_bios  Hasta que acabe la orden anterior
+L 0xB940 lee_estado  A = el registro de estado A
+C 0xB940 el puerto, de la BIOS
+C 0xB947 R#15
+L 0xB94E wrtvdp_bios  A al registro B
+L 0xB95C mando_menu  El mando 1 o el teclado, con el boton de uno en uno
+C 0xB97B ¿ha tocado algo del mando?
+C 0xB984 GTSTCK 0: los cursores
+C 0xB98A fila 8: el espacio
+C 0xB993 fila 4: M y N
+L 0xB9A3 mando_menu_a  El boton B
+L 0xB9A8 mando_menu_b  El boton solo cuenta al soltarlo
+L 0xB9B3 mando_menu_c  ¿Estaba pulsado?
+L 0xB9BC mando_menu_d  Nada
+L 0xB9C2 sprites_menu  Los dos del menu, fuera
+L 0xB9C8 sprites_menu_a  Uno
+L 0xB9EF borra_pantalla  192 lineas de la pagina 0, sin interrupcion
+D 0xBA0A 0xBA10 SIN_USO_BA0A  Cola de un bucle: nadie llega
+L 0xBA10 dice_boton  Select and Push Button
+D 0xBA13 0xBA2E T_PUSH  "Select and Push Button"
+L 0xBA2E dice_boton_fin  Vuelve
+L 0xBA3E en_ventana_b2x  La casilla E, D, ¿esta en la ventana? Acarreo si no
+L 0xBB8C fila_teclado  A = la fila A del teclado
+B 0xBB99 ===== RUTINAS DE TEXTO QUE SE COPIAN A LA RAM =====
+L 0xBB99 r_piso  A 0xEB08: el nombre del piso o la palabra
+D 0xBB9C 0xBBB1 T_HUECO_16  16 espacios
+L 0xBBB1 r_piso_fin  Vuelve
+L 0xBBB2 r_numero  A 0xEB27: tres cifras
+D 0xBBB5 0xBBBD T_HUECO_3  Tres espacios
+L 0xBBBD r_numero_fin  Vuelve
+D 0xBBBE 0xBBD1 SIN_USO_BBBE  Otra de diez espacios: nadie la copia
+L 0xBBD1 r_clave  A 0xEAE9: tres letras
+D 0xBBD4 0xBBDC T_HUECO_3B  Tres espacios
+L 0xBBDC r_clave_fin  Vuelve
+L 0xBBDD r_nombre  A 0xEACA: 16 letras
+D 0xBBE0 0xBBF5 T_HUECO_16B  16 espacios
+L 0xBBF5 r_nombre_fin  Vuelve
+B 0xBBF6 ===== EL PAC DE PANASONIC =====
+L 0xBBF6 pac_borra  Un KB a cero
+L 0xBC09 pac_apunta_clave  Guarda la clave del piso; si es otro jugador, empieza de nuevo
+L 0xBC17 pac_ap_a  ¿Es el mismo?
+L 0xBC20 pac_ap_b  La siguiente
+L 0xBC26 pac_ap_c  Su nombre
+L 0xBC31 pac_ap_d  Tres letras por piso
+L 0xBC4A pac_guarda  Guarda la MP, la experiencia y la vida
+L 0xBC58 pac_gu_a  ¿Es el mismo?
+L 0xBC61 pac_gu_b  La siguiente
+L 0xBC67 pac_gu_c  Su nombre
+L 0xBC72 pac_gu_d  Los tres numeros
+L 0xBC87 pac_piso  ¿Esta la clave de ese piso?
+C 0xBC98 un cero: no
+L 0xBC9D pac_partida  Recupera el nombre y los tres numeros
+C 0xBCA5 sin nombre no hay partida
+L 0xBCC5 pac_vuelve  Repone el cartucho
+L 0xBCCD pac_vuelve_no  Lo mismo, con acarreo
+L 0xBCD0 pac_no  Acarreo
+L 0xBCD6 pac_busca  Mira las cuatro ranuras y sus subranuras
+C 0xBCDC ¿esta ampliada?
+L 0xBCDC pac_busca_a  Una
+L 0xBCE7 pac_busca_b  Las cuatro de dentro
+L 0xBCEA pac_busca_c  ¿Es un PAC?
+C 0xBCF3 no hay
+L 0xBCFA pac_busca_d  Si no tiene lo nuestro, se borra
+L 0xBD02 pac_busca_e  Repone el cartucho
+L 0xBD0A pac_ampliada  Subranura a subranura
+C 0xBD14 la 1
+C 0xBD1D la 2
+C 0xBD26 la 3
+L 0xBD30 pac_ampliada_si  Esta
+L 0xBD33 pac_prueba  ¿Hay un PAC en la ranura A? Acarreo si no
+C 0xBD40 0x4D y 0x69 en 0x5FFE: abre la SRAM
+C 0xBD4A escribe algo
+C 0xBD52 ¿se queda?
+C 0xBD56 y con la SRAM cerrada
+C 0xBD5C ya no debe estar
+C 0xBD66 repone lo que habia
+L 0xBD6D pac_prueba_no  No es
+L 0xBD71 pac_nuevo  La borra y le pone la firma
+C 0xBD77 1 KB
+L 0xBD8A pac_abre  Lo pone en 0x4000 y abre la SRAM; acarreo si no hay
+L 0xBD9E pac_cierra  Vuelve el cartucho a 0x4000
+L 0xBDA8 pac_firma  ¿Esta la firma?
+L 0xBDB0 pac_firma_a  Una letra
+D 0xBDBA 0xBDCA FIRMA_PAC  "RETURN OF ISHTAR"
+D 0xBDCA 0xC000 LIBRE_02  0xFF hasta el final del banco
+F 0xBDCA 16
+D 0x8000 0x8100 ENEMIGOS  Donde empieza la lista de cada piso (128)
+D 0x8100 0xA1DD ENEMIGOS_LISTAS  Por piso: las clases que salen (Y en la VRAM, clase y lista de dibujos) hasta 0xFFFF, y los enemigos (X, Y y clase) hasta 0xFFFF
+D 0xA1DD 0xA4CD FIGURAS  Que cuatro trozos forman cada figura, por clase, rumbo y paso
+D 0xA4CD 0xA816 LISTAS_DIBUJOS  Que dibujos se cargan para cada clase; 0xFFFF acaba
+D 0xA816 0xA99C CLASES  Las 65 clases: vida, vida que da a Gil (BCD, bajo y alto) y experiencia
+F 0x8000 w8
+F 0x8100 16
+F 0xA1DD 4
+F 0xA4CD 16
+F 0xA816 6
+D 0xA99C 0xA9B2 SIN_USO_POTENCIAS  Las potencias de dos, de 0x20 a 0x8000: nadie las lee
+F 0xA99C w8
+C 0xAB7E la segunda fila
+C 0xAB8C la tercera
+C 0xAB9B la cuarta
+C 0xAB70 la primera: 0x24 0x25 0x28 0x29
+C 0xAB7F 0x26 0x27, el color y 0x2B
+C 0xAB8D 0x2C 0x2D 0x30 0x31
+C 0xAB9C 0x2E 0x2F 0x32 0x33
+C 0xB9C8 Y = 0xD8
+C 0xB9CB X
+C 0xB9CE dibujo 0 y 4
+C 0xB9D3 cuatro patrones por sprite
+C 0xB94F el puerto, de la BIOS
+C 0xB953 el de control
+C 0xB957 bit 7: es un registro
+C 0xB720 32 letras
+C 0xB725 la tabla
+C 0xB72A en ASCII
+C 0xABC0 la primera fila: 0x3C 0x3D 0x3F 0x40
+B 0xB9D8 --- copia de b00:778A ---
+L 0xB9D8 pon_vram_b2  Prepara la VRAM para escribir en DE (+ 0x10000 no: DE son los 16 bits)
+B 0xBA3E --- copia de b00:7215 ---
+C 0xBA42 tres casillas de margen a la izquierda
+C 0xBA47 ¿la ventana llega al borde del piso?
+C 0xBA53 32 de ancho y tres de margen
+L 0xBA5E en_ventana_borde_b2  La ventana da la vuelta por la derecha
+L 0xBA74 en_ventana_otro_b2  Al otro lado del borde
+L 0xBA82 en_ventana_cero_b2  La ventana empieza en las tres primeras
+L 0xBA9B en_ventana_cero_a_b2  Columna 0
+L 0xBA9D en_ventana_cero_b_b2  Dentro
+L 0xBAB7 en_ventana_x0_b2  Columna 0
+L 0xBABA en_ventana_menos_b2  Asoma por la izquierda: 1, 2 o 3 casillas fuera
+L 0xBAC8 en_ventana_menos_a_b2  Columna 0
+L 0xBACB en_ventana_mas_b2  Asoma por la derecha: 4, 5 o 6
+L 0xBADF en_ventana_y_b2  Y lo mismo a lo alto
+C 0xBAEA 24 de alto
+L 0xBB01 en_ventana_y_borde_b2  La ventana da la vuelta por abajo
+L 0xBB17 en_ventana_y_otro_b2  Al otro lado
+L 0xBB24 en_ventana_y_cero_b2  Empieza en las tres primeras
+L 0xBB3D en_ventana_y_cero_a_b2  Fila 0
+L 0xBB3F en_ventana_y_cero_b_b2  Dentro
+L 0xBB58 en_ventana_y0_b2  Fila 0
+L 0xBB5B en_ventana_y_menos_b2  Asoma por arriba
+L 0xBB69 en_ventana_y_menos_a_b2  Fila 0
+L 0xBB6C en_ventana_y_mas_b2  Asoma por abajo
+L 0xBB80 en_ventana_si_b2  C columna, B fila
+L 0xBB8A en_ventana_no_b2  Fuera
+B 0xBA2F --- copia de b00:7554 ---
+L 0xBA2F azar_b2  A = un numero menor que B, con los bytes que van saliendo y el registro R
+L 0xBA34 azar_a_b2  Otro, hasta que valga
+B 0xAD63 --- copia de b00:6BC3 ---
+L 0xAD63 suma_x_b2  A + B, en 128 columnas
+L 0xAD6A resta_x_b2  A - B, en 128 columnas
+L 0xAD6F suma_y_b2  A + B, en 64 filas
+L 0xAD76 resta_y_b2  A - B, en 64 filas
+B 0xAD7B --- copia de b01:8F14 ---
+L 0xAD7B cifras_3_b2  HL en BCD (L las centenas) a tres letras: B, C y A
+C 0xAD81 sin ceros delante
+L 0xAD85 cifras_3_a_b2  La primera
+L 0xAD97 cifras_3_b_b2  La segunda
+C 0xAD9A la tercera
+L 0xB60A muertos_c_B60A
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0xa9b2 elige_piso: Arriba y abajo cambian de piso
+C 0xa9b5 muertos: GAME OVER y la palabra de paso
+C 0xa9b8 ensena_clave_piso: NEXT ROOM IS ... AND ROOM PASS IS ...
+C 0xa9bb descifra: Las diez letras otra vez a numeros
+C 0xa9be mira_clave: ¿Es la escrita la del piso?
+C 0xa9c1 fuegos: Sin tiempo
+C 0xa9c4 felicita: La banda, el mapa de la calle y el texto
+C 0xa9c7 banda: 16 dibujos de b0B
+C 0xa9ca mandos: Ki
+C 0xa9cd fila_teclado: A = la fila A del teclado
+C 0xa9d0 enciende: Sin clic de teclas, el sonido a la RAM, SCREEN 5 y a buscar el PAC
+C 0xa9d3 aprendidos: De cada libro, cuantos
+C 0xa9d6 puntos: El nombre de los jugadores y los puntos, que son la MP de Ki
+C 0xa9d9 pac_busca: Mira las cuatro ranuras y sus subranuras
+C 0xa9dc pac_partida: Recupera el nombre y los tres numeros
+C 0xa9df pac_piso: ¿Esta la clave de ese piso?
+C 0xa9e2 fichas: Ki y Gil a cero, menos el sitio, la MP, la experiencia y la vida
+C 0xa9e5 color_escudo: El escudo de Ki cambia de color segun lo que aguanta
+C 0xa9e8 puerta_abre: El de la abierta en la casilla de Ki
+C 0xa9eb puerta_cierra: El dibujo de la puerta cerrada, 4 x 4 casillas
+C 0xa9ee letrero_paso: Al cruzar
+C 0xa9f1 letrero_demo: Solo en la demostracion
+C 0xa9f4 color_muro: El color 10, distinto cada 32 pisos
+C 0xa9f7 pon_paleta: Los 16 colores
+C 0xa9fa gil_sube: Si no esta en la primera fila de la ventana
+C 0xa9fd gil_derecha_paso: Si no esta en la columna 30
+C 0xaa00 gil_baja: Si no esta en la fila 20
+C 0xaa03 gil_izquierda_paso: Si no esta en la columna 0
+C 0xaa06 pon_tiempos: Los 128 pisos, a 0x0120
+C 0xaa09 pac_borra: Un KB a cero
+C 0xaa0c dice_palabra: GAME OVER y YOUR LAST PASSWORD WERE ...
+C 0xaa0f 0xE7BC cuenta de cuadros
+C 0xaa16 pon_vram_b2: Prepara la VRAM para escribir en DE
+C 0xaa24 0xE304 tiempo de cada piso (128 x 2, BCD)
+C 0xaa27 0xE304 tiempo de cada piso (128 x 2, BCD)
+C 0xaa33 0xFFE7 copia de R#8
+C 0xaa38 0xFFE7 copia de R#8
+C 0xaa3d wrtvdp_bios: A al registro B
+C 0xaa41 0xE44A Gil: fila en la ventana
+C 0xaa46 +0x02 Y, en casillas (0 a 63)
+C 0xaa4b resta_y_b2: A - B, en 64 filas
+C 0xaa4e +0x02 Y, en casillas (0 a 63)
+C 0xaa52 0xE449 Gil: columna en la ventana
+C 0xaa58 +0x01 X, en casillas (0 a 127)
+C 0xaa5d suma_x_b2: A + B, en 128 columnas
+C 0xaa60 +0x01 X, en casillas (0 a 127)
+C 0xaa64 0xE44A Gil: fila en la ventana
+C 0xaa6a +0x02 Y, en casillas (0 a 63)
+C 0xaa6f suma_y_b2: A + B, en 64 filas
+C 0xaa72 +0x02 Y, en casillas (0 a 63)
+C 0xaa76 0xE449 Gil: columna en la ventana
+C 0xaa7b +0x01 X, en casillas (0 a 127)
+C 0xaa80 resta_x_b2: A - B, en 128 columnas
+C 0xaa83 +0x01 X, en casillas (0 a 127)
+C 0xaa87 0xE300 piso
+C 0xaab6 wrtvdp_bios: A al registro B
+C 0xaacd pon_colores_a: Tres bytes
+C 0xab00 0xF014 pasos que quedan de la demostracion
+C 0xab05 escribe: Detras del call
+C 0xab1a banco 0
+C 0xab1b 0x67FF mapper: ventana 0x4000
+C 0xab1f 0xF017 ha caido por una trampa
+C 0xab25 0xEA49 ya se ha sentado
+C 0xab2f borra_pantalla: 192 lineas de la pagina 0, sin interrupcion
+C 0xab32 escribe: Detras del call
+C 0xab41 borra_pantalla: 192 lineas de la pagina 0, sin interrupcion
+C 0xab44 escribe: Detras del call
+C 0xab57 borra_pantalla: 192 lineas de la pagina 0, sin interrupcion
+C 0xab5a escribe: Detras del call
+C 0xab6b banco 0
+C 0xab6c 0x67FF mapper: ventana 0x4000
+C 0xaba8 0xE427 Ki: X, en casillas
+C 0xabaf HL un bit a la derecha...
+C 0xabfc 0xE9FA escudo en marcha
+C 0xac01 0xE9F9 Thunder Bolt en marcha
+C 0xac09 0xE8D1 los ocho sprites de los hechizos
+C 0xac0c sin acarreo
+C 0xac14 0xE435 aguante del escudo (BCD alto)
+C 0xac22 color_escudo_1: Morado
+C 0xac2c color_escudo_2: Rojo oscuro
+C 0xac36 color_escudo_3: Amarillo
+C 0xac40 color_escudo_4: Verde oscuro
+C 0xac45 sin acarreo
+C 0xac48 color_escudo_5: Blanco
+C 0xac4c color_escudo_pon: Sus 64 lineas
+C 0xac51 color_escudo_pon: Sus 64 lineas
+C 0xac56 color_escudo_pon: Sus 64 lineas
+C 0xac5b color_escudo_pon: Sus 64 lineas
+C 0xac60 color_escudo_pon: Sus 64 lineas
+C 0xac67 pon_vram_b2: Prepara la VRAM para escribir en DE
+C 0xac6f color_escudo_a: Una
+C 0xac76 wrtvdp_bios: A al registro B
+C 0xac7c 0xEB80 la barra
+C 0xac82 pon_vram_b2: Prepara la VRAM para escribir en DE
+C 0xac89 0xE427 Ki: X, en casillas
+C 0xac8d 0xE42E MP de Ki, la suya
+C 0xac91 0xE43B experiencia ganada en el piso
+C 0xac95 0xE44E vida maxima de Gil (BCD)
+C 0xac99 0xE433 MP que le queda a Ki en el piso
+C 0xac9d 0xE453 vida de Gil (BCD, alto)
+C 0xaca1 0xE426 Ki: vive
+C 0xaca4 0xE427 Ki: X, en casillas
+C 0xacaf 0xE453 vida de Gil (BCD, alto)
+C 0xacb3 0xE433 MP que le queda a Ki en el piso
+C 0xacb7 0xE44E vida maxima de Gil (BCD)
+C 0xacbb 0xE43B experiencia ganada en el piso
+C 0xacbf 0xE42E MP de Ki, la suya
+C 0xacc3 0xE427 Ki: X, en casillas
+C 0xacc8 0xE426 Ki: vive
+C 0xaccb 0xE446 Gil: vive
+C 0xacd0 0xE42B Ki: rumbo
+C 0xacd3 0xE44B Gil: rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0xacd6 0xE427 Ki: X, en casillas
+C 0xacdb suma_x_b2: A + B, en 128 columnas
+C 0xacde 0xE447 Gil: X, en casillas (0 a 127)
+C 0xace1 0xE428 Ki: Y, en casillas
+C 0xace4 0xE448 Gil: Y, en casillas (0 a 63)
+C 0xace9 0xE431 clase de Ki (0x41)
+C 0xacf4 fichas_a: El tiempo del piso
+C 0xacf6 0xE41C Duo Dimension: recargar el piso
+C 0xacfa fichas_a: El tiempo del piso
+C 0xacff 0xE433 MP que le queda a Ki en el piso
+C 0xad05 0xE453 vida de Gil (BCD, alto)
+C 0xad09 0xE41C Duo Dimension: recargar el piso
+C 0xad0e 0xE9F1 el boton, antes
+C 0xad15 wrtvdp_bios: A al registro B
+C 0xad18 0xE300 piso
+C 0xad1d x2
+C 0xad25 0xE9FE tiempo que queda (BCD, alto)
+C 0xad29 0xE7AB el marcador, en letras
+C 0xad36 0xE404 See Status: se ve el tiempo
+C 0xad3a fichas_b: La vida de ahora, la barra y la maxima
+C 0xad3c cifras_tiempo: El tiempo, a sus tres letras
+C 0xad3f 0xE453 vida de Gil (BCD, alto)
+C 0xad42 cifras_3_b2: HL en BCD
+C 0xad45 0xE7B2 la vida, en letras
+C 0xad52 0xE44E vida maxima de Gil (BCD)
+C 0xad55 cifras_3_b2: HL en BCD
+C 0xad5e banco 0
+C 0xad5f 0x67FF mapper: ventana 0x4000
+C 0xad64 ¿pasa del borde?
+C 0xad67 da la vuelta: 128 casillas de ancho
+C 0xad70 ¿pasa del borde?
+C 0xad73 da la vuelta: 64 casillas de alto
+C 0xad7f cifras_3_a_b2: La primera
+C 0xad85 a ASCII
+C 0xad89 la cifra alta
+C 0xad8f cifras_3_b_b2: La segunda
+C 0xad93 cifras_3_b_b2: La segunda
+C 0xad97 a ASCII
+C 0xad9b 0 a 15
+C 0xad9d a ASCII
+C 0xada0 0xE7AF el tiempo, en letras
+C 0xada3 0xE9FE tiempo que queda (BCD, alto)
+C 0xadaa cifras_tiempo_a: La segunda
+C 0xadb0 a ASCII
+C 0xadb6 la cifra alta
+C 0xadbc cifras_tiempo_b: La tercera
+C 0xadc0 cifras_tiempo_b: La tercera
+C 0xadc4 a ASCII
+C 0xadc9 0 a 15
+C 0xadcb a ASCII
+C 0xaddd 0xEAE9 rutina de texto en RAM, 2
+C 0xade8 0xEB08 rutina de texto en RAM, 3
+C 0xadf3 0xEAD1 sus letras
+C 0xae03 0xEB27 rutina de texto en RAM, 4
+C 0xae13 0xE42E MP de Ki, la suya
+C 0xae17 0xEB29 puntos, BCD bajo
+C 0xae1c en BCD
+C 0xae21 en BCD
+C 0xae26 en BCD
+C 0xae29 ¿BC = 0?
+C 0xae2b puntos_a: La MP pasada a BCD, sumando de uno en uno
+C 0xae2e 0xEB27 rutina de texto en RAM, 4
+C 0xae31 0xEB17 las cifras de los puntos
+C 0xae37 la cifra alta
+C 0xae3d a ASCII
+C 0xae42 0 a 15
+C 0xae44 a ASCII
+C 0xae49 puntos_b: Dos cifras por byte
+C 0xae54 banco 0
+C 0xae55 0x67FF mapper: ventana 0x4000
+C 0xae59 escribe: Detras del call
+C 0xae6c escribe: Detras del call
+C 0xae7f escribe: Detras del call
+C 0xaea1 aprendidos_libro: El mas caro que se pueda
+C 0xaea4 0xE40F libros: hechizos aprendidos y elegido (6 x 2)
+C 0xaeae aprendidos_libro: El mas caro que se pueda
+C 0xaeb1 0xE411 libro 1: aprendidos
+C 0xaebb aprendidos_libro: El mas caro que se pueda
+C 0xaebe 0xE413 libro 2: aprendidos
+C 0xaec8 aprendidos_libro: El mas caro que se pueda
+C 0xaecb 0xE415 libro 3: aprendidos
+C 0xaed5 aprendidos_libro: El mas caro que se pueda
+C 0xaed8 0xE417 libro 4: aprendidos
+C 0xaee2 aprendidos_libro: El mas caro que se pueda
+C 0xaee5 0xE419 libro 5: aprendidos
+C 0xaef2 0xE433 MP que le queda a Ki en el piso
+C 0xaef5 sin acarreo
+C 0xaefd aprendidos_libro: El mas caro que se pueda
+C 0xaf81 0xF3DB CLIKSW
+C 0xaf85 banco 6
+C 0xaf87 0x67FF mapper: ventana 0x4000
+C 0xaf8d 0xED00 cuenta de la interrupcion
+C 0xaf95 banco 0
+C 0xaf96 0x67FF mapper: ventana 0x4000
+C 0xaf99 0xF3E0 copia de R#1
+C 0xaf9e 0xF3E0 copia de R#1
+C 0xafa2 0xF3EB BDRCLR
+C 0xafb1 EXTROM
+C 0xafb5 0xFFE8 copia de R#9
+C 0xafba 0xFFE8 copia de R#9
+C 0xafbf wrtvdp_bios: A al registro B
+C 0xafc2 pac_busca: Mira las cuatro ranuras y sus subranuras
+C 0xafc6 0xF014 pasos que quedan de la demostracion
+C 0xafcc R15 del PSG
+C 0xafd0 mando 1
+C 0xafd4 R14
+C 0xafd8 el mando
+C 0xafda 0xE717 lo que da el mando: bit 4 A, bit 5 B
+C 0xafe2 mando 2
+C 0xafe6 R14
+C 0xafea el mando
+C 0xaff0 0xE719 rumbo del mando de Gil
+C 0xaff7 0xE718 rumbo del mando de Ki
+C 0xaffb mandos_gil: Si el mando 2 no dice nada
+C 0xaffd 0xE717 lo que da el mando: bit 4 A, bit 5 B
+C 0xb003 mandos_gil: Si el mando 2 no dice nada
+C 0xb009 0xE718 rumbo del mando de Ki
+C 0xb00e fila_teclado: A = la fila A del teclado
+C 0xb017 fila_teclado: A = la fila A del teclado
+C 0xb01d mandos_a: El boton B, con M o con N
+C 0xb021 mandos_a: El boton B, con M o con N
+C 0xb02c 0xE719 rumbo del mando de Gil
+C 0xb033 fila_teclado: A = la fila A del teclado
+C 0xb043 fila_teclado: A = la fila A del teclado
+C 0xb04e fila_teclado: A = la fila A del teclado
+C 0xb05b rumbo: De los cuatro bits del mando a 0
+C 0xb05e 0xE719 rumbo del mando de Gil
+C 0xb091 banco b
+C 0xb093 0x67FF mapper: ventana 0x4000
+C 0xb099 0xE709 orden del VDP: X de origen
+C 0xb09f 0xE70B Y de origen
+C 0xb0a5 0xE70D X de destino
+C 0xb0a8 0xE70F Y de destino
+C 0xb0b1 dibuja: DE a la VRAM con una HMMC
+C 0xb0b4 0xE709 orden del VDP: X de origen
+C 0xb0bb 0xE709 orden del VDP: X de origen
+C 0xb0bf banda_a: Uno
+C 0xb0c6 pon_vram_b2: Prepara la VRAM para escribir en DE
+C 0xb0c9 Y = 0xD8: fuera de la vista
+C 0xb0da banco 9
+C 0xb0f3 felicita_a: Una
+C 0xb0f5 banda: 16 dibujos de b0B
+C 0xb0f8 borra_pantalla: 192 lineas de la pagina 0, sin interrupcion
+C 0xb0fb escribe: Detras del call
+C 0xb114 escribe: Detras del call
+C 0xb12d escribe: Detras del call
+C 0xb148 escribe: Detras del call
+C 0xb169 escribe: Detras del call
+C 0xb181 escribe: Detras del call
+C 0xb197 escribe: Detras del call
+C 0xb1b0 escribe: Detras del call
+C 0xb1c1 banco 0
+C 0xb1c2 0x67FF mapper: ventana 0x4000
+C 0xb1c6 0xE300 piso
+C 0xb1d6 +0x00 vive
+C 0xb1da fuegos_b: La siguiente ficha
+C 0xb1de azar_b2: A = un numero menor que B, con los bytes que van saliendo y el registr
+C 0xb1e5 azar_b2: A = un numero menor que B, con los bytes que van saliendo y el registr
+C 0xb1eb azar_b2: A = un numero menor que B, con los bytes que van saliendo y el registr
+C 0xb1ef en_ventana_b2x: La casilla E, D, ¿esta en la ventana? Acarreo si no
+C 0xb202 +0x00 vive
+C 0xb206 +0x01 X, en casillas (0 a 127)
+C 0xb209 +0x02 Y, en casillas (0 a 63)
+C 0xb20c +0x03 columna en la ventana
+C 0xb210 +0x04 fila en la ventana
+C 0xb214 +0x05 rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0xb21c +0x09 vida, BCD bajo
+C 0xb222 azar_b2: A = un numero menor que B, con los bytes que van saliendo y el registr
+C 0xb227 +0x0B clase
+C 0xb22a +0x0D turno (0 a 3)
+C 0xb22e +0x0F fuera de la ventana
+C 0xb236 fuegos_a: Una ficha libre
+C 0xb239 sprites_menu: Los dos del menu, fuera
+C 0xb23d un `jp`: vuelve la interrupcion
+C 0xb23f 0xFD9F H.TIMI
+C 0xb245 0xFDA0 a donde salta H.TIMI
+C 0xb249 borra_pantalla: 192 lineas de la pagina 0, sin interrupcion
+C 0xb24c escribe: Detras del call
+C 0xb26c dice_boton: Select and Push Button
+C 0xb272 0xEB08 rutina de texto en RAM, 3
+C 0xb27d 0xEB27 rutina de texto en RAM, 4
+C 0xb285 mando_menu: El mando 1 o el teclado, con el boton de uno en uno
+C 0xb288 0xE7BC cuenta de cuadros
+C 0xb28d elige_piso_f: ¿Boton?
+C 0xb291 0xE7BC cuenta de cuadros
+C 0xb294 banco 3
+C 0xb296 0x67FF mapper: ventana 0x4000
+C 0xb299 0xEB6A piso elegido
+C 0xb29f x2
+C 0xb2a0 x4
+C 0xb2a1 x8
+C 0xb2a2 x16
+C 0xb2a7 0xEB0F el nombre del piso
+C 0xb2ba elige_piso_c: Tres cifras
+C 0xb2be en BCD
+C 0xb2c2 en BCD
+C 0xb2c4 elige_piso_b: 128 menos el numero
+C 0xb2c7 a ASCII
+C 0xb2cd la cifra alta
+C 0xb2d3 a ASCII
+C 0xb2d9 0 a 15
+C 0xb2db a ASCII
+C 0xb2e6 0xE718 rumbo del mando de Ki
+C 0xb2eb elige_piso_d: Arriba
+C 0xb2ed 0xEB6A piso elegido
+C 0xb2f1 elige_piso_f: ¿Boton?
+C 0xb2f4 elige_piso_e: Ese
+C 0xb2f8 elige_piso_f: ¿Boton?
+C 0xb2fa 0xEB6A piso elegido
+C 0xb300 elige_piso_f: ¿Boton?
+C 0xb302 0xEB6A piso elegido
+C 0xb305 0xE717 lo que da el mando: bit 4 A, bit 5 B
+C 0xb30b elige_piso_a: Cada ocho cuadros
+C 0xb316 0xEB85 no hay PAC
+C 0xb31a pide_clave: Tres letras, con un teclado en la pantalla
+C 0xb31c 0xF015 ranura del PAC (0xFF: no hay)
+C 0xb320 clave_sobra: Con el PAC no se pide
+C 0xb323 borra_pantalla: 192 lineas de la pagina 0, sin interrupcion
+C 0xb326 escribe: Detras del call
+C 0xb348 escribe: Detras del call
+C 0xb35d escribe: Detras del call
+C 0xb372 escribe: Detras del call
+C 0xb387 escribe: Detras del call
+C 0xb39c escribe: Detras del call
+C 0xb3b1 escribe: Detras del call
+C 0xb3bc dice_boton: Select and Push Button
+C 0xb3c2 0xEB08 rutina de texto en RAM, 3
+C 0xb3cf mando_menu: El mando 1 o el teclado, con el boton de uno en uno
+C 0xb3d2 0xE7BC cuenta de cuadros
+C 0xb3d7 pide_clave_i: El cursor, y la letra que senala
+C 0xb3da 0xE7BC cuenta de cuadros
+C 0xb3dd 0xE718 rumbo del mando de Ki
+C 0xb3e2 pide_clave_c: A la derecha
+C 0xb3e4 0xEB6C teclado: fila
+C 0xb3e8 pide_clave_b: Fila
+C 0xb3ed 0xEB6C teclado: fila
+C 0xb3f0 pide_clave_i: El cursor, y la letra que senala
+C 0xb3f4 pide_clave_e: Abajo
+C 0xb3f6 0xEB6D teclado: columna
+C 0xb3fc pide_clave_d: Columna
+C 0xb3ff 0xEB6D teclado: columna
+C 0xb402 pide_clave_i: El cursor, y la letra que senala
+C 0xb406 pide_clave_g: A la izquierda
+C 0xb408 0xEB6C teclado: fila
+C 0xb40e pide_clave_f: Fila
+C 0xb411 0xEB6C teclado: fila
+C 0xb414 pide_clave_i: El cursor, y la letra que senala
+C 0xb418 pide_clave_i: El cursor, y la letra que senala
+C 0xb41a 0xEB6D teclado: columna
+C 0xb41e pide_clave_h: Columna
+C 0xb423 0xEB6D teclado: columna
+C 0xb426 0xEB6C teclado: fila
+C 0xb42a x2
+C 0xb42d x2
+C 0xb42e x4
+C 0xb42f x8: puntos
+C 0xb434 0xEB6D teclado: columna
+C 0xb43c x2
+C 0xb43d x4
+C 0xb43e x8: puntos
+C 0xb443 x2
+C 0xb446 x2
+C 0xb447 x4
+C 0xb44c x2
+C 0xb459 0xEB6B letra de la clave
+C 0xb463 0xE717 lo que da el mando: bit 4 A, bit 5 B
+C 0xb468 pide_clave_j: Boton B
+C 0xb46b 0xE7BC cuenta de cuadros
+C 0xb471 pide_clave_k: Una menos
+C 0xb473 0xEB6B letra de la clave
+C 0xb479 pide_clave_fin: Las tres, a comprobar
+C 0xb47c 0xEB6B letra de la clave
+C 0xb47f pide_clave_l: El segundo sprite, debajo de la letra
+C 0xb483 pide_clave_l: El segundo sprite, debajo de la letra
+C 0xb486 0xE7BC cuenta de cuadros
+C 0xb489 0xEB6B letra de la clave
+C 0xb48d pide_clave_l: El segundo sprite, debajo de la letra
+C 0xb490 0xEB6B letra de la clave
+C 0xb49a 0xEB6B letra de la clave
+C 0xb49f x2
+C 0xb4a0 x4
+C 0xb4a1 x8: puntos
+C 0xb4a8 pide_clave_a: Cada ocho cuadros
+C 0xb4ae 0xEB15 la clave que se escribe
+C 0xb4b1 0xEB5E clave escrita
+C 0xb4ba un `ret`: sin interrupcion
+C 0xb4bc 0xFD9F H.TIMI
+C 0xb4bf banco 0
+C 0xb4c0 0x67FF mapper: ventana 0x4000
+C 0xb4c6 un `ret`: sin interrupcion
+C 0xb4c8 0xFD9F H.TIMI
+C 0xb4cb banco 0
+C 0xb4cc 0x67FF mapper: ventana 0x4000
+C 0xb4d2 borra_pantalla: 192 lineas de la pagina 0, sin interrupcion
+C 0xb4da wrtvdp_bios: A al registro B
+C 0xb4e1 0xEACA rutina de texto en RAM, 1
+C 0xb4ec 0xEAE9 rutina de texto en RAM, 2
+C 0xb4f4 0xE300 piso
+C 0xb4fa x4
+C 0xb4fb x8
+C 0xb4fc x16
+C 0xb501 0xEAD1 sus letras
+C 0xb508 banco 3
+C 0xb50a 0x67FF mapper: ventana 0x4000
+C 0xb513 0xEB51 clave del piso (3 letras)
+C 0xb516 0xEAF0 sus letras
+C 0xb51e escribe: Detras del call
+C 0xb535 escribe: Detras del call
+C 0xb550 pac_apunta_clave: Guarda la clave del piso
+C 0xb553 banco 0
+C 0xb554 0x67FF mapper: ventana 0x4000
+C 0xb558 0xE300 piso
+C 0xb55d clave_de: A = piso
+C 0xb55f da la vuelta: 64 casillas de alto
+C 0xb564 letra: A = una de las 32 letras de la clave
+C 0xb567 0xEB51 clave del piso (3 letras)
+C 0xb573 clave_suma: Uno
+C 0xb577 ... y entra en e
+C 0xb579 sale un bit de A...
+C 0xb57a ... y entra en e
+C 0xb57c sale un bit de A...
+C 0xb57d ... y entra en e
+C 0xb580 letra: A = una de las 32 letras de la clave
+C 0xb587 letra: A = una de las 32 letras de la clave
+C 0xb58e 0xEB6A piso elegido
+C 0xb591 ¿pasa del borde?
+C 0xb593 mira_clave_a: Tres letras
+C 0xb595 da la vuelta: 64 casillas de alto
+C 0xb597 clave_de: A = piso
+C 0xb59a 0xEB51 clave del piso (3 letras)
+C 0xb59d 0xEB5E clave escrita
+C 0xb5a4 mira_clave_no: No
+C 0xb5a8 mira_clave_b: Una
+C 0xb5ae un `ret`: sin interrupcion
+C 0xb5b0 0xFD9F H.TIMI
+C 0xb5b3 0xF014 pasos que quedan de la demostracion
+C 0xb5b7 muertos_i: A otra partida
+C 0xb5bf wrtvdp_bios: A al registro B
+C 0xb5c5 pon_vram_b2: Prepara la VRAM para escribir en DE
+C 0xb5c8 Y = 0xD8: fuera de la vista
+C 0xb5cc dice_palabra: GAME OVER y YOUR LAST PASSWORD WERE ...
+C 0xb5cf 0xE42E MP de Ki, la suya
+C 0xb5d2 0xE43B experiencia ganada en el piso
+C 0xb5d7 muertos_a: 65.535
+C 0xb5d9 x2
+C 0xb5da muertos_b: ¿MP a cero?
+C 0xb5df ¿HL = 0?
+C 0xb5e1 muertos_j: Sin MP
+C 0xb5e3 sin acarreo
+C 0xb5e6 muertos_sube: Gana la mitad de su MP, y 3.000 como mucho
+C 0xb5ea 0xE42E MP de Ki, la suya
+C 0xb5ef HL un bit a la derecha...
+C 0xb5fa sin acarreo
+C 0xb5ff muertos_c: Como mucho 65.535
+C 0xb605 muertos_c_B60A
+C 0xb60a 0xE42E MP de Ki, la suya
+C 0xb60d ¿BC = 0?
+C 0xb60f muertos_j: Sin MP
+C 0xb614 sin acarreo
+C 0xb617 muertos_d: Pasado a BCD
+C 0xb624 en BCD
+C 0xb628 en BCD
+C 0xb62b ¿BC = 0?
+C 0xb62d muertos_e: De uno en uno
+C 0xb62f 0xE44E vida maxima de Gil (BCD)
+C 0xb635 en BCD
+C 0xb639 en BCD
+C 0xb640 sin acarreo
+C 0xb643 muertos_f: Apuntada
+C 0xb64a 0xE44E vida maxima de Gil (BCD)
+C 0xb650 0xE43B experiencia ganada en el piso
+C 0xb653 pac_guarda: Guarda la MP, la experiencia y la vida
+C 0xb656 banco 0
+C 0xb657 0x67FF mapper: ventana 0x4000
+C 0xb65a v_otra: Otra partida
+C 0xb660 0xE42E MP de Ki, la suya
+C 0xb666 0xE44E vida maxima de Gil (BCD)
+C 0xb669 muertos_g: La experiencia, a cero
+C 0xb66b borra_pantalla: 192 lineas de la pagina 0, sin interrupcion
+C 0xb66e escribe: Detras del call
+C 0xb67f escribe: Detras del call
+C 0xb6a1 0xEB27 rutina de texto en RAM, 4
+C 0xb6a9 cifra: De la MP, la experiencia, la vida y el nombre a diez letras
+C 0xb6ac 0xEB47 palabra de paso de la partida (10 letras)
+C 0xb6ba banco 0
+C 0xb6bb 0x67FF mapper: ventana 0x4000
+C 0xb6bf 0xE405 nombre del jugador y sus dos marcas
+C 0xb6c8 cifra_a: Ocho bytes
+C 0xb6dd HL un bit a la izquierda...
+C 0xb6e1 HL un bit a la izquierda...
+C 0xb6e5 HL un bit a la izquierda...
+C 0xb6e9 HL un bit a la izquierda...
+C 0xb6f2 0 a 15
+C 0xb700 0xEB47 palabra de paso de la partida (10 letras)
+C 0xb711 cifra_d: Uno
+C 0xb715 cifra_c: Los siete bytes, un bit a la izquierda
+C 0xb717 letra: A = una de las 32 letras de la clave
+C 0xb71d cifra_b: Cinco bits por letra
+C 0xb72d 0xEB54 palabra de paso escrita
+C 0xb73b descifra_c: Su numero
+C 0xb73f descifra_b: ¿Es esta?
+C 0xb747 descifra_a: Cada letra, a su numero
+C 0xb754 sale un bit de A...
+C 0xb755 ... y entra en e
+C 0xb757 sale un bit de A...
+C 0xb758 ... y entra en e
+C 0xb75a sale un bit de A...
+C 0xb75b ... y entra en e
+C 0xb764 sale un bit de e...
+C 0xb766 ... y entra en e
+C 0xb768 sale un bit de e...
+C 0xb76a ... y entra en e
+C 0xb76c sale un bit de A...
+C 0xb76d ... y entra en e
+C 0xb76f sale un bit de A...
+C 0xb770 ... y entra en e
+C 0xb772 sale un bit de A...
+C 0xb773 ... y entra en e
+C 0xb775 sale un bit de A...
+C 0xb776 ... y entra en e
+C 0xb77e sale un bit de A...
+C 0xb77f ... y entra en c
+C 0xb78c sale un bit de A...
+C 0xb78d ... y entra en c
+C 0xb78f sale un bit de A...
+C 0xb790 ... y entra en c
+C 0xb792 sale un bit de A...
+C 0xb793 ... y entra en c
+C 0xb795 sale un bit de A...
+C 0xb796 ... y entra en c
+C 0xb79a sale un bit de d...
+C 0xb79c ... y entra en d
+C 0xb79e sale un bit de d...
+C 0xb7a0 ... y entra en d
+C 0xb7a2 sale un bit de e...
+C 0xb7a4 ... y entra en d
+C 0xb7a6 sale un bit de e...
+C 0xb7a8 ... y entra en d
+C 0xb7aa sale un bit de e...
+C 0xb7ac ... y entra en d
+C 0xb7ae sale un bit de e...
+C 0xb7b0 ... y entra en d
+C 0xb7bd sale un bit de A...
+C 0xb7be ... y entra en c
+C 0xb7c0 sale un bit de A...
+C 0xb7c1 ... y entra en c
+C 0xb7c9 sale un bit de A...
+C 0xb7ca ... y entra en e
+C 0xb7cc sale un bit de A...
+C 0xb7cd ... y entra en e
+C 0xb7cf sale un bit de A...
+C 0xb7d0 ... y entra en e
+C 0xb7d2 sale un bit de A...
+C 0xb7d3 ... y entra en e
+C 0xb7d5 sale un bit de A...
+C 0xb7d6 ... y entra en e
+C 0xb7e2 sale un bit de A...
+C 0xb7e3 ... y entra en e
+C 0xb7e5 sale un bit de A...
+C 0xb7e6 ... y entra en e
+C 0xb7e8 sale un bit de A...
+C 0xb7e9 ... y entra en e
+C 0xb7f6 0xE42E MP de Ki, la suya
+C 0xb7fc 0xE43B experiencia ganada en el piso
+C 0xb802 HL un bit a la derecha...
+C 0xb806 HL un bit a la derecha...
+C 0xb80a HL un bit a la derecha...
+C 0xb80e HL un bit a la derecha...
+C 0xb812 0xE44E vida maxima de Gil (BCD)
+C 0xb818 0xEB47 palabra de paso de la partida (10 letras)
+C 0xb81b 0xEB54 palabra de paso escrita
+C 0xb822 descifra_no: No
+C 0xb826 descifra_d: ¿Sale la misma?
+C 0xb851 0x67FF mapper: ventana 0x4000
+C 0xb856 0xE7BF color del fondo
+C 0xb860 x4
+C 0xb861 x8: puntos
+C 0xb865 0xE709 orden del VDP: X de origen
+C 0xb86e x4
+C 0xb86f x8
+C 0xb870 0xE70B Y de origen
+C 0xb877 0xE70D X de destino
+C 0xb88a 0xE7BE color de la letra
+C 0xb892 0xE7C0 color del fondo, a la derecha
+C 0xb89b 0xE7BF color del fondo
+C 0xb8a5 escribe_b: Ocho bytes por letra, en b0B
+C 0xb8ab x2
+C 0xb8ac x4
+C 0xb8ad x8
+C 0xb8b2 0xE7C1 un dibujo de 16 x 16 ya pasado a color
+C 0xb8bb 0xE7BE color de la letra
+C 0xb8c0 escribe_e: El de la derecha
+C 0xb8c2 0 a 15
+C 0xb8c9 escribe_f: Los dos
+C 0xb8d2 escribe_d: Dos puntos
+C 0xb8d6 escribe_c: Una
+C 0xb8d8 0xE7C1 un dibujo de 16 x 16 ya pasado a color
+C 0xb8dc dibuja: DE a la VRAM con una HMMC
+C 0xb8e0 0xE709 orden del VDP: X de origen
+C 0xb8e7 0xE709 orden del VDP: X de origen
+C 0xb8ea escribe_a: Una letra
+C 0xb8ec espera_vdp_bios: Hasta que acabe la orden anterior
+C 0xb8f3 wrtvdp_bios: A al registro B
+C 0xb8f8 0xE709 orden del VDP: X de origen
+C 0xb919 wrtvdp_bios: A al registro B
+C 0xb921 lee_estado: A = el registro de estado A
+C 0xb927 dibuja_b: Ya
+C 0xb92b dibuja_a: Mientras la orden siga
+C 0xb92f dibuja_a: Mientras la orden siga
+C 0xb934 lee_estado: A = el registro de estado A
+C 0xb938 lee_estado: A = el registro de estado A
+C 0xb93e espera_vdp_bios: Hasta que acabe la orden anterior
+C 0xb95d R15 del PSG
+C 0xb961 mando 1
+C 0xb965 R14
+C 0xb969 el mando
+C 0xb96b 0xE717 lo que da el mando: bit 4 A, bit 5 B
+C 0xb96f rumbo: De los cuatro bits del mando a 0
+C 0xb972 0xE718 rumbo del mando de Ki
+C 0xb976 0xE717 lo que da el mando: bit 4 A, bit 5 B
+C 0xb979 mando_menu_b: El boton solo cuenta al soltarlo
+C 0xb97e 0xE717 lo que da el mando: bit 4 A, bit 5 B
+C 0xb981 mando_menu_b: El boton solo cuenta al soltarlo
+C 0xb987 0xE718 rumbo del mando de Ki
+C 0xb98c fila_teclado: A = la fila A del teclado
+C 0xb995 fila_teclado: A = la fila A del teclado
+C 0xb99c mando_menu_a: El boton B
+C 0xb9a0 mando_menu_a: El boton B
+C 0xb9a8 0xE9F1 el boton, antes
+C 0xb9ad mando_menu_c: ¿Estaba pulsado?
+C 0xb9b0 mando_menu_d: Nada
+C 0xb9b3 el boton, antes
+C 0xb9b5 mando_menu_d: Nada
+C 0xb9b8 0xE717 lo que da el mando: bit 4 A, bit 5 B
+C 0xb9be 0xE717 lo que da el mando: bit 4 A, bit 5 B
+C 0xb9d5 sprites_menu_a: Uno
+C 0xb9d8 el puerto de control del VDP
+C 0xb9da los dos bits altos de la direccion
+C 0xb9e1 R#14
+C 0xb9e5 la baja
+C 0xb9e9 para escribir
+C 0xb9eb y la alta
+C 0xb9ed queda el puerto de datos
+C 0xb9f0 0xFD9F H.TIMI
+C 0xb9f4 un `ret`: sin interrupcion
+C 0xb9f6 0xFD9F H.TIMI
+C 0xba00 BIGFIL
+C 0xba05 0xFD9F H.TIMI
+C 0xba10 escribe: Detras del call
+C 0xba2f 0xE301 puntero del azar
+C 0xba32 el registro R: azar
+C 0xba37 azar_a_b2: Otro, hasta que valga
+C 0xba3a 0xE301 puntero del azar
+C 0xba3e 0xE706 ventana: X, en casillas
+C 0xba44 en_ventana_cero_b2: La ventana empieza en las tres primeras
+C 0xba4b en_ventana_borde_b2: La ventana da la vuelta por la derecha
+C 0xba55 en_ventana_no_b2: Fuera
+C 0xba5a en_ventana_mas_b2: Asoma por la derecha
+C 0xba5c en_ventana_menos_b2: Asoma por la izquierda
+C 0xba6c en_ventana_otro_b2: Al otro lado del borde
+C 0xba70 en_ventana_mas_b2: Asoma por la derecha
+C 0xba72 en_ventana_menos_b2: Asoma por la izquierda
+C 0xba7a en_ventana_no_b2: Fuera
+C 0xba80 en_ventana_mas_b2: Asoma por la derecha
+C 0xba8c en_ventana_cero_b_b2: Dentro
+C 0xba91 en_ventana_cero_a_b2: Columna 0
+C 0xba97 en_ventana_cero_a_b2: Columna 0
+C 0xba9b en_ventana_x0_b2: Columna 0
+C 0xbaa3 en_ventana_no_b2: Fuera
+C 0xbaad en_ventana_mas_b2: Asoma por la derecha
+C 0xbab3 en_ventana_x0_b2: Columna 0
+C 0xbab8 en_ventana_y_b2: Y lo mismo a lo alto
+C 0xbabe en_ventana_menos_a_b2: Columna 0
+C 0xbac4 en_ventana_menos_a_b2: Columna 0
+C 0xbac9 en_ventana_y_b2: Y lo mismo a lo alto
+C 0xbacf en_ventana_y_b2: Y lo mismo a lo alto
+C 0xbad5 en_ventana_y_b2: Y lo mismo a lo alto
+C 0xbadb en_ventana_y_b2: Y lo mismo a lo alto
+C 0xbae1 0xE71B recorte a lo ancho
+C 0xbae7 en_ventana_y_cero_b2: Empieza en las tres primeras
+C 0xbaee en_ventana_y_borde_b2: La ventana da la vuelta por abajo
+C 0xbaf8 en_ventana_no_b2: Fuera
+C 0xbafd en_ventana_y_mas_b2: Asoma por abajo
+C 0xbaff en_ventana_y_menos_b2: Asoma por arriba
+C 0xbb0f en_ventana_y_otro_b2: Al otro lado
+C 0xbb13 en_ventana_y_mas_b2: Asoma por abajo
+C 0xbb15 en_ventana_y_menos_b2: Asoma por arriba
+C 0xbb1d en_ventana_no_b2: Fuera
+C 0xbb22 en_ventana_y_mas_b2: Asoma por abajo
+C 0xbb2e en_ventana_y_cero_b_b2: Dentro
+C 0xbb33 en_ventana_y_cero_a_b2: Fila 0
+C 0xbb39 en_ventana_y_cero_a_b2: Fila 0
+C 0xbb3d en_ventana_y0_b2: Fila 0
+C 0xbb45 en_ventana_no_b2: Fuera
+C 0xbb4e en_ventana_y_mas_b2: Asoma por abajo
+C 0xbb54 en_ventana_y0_b2: Fila 0
+C 0xbb59 en_ventana_si_b2: C columna, B fila
+C 0xbb5f en_ventana_y_menos_a_b2: Fila 0
+C 0xbb65 en_ventana_y_menos_a_b2: Fila 0
+C 0xbb6a en_ventana_si_b2: C columna, B fila
+C 0xbb70 en_ventana_si_b2: C columna, B fila
+C 0xbb76 en_ventana_si_b2: C columna, B fila
+C 0xbb7c en_ventana_si_b2: C columna, B fila
+C 0xbb82 0xE71C recorte a lo alto
+C 0xbb8e PPI, puerto C
+C 0xbb90 sin la fila
+C 0xbb92 la fila del teclado
+C 0xbb95 sus ocho teclas
+C 0xbb99 escribe: Detras del call
+C 0xbbb2 escribe: Detras del call
+C 0xbbd1 escribe: Detras del call
+C 0xbbdd escribe: Detras del call
+C 0xbbf6 pac_abre: Lo pone en 0x4000 y abre la SRAM
+C 0xbc06 pac_vuelve: Repone el cartucho
+C 0xbc09 pac_abre: Lo pone en 0x4000 y abre la SRAM
+C 0xbc0c pac_no: Acarreo
+C 0xbc0f 0xE405 nombre del jugador y sus dos marcas
+C 0xbc12 0x4196 PAC: el nombre
+C 0xbc19 pac_ap_b: La siguiente
+C 0xbc1b pac_nuevo: La borra y le pone la firma
+C 0xbc1e pac_ap_c: Su nombre
+C 0xbc22 pac_ap_a: ¿Es el mismo?
+C 0xbc24 pac_ap_d: Tres letras por piso
+C 0xbc26 0xE405 nombre del jugador y sus dos marcas
+C 0xbc29 0x4196 PAC: el nombre
+C 0xbc31 0xE300 piso
+C 0xbc38 x2
+C 0xbc3a 0x4010 PAC: las claves de los pisos
+C 0xbc3f 0xEB51 clave del piso (3 letras)
+C 0xbc47 pac_vuelve: Repone el cartucho
+C 0xbc4a pac_abre: Lo pone en 0x4000 y abre la SRAM
+C 0xbc4d pac_no: Acarreo
+C 0xbc50 0xE405 nombre del jugador y sus dos marcas
+C 0xbc53 0x4196 PAC: el nombre
+C 0xbc5a pac_gu_b: La siguiente
+C 0xbc5c pac_nuevo: La borra y le pone la firma
+C 0xbc5f pac_gu_c: Su nombre
+C 0xbc63 pac_gu_a: ¿Es el mismo?
+C 0xbc65 pac_gu_d: Los tres numeros
+C 0xbc67 0xE405 nombre del jugador y sus dos marcas
+C 0xbc6a 0x4196 PAC: el nombre
+C 0xbc72 0xE42E MP de Ki, la suya
+C 0xbc75 0x4190 PAC: la MP
+C 0xbc78 0xE43B experiencia ganada en el piso
+C 0xbc7b 0x4192 PAC: la experiencia
+C 0xbc7e 0xE44E vida maxima de Gil (BCD)
+C 0xbc81 0x4194 PAC: la vida maxima
+C 0xbc84 pac_vuelve: Repone el cartucho
+C 0xbc87 pac_abre: Lo pone en 0x4000 y abre la SRAM
+C 0xbc8a pac_no: Acarreo
+C 0xbc8c 0xEB6A piso elegido
+C 0xbc91 x2
+C 0xbc93 0x4010 PAC: las claves de los pisos
+C 0xbc99 pac_vuelve_no: Lo mismo, con acarreo
+C 0xbc9b pac_vuelve: Repone el cartucho
+C 0xbc9d pac_abre: Lo pone en 0x4000 y abre la SRAM
+C 0xbca0 pac_no: Acarreo
+C 0xbca2 0x4196 PAC: el nombre
+C 0xbca6 pac_vuelve_no: Lo mismo, con acarreo
+C 0xbca8 0x4196 PAC: el nombre
+C 0xbcab 0xE405 nombre del jugador y sus dos marcas
+C 0xbcb3 0x4190 PAC: la MP
+C 0xbcb6 0xE42E MP de Ki, la suya
+C 0xbcb9 0x4192 PAC: la experiencia
+C 0xbcbc 0xE43B experiencia ganada en el piso
+C 0xbcbf 0x4194 PAC: la vida maxima
+C 0xbcc2 0xE44E vida maxima de Gil (BCD)
+C 0xbcc5 pac_cierra: Vuelve el cartucho a 0x4000
+C 0xbcc8 banco 0
+C 0xbcc9 0x67FF mapper: ventana 0x4000
+C 0xbccd pac_cierra: Vuelve el cartucho a 0x4000
+C 0xbcd0 banco 0
+C 0xbcd1 0x67FF mapper: ventana 0x4000
+C 0xbcd7 0xFCC1 EXPTBL
+C 0xbce0 pac_busca_b: Las cuatro de dentro
+C 0xbce2 pac_prueba: ¿Hay un PAC en la ranura A? Acarreo si no
+C 0xbce5 pac_busca_c: ¿Es un PAC?
+C 0xbce7 pac_ampliada: Subranura a subranura
+C 0xbcea pac_busca_d: Si no tiene lo nuestro, se borra
+C 0xbcf1 pac_busca_a: Una
+C 0xbcf5 0xF015 ranura del PAC (0xFF: no hay)
+C 0xbcf8 pac_busca_e: Repone el cartucho
+C 0xbcfa pac_firma: ¿Esta la firma?
+C 0xbcfd pac_busca_e: Repone el cartucho
+C 0xbcff pac_nuevo: La borra y le pone la firma
+C 0xbd02 pac_cierra: Vuelve el cartucho a 0x4000
+C 0xbd05 banco 0
+C 0xbd06 0x67FF mapper: ventana 0x4000
+C 0xbd0d pac_prueba: ¿Hay un PAC en la ranura A? Acarreo si no
+C 0xbd10 pac_ampliada_si: Esta
+C 0xbd16 pac_prueba: ¿Hay un PAC en la ranura A? Acarreo si no
+C 0xbd19 pac_ampliada_si: Esta
+C 0xbd1f pac_prueba: ¿Hay un PAC en la ranura A? Acarreo si no
+C 0xbd22 pac_ampliada_si: Esta
+C 0xbd28 pac_prueba: ¿Hay un PAC en la ranura A? Acarreo si no
+C 0xbd2b pac_ampliada_si: Esta
+C 0xbd34 0xF015 ranura del PAC (0xFF: no hay)
+C 0xbd3b ENASLT
+C 0xbd54 pac_prueba_no: No es
+C 0xbd5e pac_prueba_no: No es
+C 0xbd8a 0xF015 ranura del PAC (0xFF: no hay)
+C 0xbd93 ENASLT
+C 0xbd9e 0xF016 ranura del cartucho
+C 0xbda3 ENASLT
+C 0xbdb6 pac_firma_a: Una letra

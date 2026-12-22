@@ -1,0 +1,243 @@
+# Banco 0x07: el movimiento de los enemigos, en 0x8000; y los dibujos del hombre del piso 0x58, que se leen en 0x4000.
+D 0x8000 0xAA00 DIBUJOS_07  84 dibujos de 16 x 16 a 16 colores: el hombre del piso 0x58 y su silla
+F 0x8000 8
+B 0xAA00 ===== LOS ENEMIGOS =====
+L 0xAA00 v_enemigos  Mover a los 21
+L 0xAA03 enemigos  Cada uno segun su clase. IY = Gil
+L 0xAA0D enemigos_a  Uno
+C 0xAA15 con el Time Stop
+C 0xAA1E solo siguen contando serpientes, ropers y Land Archin
+C 0xAA35 y al Land Archin lo arrastra la ventana
+L 0xAA68 archin_1  Un paso, el mismo de Ki
+L 0xAA6B archin_2  Arriba y derecha
+L 0xAA6F archin_3  Derecha
+L 0xAA72 archin_4  Abajo y derecha
+L 0xAA76 archin_5  Abajo
+L 0xAA79 archin_6  Abajo e izquierda
+L 0xAA7D archin_7  Izquierda
+L 0xAA80 archin_8  Arriba e izquierda
+L 0xAA82 archin_pon  Su sitio nuevo
+L 0xAA8B mira_ventana  Los fuegos fatuos y el Land Archin andan aunque no se vean
+C 0xAA92 los demas, no
+L 0xAAA0 mira_ventana_a  Fuera, quieto
+L 0xAAAA turno  Cuatro turnos
+L 0xAAB3 turno_a  Y segun la clase
+C 0xAAB9 vampiros
+C 0xAABD slimes
+C 0xAAC1 murcielagos
+C 0xAAC6 serpientes
+C 0xAACB oozes
+C 0xAAD0 los magos no andan
+C 0xAAD5 ropers
+C 0xAADA caballeros
+C 0xAADF fuegos fatuos
+C 0xAAE4 Land Archin
+L 0xAAEC vampiro  Hacia Gil, al tuntun; anda en los turnos pares
+C 0xAAEF con cualquier Rock Hold, no
+C 0xAAF9 en el turno 0 elige rumbo
+L 0xAAFF vampiro_a  Dos pasos seguidos
+L 0xAB0C slime  A saltos: 23 pasos moviendose y a esperar
+C 0xAB0F dormido
+C 0xAB21 fin del salto
+L 0xAB30 slime_quieto  7 de cada 14 veces, otro salto
+C 0xAB41 con rumbo impar y del 0x07 al 0x0B, escupe en vez de saltar
+C 0xAB4B los tres primeros no saben
+C 0xAB53 escupe como un mago
+L 0xAB59 slime_anda  Hacia Gil
+L 0xAB73 murcielago  Vuela o se para, a suertes: para una de cada ocho
+L 0xAB84 murcielago_a  En el turno 0 se mueve
+L 0xAB94 murcielago_para  Se para
+L 0xAB9B serpiente  Un paso de cada cuatro turnos
+L 0xABA4 serpiente_a  Anda
+L 0xABB1 ooze  Se mueve una de cada diez veces
+L 0xABD1 ooze_a  Turnos pares
+L 0xABDE roper  Dormido hasta que Gil pasa cerca
+C 0xABEB ¿Gil a menos de ocho?
+L 0xABF1 roper_anda  Recto hacia Gil, en tres de cada cuatro turnos
+L 0xAC01 caballero  Al tuntun hacia Gil, mas o menos deprisa segun la clase
+C 0xAC0C el Blue Knight se para con el Rock Hold II
+L 0xAC15 caballero_a  En el turno 0 elige rumbo
+L 0xAC18 caballero_b  Los lentos
+C 0xAC1B 0x2C y 0x2D
+C 0xAC1F 0x2E a 0x30
+C 0xAC23 0x31 y 0x32
+C 0xAC27 0x33 a 0x36
+L 0xAC2D caballero_par  Turnos pares
+L 0xAC36 caballero_tres  Tres de cada cuatro
+L 0xAC3D caballero_todos  Todos los turnos
+L 0xAC43 archin  Quieto hasta que Gil se acerca
+L 0xAC4E archin_anda  Y entonces, recto; el Panic lo para
+L 0xAC62 fuego_fatuo  Atraviesa los muros
+C 0xAC6A la mitad de las veces, hacia Ki; si no, sigue como iba
+L 0xAC74 fuego_a  Turnos impares
+C 0xAC7A segun el rumbo
+L 0xAC94 fuego_1  Arriba
+L 0xAC99 fuego_2  Arriba y derecha
+L 0xACA1 fuego_3  Derecha
+L 0xACA6 fuego_4  Abajo y derecha
+L 0xACAE fuego_5  Abajo
+L 0xACB3 fuego_6  Abajo e izquierda
+L 0xACBB fuego_7  Izquierda
+L 0xACC0 fuego_8  Arriba e izquierda
+L 0xACC6 enemigos_sig  El siguiente
+L 0xACD1 despierta  Si Gil esta a menos de ocho casillas en las dos direcciones
+L 0xACDE despierta_a  Y a lo alto
+L 0xACEB despierta_b  Despierto
+L 0xACF0 anda_grande  Anda, mirando los muros una columna mas a la derecha
+L 0xAD0A anda  Un paso en su rumbo, si no hay muro ni esta Gil
+L 0xAD27 anda_1  Arriba
+C 0xAD2A muro
+C 0xAD2B los que no cierran el paso, sin mas
+C 0xAD31 ¿Gil?
+L 0xAD40 anda_2  Arriba y derecha: por donde pueda
+L 0xAD51 anda_2_a  Solo a la derecha
+L 0xAD58 anda_3  Derecha
+L 0xAD71 anda_4  Abajo y derecha
+L 0xAD82 anda_4_a  Solo abajo
+L 0xAD89 anda_5  Abajo
+L 0xADA2 anda_6  Abajo e izquierda
+L 0xADB3 anda_6_a  Solo a la izquierda
+L 0xADBA anda_7  Izquierda
+L 0xADD3 anda_8  Arriba e izquierda
+L 0xADE4 anda_8_a  Solo arriba
+L 0xADEB no_cierra  Acarreo si la clase no cierra el paso: por debajo de 0x2C y de 0x3B a 0x3D
+L 0xADFA no_cierra_si  No lo cierra
+L 0xADFC no_cierra_no  Los caballeros, si
+B 0xADFE ===== QUE RUMBO TOMAN =====
+L 0xADFE elige_rumbo  Hacia Gil: tres de cada cuatro veces por el lado que mas le falta
+C 0xAE08 ¿esta Gil a la derecha?
+L 0xAE27 elige_izq_abajo  Le falta mas a lo alto
+L 0xAE37 elige_izq_arriba  Gil, a la izquierda y arriba
+L 0xAE4D elige_izq_arriba_b  Le falta mas a lo alto
+L 0xAE5B elige_der  Gil, a la derecha
+L 0xAE75 elige_der_abajo  Mas a lo ancho
+L 0xAE83 elige_der_arriba  Gil, a la derecha y arriba
+L 0xAE99 elige_der_arriba_b  Mas a lo ancho
+L 0xAEA5 elige_pon  Y se lo pone
+D 0xAEA8 0xAEB1 RUMBO_CRIADO  Con el Unseen servant, cada rumbo se cambia por el contrario
+D 0xAEB1 0xAEBA RUMBO_PANICO  Con el Panic, por el de un cuarto de vuelta
+F 0xAEA8 9
+L 0xAEBA recto_ki  Rumbo recto hacia Ki, en casillas del piso
+L 0xAEC5 recto_gil  Rumbo recto hacia Gil, en la ventana
+L 0xAECE recto  De E, D a L, H: los ocho rumbos
+L 0xAEE6 recto_a  A la izquierda y arriba
+L 0xAEF6 recto_b  A la derecha
+L 0xAF0A recto_c  A la derecha y arriba
+L 0xAF18 pon_rumbo  Rumbo A, torcido si hay Unseen servant, Panic o humo
+C 0xAF25 no a los fuegos fatuos ni al Akynd Knight
+C 0xAF31 del 0x1C al 0x23 no: los magos
+C 0xAF39 el contrario
+L 0xAF42 pon_rumbo_panico  Lo mismo con el Panic
+L 0xAF6C pon_rumbo_humo  ¿Esta en el humo?
+C 0xAF71 mira el libro abierto (0 a 5) y no el hechizo: nunca es 0x1B
+C 0xAF78 y la marca se quita sin mas
+L 0xAF7D pon_rumbo_humo_a  Aqui no llega nunca
+L 0xAF88 e_sube  Una casilla
+L 0xAF94 e_derecha  Una
+L 0xAFA0 e_baja  Una
+L 0xAFAC e_izquierda  Una
+B 0xAFB8 ===== LOS MUROS =====
+L 0xAFB8 e_muro_arriba  ¿Muro dos casillas mas arriba?
+L 0xAFC5 sin_uso_afc5  `ld h,a / call 0xB20E / cp 0x0B / ret`: nadie llega
+L 0xAFCC e_muro_derecha  ¿Muro dos casillas a la derecha?
+L 0xAFD6 sin_uso_afd6  Nadie llega
+L 0xAFE0 e_muro_abajo  ¿Muro dos casillas mas abajo?
+L 0xAFEB e_muro_columnas  La casilla y la de su derecha
+L 0xAFFF sin_uso_afff  Nadie llega
+L 0xB004 e_muro_izquierda  ¿Muro a la izquierda?
+L 0xB00C e_muro_filas  La de arriba, la suya y la de abajo
+B 0xB04E ===== ¿ESTA GIL DELANTE? =====
+L 0xB04E e_choca_nadie  Gil fuera de la ventana no estorba
+L 0xB07D sin_uso_b07d  En diagonal, arriba y derecha: nadie lo llama
+L 0xB0A0 sin_uso_b0a0  Lo mismo, encima
+L 0xB0BE sin_uso_b0be  Lo mismo, libre
+L 0xB0C4 e_choca_derecha  ¿Gil justo a la derecha?
+L 0xB0E5 e_choca_derecha_no  Libre
+L 0xB0EB sin_uso_b0eb  Abajo y derecha: nadie lo llama
+L 0xB134 e_choca_abajo  ¿Gil justo debajo?
+L 0xB155 e_choca_abajo_no  Libre
+L 0xB15B sin_uso_b15b  Abajo e izquierda: nadie lo llama
+L 0xB1A2 e_choca_izquierda  ¿Gil justo a la izquierda?
+L 0xB1C3 e_choca_izquierda_no  Libre
+L 0xB1C9 sin_uso_b1c9  Arriba e izquierda: nadie lo llama
+L 0xB20E e_casilla  A = la casilla L, H del mapa
+L 0xB230 e_ventana  ¿IX esta en la ventana? Acarreo si no
+D 0xB443 0xB483 DISPARO_SPRITES_B7  Los dibujos del disparo por rumbo (la misma tabla que b00:7570)
+D 0xB483 0xC000 LIBRE_07  0xFF hasta el final del banco
+F 0xB443 w8
+F 0xB483 16
+C 0xB213 Y x 128 + X
+C 0xB218 el mapa del piso
+B 0xB42C --- copia de b00:778A ---
+L 0xB42C pon_vram_b7  Prepara la VRAM para escribir en DE (+ 0x10000 no: DE son los 16 bits)
+B 0xB236 --- copia de b00:7215 ---
+L 0xB236 en_ventana_de_b7  Casilla E, D: acarreo si esta fuera; si no, C y B su sitio, y el recorte en 0xE71B y 0xE71C
+C 0xB23A tres casillas de margen a la izquierda
+C 0xB23F ¿la ventana llega al borde del piso?
+C 0xB24B 32 de ancho y tres de margen
+L 0xB256 en_ventana_borde_b7  La ventana da la vuelta por la derecha
+L 0xB26C en_ventana_otro_b7  Al otro lado del borde
+L 0xB27A en_ventana_cero_b7  La ventana empieza en las tres primeras
+L 0xB293 en_ventana_cero_a_b7  Columna 0
+L 0xB295 en_ventana_cero_b_b7  Dentro
+L 0xB2AF en_ventana_x0_b7  Columna 0
+L 0xB2B2 en_ventana_menos_b7  Asoma por la izquierda: 1, 2 o 3 casillas fuera
+L 0xB2C0 en_ventana_menos_a_b7  Columna 0
+L 0xB2C3 en_ventana_mas_b7  Asoma por la derecha: 4, 5 o 6
+L 0xB2D7 en_ventana_y_b7  Y lo mismo a lo alto
+C 0xB2E2 24 de alto
+L 0xB2F9 en_ventana_y_borde_b7  La ventana da la vuelta por abajo
+L 0xB30F en_ventana_y_otro_b7  Al otro lado
+L 0xB31C en_ventana_y_cero_b7  Empieza en las tres primeras
+L 0xB335 en_ventana_y_cero_a_b7  Fila 0
+L 0xB337 en_ventana_y_cero_b_b7  Dentro
+L 0xB350 en_ventana_y0_b7  Fila 0
+L 0xB353 en_ventana_y_menos_b7  Asoma por arriba
+L 0xB361 en_ventana_y_menos_a_b7  Fila 0
+L 0xB364 en_ventana_y_mas_b7  Asoma por abajo
+L 0xB378 en_ventana_si_b7  C columna, B fila
+L 0xB382 en_ventana_no_b7  Fuera
+B 0xB21F --- copia de b00:7554 ---
+L 0xB21F azar_b7  A = un numero menor que B, con los bytes que van saliendo y el registro R
+L 0xB224 azar_a_b7  Otro, hasta que valga
+B 0xB384 --- copia de b00:5B67 ---
+L 0xB384 dispara_b7  A = cual de los ocho magos (0 a 7), IX = su ficha
+C 0xB38D dos bytes por casilla: rumbo / 2 x 16
+C 0xB39D el dibujo 0x78 de los sprites
+C 0xB3A9 64 bytes: 4 sprites de 16 x 16
+L 0xB3AB dispara_a_b7  Ocho bytes del dibujo
+C 0xB3D3 su color, en la tabla de colores
+C 0xB3DC Mage: blanco
+C 0xB3E1 Sorcerer: rojo oscuro
+C 0xB3E6 Druid: amarillo
+C 0xB3EB Wizard: verde oscuro
+C 0xB3F0 Hyper Mage: azul
+C 0xB3F5 Hyper Sorcerer: azul vivo
+C 0xB3FA Hyper Druid: morado
+C 0xB3FE Hyper Wizard: rosa
+L 0xB400 dispara_b_b7  Y con el color se sabe de quien es
+L 0xB407 dispara_c_b7  Una linea
+C 0xB415 el centro del mago
+C 0xB424 en marcha
+B 0xB036 --- copia de b00:6BC3 ---
+L 0xB036 suma_x_b7  A + B, en 128 columnas
+L 0xB03D resta_x_b7  A - B, en 128 columnas
+L 0xB042 suma_y_b7  A + B, en 64 filas
+L 0xB049 resta_y_b7  A - B, en 64 filas
+B 0xB056 --- copia de b00:6626 ---
+L 0xB056 choca_arriba_b7  ¿Esta IY justo encima de IX? Acarreo si lo esta
+C 0xB05D la misma X
+C 0xB06C y uno mas arriba
+L 0xB077 choca_arriba_no_b7  Libre: su rumbo
+L 0xAFD1 e_muro_derecha_AFD1
+L 0xAFE8 e_muro_abajo_AFE8
+L 0xB0B8 sin_uso_b0a0_B0B8
+L 0xB10A sin_uso_b0eb_B10A
+L 0xB110 sin_uso_b0eb_B110
+L 0xB128 sin_uso_b0eb_B128
+L 0xB12E sin_uso_b0eb_B12E
+L 0xB17A sin_uso_b15b_B17A
+L 0xB180 sin_uso_b15b_B180
+L 0xB19C sin_uso_b15b_B19C
+L 0xB1EC sin_uso_b1c9_B1EC
+L 0xB208 sin_uso_b1c9_B208

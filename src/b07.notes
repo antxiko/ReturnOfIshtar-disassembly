@@ -1,0 +1,874 @@
+# Banco 0x07: el movimiento de los enemigos, en 0x8000; y los dibujos del hombre del piso 0x58, que se leen en 0x4000.
+D 0x8000 0xAA00 DIBUJOS_07  84 dibujos de 16 x 16 a 16 colores: el hombre del piso 0x58 y su silla
+F 0x8000 8
+B 0xAA00 ===== LOS ENEMIGOS =====
+L 0xAA00 v_enemigos  Mover a los 21
+L 0xAA03 enemigos  Cada uno segun su clase. IY = Gil
+L 0xAA0D enemigos_a  Uno
+C 0xAA15 con el Time Stop
+C 0xAA1E solo siguen contando serpientes, ropers y Land Archin
+C 0xAA35 y al Land Archin lo arrastra la ventana
+L 0xAA68 archin_1  Un paso, el mismo de Ki
+L 0xAA6B archin_2  Arriba y derecha
+L 0xAA6F archin_3  Derecha
+L 0xAA72 archin_4  Abajo y derecha
+L 0xAA76 archin_5  Abajo
+L 0xAA79 archin_6  Abajo e izquierda
+L 0xAA7D archin_7  Izquierda
+L 0xAA80 archin_8  Arriba e izquierda
+L 0xAA82 archin_pon  Su sitio nuevo
+L 0xAA8B mira_ventana  Los fuegos fatuos y el Land Archin andan aunque no se vean
+C 0xAA92 los demas, no
+L 0xAAA0 mira_ventana_a  Fuera, quieto
+L 0xAAAA turno  Cuatro turnos
+L 0xAAB3 turno_a  Y segun la clase
+C 0xAAB9 vampiros
+C 0xAABD slimes
+C 0xAAC1 murcielagos
+C 0xAAC6 serpientes
+C 0xAACB oozes
+C 0xAAD0 los magos no andan
+C 0xAAD5 ropers
+C 0xAADA caballeros
+C 0xAADF fuegos fatuos
+C 0xAAE4 Land Archin
+L 0xAAEC vampiro  Hacia Gil, al tuntun; anda en los turnos pares
+C 0xAAEF con cualquier Rock Hold, no
+C 0xAAF9 en el turno 0 elige rumbo
+L 0xAAFF vampiro_a  Dos pasos seguidos
+L 0xAB0C slime  A saltos: 23 pasos moviendose y a esperar
+C 0xAB0F dormido
+C 0xAB21 fin del salto
+L 0xAB30 slime_quieto  7 de cada 14 veces, otro salto
+C 0xAB41 con rumbo impar y del 0x07 al 0x0B, escupe en vez de saltar
+C 0xAB4B los tres primeros no saben
+C 0xAB53 escupe como un mago
+L 0xAB59 slime_anda  Hacia Gil
+L 0xAB73 murcielago  Vuela o se para, a suertes: para una de cada ocho
+L 0xAB84 murcielago_a  En el turno 0 se mueve
+L 0xAB94 murcielago_para  Se para
+L 0xAB9B serpiente  Un paso de cada cuatro turnos
+L 0xABA4 serpiente_a  Anda
+L 0xABB1 ooze  Se mueve una de cada diez veces
+L 0xABD1 ooze_a  Turnos pares
+L 0xABDE roper  Dormido hasta que Gil pasa cerca
+C 0xABEB ¿Gil a menos de ocho?
+L 0xABF1 roper_anda  Recto hacia Gil, en tres de cada cuatro turnos
+L 0xAC01 caballero  Al tuntun hacia Gil, mas o menos deprisa segun la clase
+C 0xAC0C el Blue Knight se para con el Rock Hold II
+L 0xAC15 caballero_a  En el turno 0 elige rumbo
+L 0xAC18 caballero_b  Los lentos
+C 0xAC1B 0x2C y 0x2D
+C 0xAC1F 0x2E a 0x30
+C 0xAC23 0x31 y 0x32
+C 0xAC27 0x33 a 0x36
+L 0xAC2D caballero_par  Turnos pares
+L 0xAC36 caballero_tres  Tres de cada cuatro
+L 0xAC3D caballero_todos  Todos los turnos
+L 0xAC43 archin  Quieto hasta que Gil se acerca
+L 0xAC4E archin_anda  Y entonces, recto; el Panic lo para
+L 0xAC62 fuego_fatuo  Atraviesa los muros
+C 0xAC6A la mitad de las veces, hacia Ki; si no, sigue como iba
+L 0xAC74 fuego_a  Turnos impares
+C 0xAC7A segun el rumbo
+L 0xAC94 fuego_1  Arriba
+L 0xAC99 fuego_2  Arriba y derecha
+L 0xACA1 fuego_3  Derecha
+L 0xACA6 fuego_4  Abajo y derecha
+L 0xACAE fuego_5  Abajo
+L 0xACB3 fuego_6  Abajo e izquierda
+L 0xACBB fuego_7  Izquierda
+L 0xACC0 fuego_8  Arriba e izquierda
+L 0xACC6 enemigos_sig  El siguiente
+L 0xACD1 despierta  Si Gil esta a menos de ocho casillas en las dos direcciones
+L 0xACDE despierta_a  Y a lo alto
+L 0xACEB despierta_b  Despierto
+L 0xACF0 anda_grande  Anda, mirando los muros una columna mas a la derecha
+L 0xAD0A anda  Un paso en su rumbo, si no hay muro ni esta Gil
+L 0xAD27 anda_1  Arriba
+C 0xAD2A muro
+C 0xAD2B los que no cierran el paso, sin mas
+C 0xAD31 ¿Gil?
+L 0xAD40 anda_2  Arriba y derecha: por donde pueda
+L 0xAD51 anda_2_a  Solo a la derecha
+L 0xAD58 anda_3  Derecha
+L 0xAD71 anda_4  Abajo y derecha
+L 0xAD82 anda_4_a  Solo abajo
+L 0xAD89 anda_5  Abajo
+L 0xADA2 anda_6  Abajo e izquierda
+L 0xADB3 anda_6_a  Solo a la izquierda
+L 0xADBA anda_7  Izquierda
+L 0xADD3 anda_8  Arriba e izquierda
+L 0xADE4 anda_8_a  Solo arriba
+L 0xADEB no_cierra  Acarreo si la clase no cierra el paso: por debajo de 0x2C y de 0x3B a 0x3D
+L 0xADFA no_cierra_si  No lo cierra
+L 0xADFC no_cierra_no  Los caballeros, si
+B 0xADFE ===== QUE RUMBO TOMAN =====
+L 0xADFE elige_rumbo  Hacia Gil: tres de cada cuatro veces por el lado que mas le falta
+C 0xAE08 ¿esta Gil a la derecha?
+L 0xAE27 elige_izq_abajo  Le falta mas a lo alto
+L 0xAE37 elige_izq_arriba  Gil, a la izquierda y arriba
+L 0xAE4D elige_izq_arriba_b  Le falta mas a lo alto
+L 0xAE5B elige_der  Gil, a la derecha
+L 0xAE75 elige_der_abajo  Mas a lo ancho
+L 0xAE83 elige_der_arriba  Gil, a la derecha y arriba
+L 0xAE99 elige_der_arriba_b  Mas a lo ancho
+L 0xAEA5 elige_pon  Y se lo pone
+D 0xAEA8 0xAEB1 RUMBO_CRIADO  Con el Unseen servant, cada rumbo se cambia por el contrario
+D 0xAEB1 0xAEBA RUMBO_PANICO  Con el Panic, por el de un cuarto de vuelta
+F 0xAEA8 9
+L 0xAEBA recto_ki  Rumbo recto hacia Ki, en casillas del piso
+L 0xAEC5 recto_gil  Rumbo recto hacia Gil, en la ventana
+L 0xAECE recto  De E, D a L, H: los ocho rumbos
+L 0xAEE6 recto_a  A la izquierda y arriba
+L 0xAEF6 recto_b  A la derecha
+L 0xAF0A recto_c  A la derecha y arriba
+L 0xAF18 pon_rumbo  Rumbo A, torcido si hay Unseen servant, Panic o humo
+C 0xAF25 no a los fuegos fatuos ni al Akynd Knight
+C 0xAF31 del 0x1C al 0x23 no: los magos
+C 0xAF39 el contrario
+L 0xAF42 pon_rumbo_panico  Lo mismo con el Panic
+L 0xAF6C pon_rumbo_humo  ¿Esta en el humo?
+C 0xAF71 mira el libro abierto (0 a 5) y no el hechizo: nunca es 0x1B
+C 0xAF78 y la marca se quita sin mas
+L 0xAF7D pon_rumbo_humo_a  Aqui no llega nunca
+L 0xAF88 e_sube  Una casilla
+L 0xAF94 e_derecha  Una
+L 0xAFA0 e_baja  Una
+L 0xAFAC e_izquierda  Una
+B 0xAFB8 ===== LOS MUROS =====
+L 0xAFB8 e_muro_arriba  ¿Muro dos casillas mas arriba?
+L 0xAFC5 sin_uso_afc5  `ld h,a / call 0xB20E / cp 0x0B / ret`: nadie llega
+L 0xAFCC e_muro_derecha  ¿Muro dos casillas a la derecha?
+L 0xAFD6 sin_uso_afd6  Nadie llega
+L 0xAFE0 e_muro_abajo  ¿Muro dos casillas mas abajo?
+L 0xAFEB e_muro_columnas  La casilla y la de su derecha
+L 0xAFFF sin_uso_afff  Nadie llega
+L 0xB004 e_muro_izquierda  ¿Muro a la izquierda?
+L 0xB00C e_muro_filas  La de arriba, la suya y la de abajo
+B 0xB04E ===== ¿ESTA GIL DELANTE? =====
+L 0xB04E e_choca_nadie  Gil fuera de la ventana no estorba
+L 0xB07D sin_uso_b07d  En diagonal, arriba y derecha: nadie lo llama
+L 0xB0A0 sin_uso_b0a0  Lo mismo, encima
+L 0xB0BE sin_uso_b0be  Lo mismo, libre
+L 0xB0C4 e_choca_derecha  ¿Gil justo a la derecha?
+L 0xB0E5 e_choca_derecha_no  Libre
+L 0xB0EB sin_uso_b0eb  Abajo y derecha: nadie lo llama
+L 0xB134 e_choca_abajo  ¿Gil justo debajo?
+L 0xB155 e_choca_abajo_no  Libre
+L 0xB15B sin_uso_b15b  Abajo e izquierda: nadie lo llama
+L 0xB1A2 e_choca_izquierda  ¿Gil justo a la izquierda?
+L 0xB1C3 e_choca_izquierda_no  Libre
+L 0xB1C9 sin_uso_b1c9  Arriba e izquierda: nadie lo llama
+L 0xB20E e_casilla  A = la casilla L, H del mapa
+L 0xB230 e_ventana  ¿IX esta en la ventana? Acarreo si no
+D 0xB443 0xB483 DISPARO_SPRITES_B7  Los dibujos del disparo por rumbo (la misma tabla que b00:7570)
+D 0xB483 0xC000 LIBRE_07  0xFF hasta el final del banco
+F 0xB443 w8
+F 0xB483 16
+C 0xB213 Y x 128 + X
+C 0xB218 el mapa del piso
+B 0xB42C --- copia de b00:778A ---
+L 0xB42C pon_vram_b7  Prepara la VRAM para escribir en DE (+ 0x10000 no: DE son los 16 bits)
+B 0xB236 --- copia de b00:7215 ---
+L 0xB236 en_ventana_de_b7  Casilla E, D: acarreo si esta fuera; si no, C y B su sitio, y el recorte en 0xE71B y 0xE71C
+C 0xB23A tres casillas de margen a la izquierda
+C 0xB23F ¿la ventana llega al borde del piso?
+C 0xB24B 32 de ancho y tres de margen
+L 0xB256 en_ventana_borde_b7  La ventana da la vuelta por la derecha
+L 0xB26C en_ventana_otro_b7  Al otro lado del borde
+L 0xB27A en_ventana_cero_b7  La ventana empieza en las tres primeras
+L 0xB293 en_ventana_cero_a_b7  Columna 0
+L 0xB295 en_ventana_cero_b_b7  Dentro
+L 0xB2AF en_ventana_x0_b7  Columna 0
+L 0xB2B2 en_ventana_menos_b7  Asoma por la izquierda: 1, 2 o 3 casillas fuera
+L 0xB2C0 en_ventana_menos_a_b7  Columna 0
+L 0xB2C3 en_ventana_mas_b7  Asoma por la derecha: 4, 5 o 6
+L 0xB2D7 en_ventana_y_b7  Y lo mismo a lo alto
+C 0xB2E2 24 de alto
+L 0xB2F9 en_ventana_y_borde_b7  La ventana da la vuelta por abajo
+L 0xB30F en_ventana_y_otro_b7  Al otro lado
+L 0xB31C en_ventana_y_cero_b7  Empieza en las tres primeras
+L 0xB335 en_ventana_y_cero_a_b7  Fila 0
+L 0xB337 en_ventana_y_cero_b_b7  Dentro
+L 0xB350 en_ventana_y0_b7  Fila 0
+L 0xB353 en_ventana_y_menos_b7  Asoma por arriba
+L 0xB361 en_ventana_y_menos_a_b7  Fila 0
+L 0xB364 en_ventana_y_mas_b7  Asoma por abajo
+L 0xB378 en_ventana_si_b7  C columna, B fila
+L 0xB382 en_ventana_no_b7  Fuera
+B 0xB21F --- copia de b00:7554 ---
+L 0xB21F azar_b7  A = un numero menor que B, con los bytes que van saliendo y el registro R
+L 0xB224 azar_a_b7  Otro, hasta que valga
+B 0xB384 --- copia de b00:5B67 ---
+L 0xB384 dispara_b7  A = cual de los ocho magos (0 a 7), IX = su ficha
+C 0xB38D dos bytes por casilla: rumbo / 2 x 16
+C 0xB39D el dibujo 0x78 de los sprites
+C 0xB3A9 64 bytes: 4 sprites de 16 x 16
+L 0xB3AB dispara_a_b7  Ocho bytes del dibujo
+C 0xB3D3 su color, en la tabla de colores
+C 0xB3DC Mage: blanco
+C 0xB3E1 Sorcerer: rojo oscuro
+C 0xB3E6 Druid: amarillo
+C 0xB3EB Wizard: verde oscuro
+C 0xB3F0 Hyper Mage: azul
+C 0xB3F5 Hyper Sorcerer: azul vivo
+C 0xB3FA Hyper Druid: morado
+C 0xB3FE Hyper Wizard: rosa
+L 0xB400 dispara_b_b7  Y con el color se sabe de quien es
+L 0xB407 dispara_c_b7  Una linea
+C 0xB415 el centro del mago
+C 0xB424 en marcha
+B 0xB036 --- copia de b00:6BC3 ---
+L 0xB036 suma_x_b7  A + B, en 128 columnas
+L 0xB03D resta_x_b7  A - B, en 128 columnas
+L 0xB042 suma_y_b7  A + B, en 64 filas
+L 0xB049 resta_y_b7  A - B, en 64 filas
+B 0xB056 --- copia de b00:6626 ---
+L 0xB056 choca_arriba_b7  ¿Esta IY justo encima de IX? Acarreo si lo esta
+C 0xB05D la misma X
+C 0xB06C y uno mas arriba
+L 0xB077 choca_arriba_no_b7  Libre: su rumbo
+L 0xAFD1 e_muro_derecha_AFD1
+L 0xAFE8 e_muro_abajo_AFE8
+L 0xB0B8 sin_uso_b0a0_B0B8
+L 0xB10A sin_uso_b0eb_B10A
+L 0xB110 sin_uso_b0eb_B110
+L 0xB128 sin_uso_b0eb_B128
+L 0xB12E sin_uso_b0eb_B12E
+L 0xB17A sin_uso_b15b_B17A
+L 0xB180 sin_uso_b15b_B180
+L 0xB19C sin_uso_b15b_B19C
+L 0xB1EC sin_uso_b1c9_B1EC
+L 0xB208 sin_uso_b1c9_B208
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0xaa00 enemigos: Cada uno segun su clase. IY = Gil
+C 0xaa03 0xE466 los 21 enemigos (0x20 bytes cada uno)
+C 0xaa07 0xE446 Gil: vive
+C 0xaa0e +0x00 vive
+C 0xaa12 enemigos_sig: El siguiente
+C 0xaa19 mira_ventana: Los fuegos fatuos y el Land Archin andan aunque no se vean
+C 0xaa1b +0x0B clase
+C 0xaa20 enemigos_sig: El siguiente
+C 0xaa25 mira_ventana: Los fuegos fatuos y el Land Archin andan aunque no se vean
+C 0xaa29 enemigos_sig: El siguiente
+C 0xaa2e mira_ventana: Los fuegos fatuos y el Land Archin andan aunque no se vean
+C 0xaa32 enemigos_sig: El siguiente
+C 0xaa39 enemigos_sig: El siguiente
+C 0xaa3c 0xE717 lo que da el mando: bit 4 A, bit 5 B
+C 0xaa3f el boton B
+C 0xaa41 enemigos_sig: El siguiente
+C 0xaa44 0xE715 rumbo que lleva Ki
+C 0xaa47 +0x01 X, en casillas (0 a 127)
+C 0xaa4a +0x02 Y, en casillas (0 a 63)
+C 0xaa4e archin_1: Un paso, el mismo de Ki
+C 0xaa51 archin_2: Arriba y derecha
+C 0xaa54 archin_3: Derecha
+C 0xaa57 archin_4: Abajo y derecha
+C 0xaa5a archin_5: Abajo
+C 0xaa5d archin_6: Abajo e izquierda
+C 0xaa60 archin_7: Izquierda
+C 0xaa63 archin_8: Arriba e izquierda
+C 0xaa65 enemigos_sig: El siguiente
+C 0xaa69 archin_pon: Su sitio nuevo
+C 0xaa6d archin_pon: Su sitio nuevo
+C 0xaa70 archin_pon: Su sitio nuevo
+C 0xaa74 archin_pon: Su sitio nuevo
+C 0xaa77 archin_pon: Su sitio nuevo
+C 0xaa7b archin_pon: Su sitio nuevo
+C 0xaa7e archin_pon: Su sitio nuevo
+C 0xaa82 +0x01 X, en casillas (0 a 127)
+C 0xaa85 +0x02 Y, en casillas (0 a 63)
+C 0xaa88 enemigos_sig: El siguiente
+C 0xaa8b +0x0B clase
+C 0xaa90 mira_ventana_a: Fuera, quieto
+C 0xaa94 mira_ventana_a: Fuera, quieto
+C 0xaa96 e_ventana: ¿IX esta en la ventana? Acarreo si no
+C 0xaa9a +0x0F fuera de la ventana
+C 0xaa9d turno: Cuatro turnos
+C 0xaaa0 e_ventana: ¿IX esta en la ventana? Acarreo si no
+C 0xaaa4 +0x0F fuera de la ventana
+C 0xaaa7 enemigos_sig: El siguiente
+C 0xaaaa +0x0D turno (0 a 3)
+C 0xaab0 turno_a: Y segun la clase
+C 0xaab3 +0x0D turno (0 a 3)
+C 0xaab6 +0x0B clase
+C 0xaabb vampiro: Hacia Gil, al tuntun
+C 0xaabf slime: A saltos
+C 0xaac3 murcielago: Vuela o se para, a suertes
+C 0xaac8 serpiente: Un paso de cada cuatro turnos
+C 0xaacd ooze: Se mueve una de cada diez veces
+C 0xaad2 enemigos_sig: El siguiente
+C 0xaad7 roper: Dormido hasta que Gil pasa cerca
+C 0xaadc caballero: Al tuntun hacia Gil, mas o menos deprisa segun la clase
+C 0xaae1 fuego_fatuo: Atraviesa los muros
+C 0xaae6 archin: Quieto hasta que Gil se acerca
+C 0xaae9 caballero: Al tuntun hacia Gil, mas o menos deprisa segun la clase
+C 0xaaec 0xEA21 Rock Hold I
+C 0xaaf3 enemigos_sig: El siguiente
+C 0xaaf6 +0x0D turno (0 a 3)
+C 0xaafa vampiro_a: Dos pasos seguidos
+C 0xaafc elige_rumbo: Hacia Gil
+C 0xaaff +0x0D turno (0 a 3)
+C 0xab03 enemigos_sig: El siguiente
+C 0xab06 anda_grande: Anda, mirando los muros una columna mas a la derecha
+C 0xab09 enemigos_sig: El siguiente
+C 0xab0c 0xEA06 Sleep
+C 0xab10 enemigos_sig: El siguiente
+C 0xab13 +0x07 estado
+C 0xab17 slime_quieto: 7 de cada 14 veces, otro salto
+C 0xab19 +0x06 paso del dibujo
+C 0xab1e enemigos_sig: El siguiente
+C 0xab23 slime_anda: Hacia Gil
+C 0xab25 +0x07 estado
+C 0xab29 +0x06 paso del dibujo
+C 0xab2d enemigos_sig: El siguiente
+C 0xab32 azar_b7: A = un numero menor que B, con los bytes que van saliendo y el registr
+C 0xab37 enemigos_sig: El siguiente
+C 0xab3a +0x07 estado
+C 0xab3e recto_gil: Rumbo recto hacia Gil, en la ventana
+C 0xab45 slime_anda: Hacia Gil
+C 0xab47 +0x07 estado
+C 0xab50 enemigos_sig: El siguiente
+C 0xab56 enemigos_sig: El siguiente
+C 0xab59 0xEA21 Rock Hold I
+C 0xab5c 0xEA22 Rock Hold II
+C 0xab60 enemigos_sig: El siguiente
+C 0xab63 recto_gil: Rumbo recto hacia Gil, en la ventana
+C 0xab66 +0x0D turno (0 a 3)
+C 0xab6a enemigos_sig: El siguiente
+C 0xab6d anda_grande: Anda, mirando los muros una columna mas a la derecha
+C 0xab70 enemigos_sig: El siguiente
+C 0xab75 azar_b7: A = un numero menor que B, con los bytes que van saliendo y el registr
+C 0xab79 murcielago_para: Se para
+C 0xab7b +0x0D turno (0 a 3)
+C 0xab7f murcielago_a: En el turno 0 se mueve
+C 0xab81 elige_rumbo: Hacia Gil
+C 0xab84 +0x0D turno (0 a 3)
+C 0xab88 murcielago_para: Se para
+C 0xab8a anda: Un paso en su rumbo, si no hay muro ni esta Gil
+C 0xab8d +0x07 estado
+C 0xab91 enemigos_sig: El siguiente
+C 0xab94 +0x07 estado
+C 0xab98 enemigos_sig: El siguiente
+C 0xab9b +0x0D turno (0 a 3)
+C 0xab9f serpiente_a: Anda
+C 0xaba1 elige_rumbo: Hacia Gil
+C 0xaba4 +0x0D turno (0 a 3)
+C 0xaba8 enemigos_sig: El siguiente
+C 0xabab anda: Un paso en su rumbo, si no hay muro ni esta Gil
+C 0xabae enemigos_sig: El siguiente
+C 0xabb1 0xEA06 Sleep
+C 0xabb5 enemigos_sig: El siguiente
+C 0xabba azar_b7: A = un numero menor que B, con los bytes que van saliendo y el registr
+C 0xabbe enemigos_sig: El siguiente
+C 0xabc1 +0x0D turno (0 a 3)
+C 0xabc5 ooze_a: Turnos pares
+C 0xabc7 0xEA22 Rock Hold II
+C 0xabcb enemigos_sig: El siguiente
+C 0xabce recto_gil: Rumbo recto hacia Gil, en la ventana
+C 0xabd1 +0x0D turno (0 a 3)
+C 0xabd5 enemigos_sig: El siguiente
+C 0xabd8 anda: Un paso en su rumbo, si no hay muro ni esta Gil
+C 0xabdb enemigos_sig: El siguiente
+C 0xabde +0x0E despierto
+C 0xabe2 roper_anda: Recto hacia Gil, en tres de cada cuatro turnos
+C 0xabe4 +0x07 estado
+C 0xabe8 enemigos_sig: El siguiente
+C 0xabee enemigos_sig: El siguiente
+C 0xabf1 recto_gil: Rumbo recto hacia Gil, en la ventana
+C 0xabf4 +0x0D turno (0 a 3)
+C 0xabf8 enemigos_sig: El siguiente
+C 0xabfb anda_grande: Anda, mirando los muros una columna mas a la derecha
+C 0xabfe enemigos_sig: El siguiente
+C 0xac01 +0x0D turno (0 a 3)
+C 0xac05 caballero_b: Los lentos
+C 0xac07 +0x0B clase
+C 0xac0e 0xEA22 Rock Hold II
+C 0xac12 enemigos_sig: El siguiente
+C 0xac15 elige_rumbo: Hacia Gil
+C 0xac18 +0x0B clase
+C 0xac1d caballero_par: Turnos pares
+C 0xac21 caballero_tres: Tres de cada cuatro
+C 0xac25 caballero_todos: Todos los turnos
+C 0xac29 caballero_par: Turnos pares
+C 0xac2b caballero_tres: Tres de cada cuatro
+C 0xac2d +0x0D turno (0 a 3)
+C 0xac31 enemigos_sig: El siguiente
+C 0xac34 caballero_todos: Todos los turnos
+C 0xac36 +0x0D turno (0 a 3)
+C 0xac3a enemigos_sig: El siguiente
+C 0xac3d anda_grande: Anda, mirando los muros una columna mas a la derecha
+C 0xac40 enemigos_sig: El siguiente
+C 0xac43 +0x07 estado
+C 0xac47 archin_anda: Y entonces, recto
+C 0xac49 despierta: Si Gil esta a menos de ocho casillas en las dos direcciones
+C 0xac4c enemigos_sig: El siguiente
+C 0xac4e recto_gil: Rumbo recto hacia Gil, en la ventana
+C 0xac51 0xEA08 Panic
+C 0xac55 enemigos_sig: El siguiente
+C 0xac57 +0x0D turno (0 a 3)
+C 0xac5b enemigos_sig: El siguiente
+C 0xac5d anda: Un paso en su rumbo, si no hay muro ni esta Gil
+C 0xac60 enemigos_sig: El siguiente
+C 0xac62 +0x0D turno (0 a 3)
+C 0xac66 fuego_a: Turnos impares
+C 0xac6f fuego_a: Turnos impares
+C 0xac71 recto_ki: Rumbo recto hacia Ki, en casillas del piso
+C 0xac74 +0x0D turno (0 a 3)
+C 0xac78 enemigos_sig: El siguiente
+C 0xac7e fuego_1: Arriba
+C 0xac81 fuego_2: Arriba y derecha
+C 0xac84 fuego_3: Derecha
+C 0xac87 fuego_4: Abajo y derecha
+C 0xac8a fuego_5: Abajo
+C 0xac8d fuego_6: Abajo e izquierda
+C 0xac90 fuego_7: Izquierda
+C 0xac92 fuego_8: Arriba e izquierda
+C 0xac94 e_sube: Una casilla
+C 0xac97 enemigos_sig: El siguiente
+C 0xac99 e_sube: Una casilla
+C 0xac9c e_derecha: Una
+C 0xac9f enemigos_sig: El siguiente
+C 0xaca1 e_derecha: Una
+C 0xaca4 enemigos_sig: El siguiente
+C 0xaca6 e_derecha: Una
+C 0xaca9 e_baja: Una
+C 0xacac enemigos_sig: El siguiente
+C 0xacae e_baja: Una
+C 0xacb1 enemigos_sig: El siguiente
+C 0xacb3 e_baja: Una
+C 0xacb6 e_izquierda: Una
+C 0xacb9 enemigos_sig: El siguiente
+C 0xacbb e_izquierda: Una
+C 0xacbe enemigos_sig: El siguiente
+C 0xacc0 e_izquierda: Una
+C 0xacc3 e_sube: Una casilla
+C 0xaccd enemigos_a: Uno
+C 0xacd1 0xE429 Ki: columna en la ventana
+C 0xacd4 +0x03 columna en la ventana
+C 0xacd9 despierta_a: Y a lo alto
+C 0xacde 0xE42A Ki: fila en la ventana
+C 0xace1 +0x04 fila en la ventana
+C 0xace6 despierta_b: Despierto
+C 0xaceb +0x07 estado
+C 0xacf0 +0x01 X, en casillas (0 a 127)
+C 0xacf5 suma_x_b7: A + B, en 128 columnas
+C 0xacf8 +0x01 X, en casillas (0 a 127)
+C 0xacfb anda: Un paso en su rumbo, si no hay muro ni esta Gil
+C 0xacfe +0x01 X, en casillas (0 a 127)
+C 0xad03 resta_x_b7: A - B, en 128 columnas
+C 0xad06 +0x01 X, en casillas (0 a 127)
+C 0xad0a +0x05 rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0xad0e anda_1: Arriba
+C 0xad11 anda_2: Arriba y derecha
+C 0xad14 anda_3: Derecha
+C 0xad17 anda_4: Abajo y derecha
+C 0xad1a anda_5: Abajo
+C 0xad1d anda_6: Abajo e izquierda
+C 0xad21 anda_7: Izquierda
+C 0xad24 anda_8: Arriba e izquierda
+C 0xad27 e_muro_arriba: ¿Muro dos casillas mas arriba?
+C 0xad2e e_sube: Una casilla
+C 0xad35 e_choca_derecha: ¿Gil justo a la derecha?
+C 0xad39 e_choca_izquierda: ¿Gil justo a la izquierda?
+C 0xad3d e_sube: Una casilla
+C 0xad40 e_muro_arriba: ¿Muro dos casillas mas arriba?
+C 0xad43 anda_2_a: Solo a la derecha
+C 0xad45 e_muro_derecha: ¿Muro dos casillas a la derecha?
+C 0xad48 e_sube: Una casilla
+C 0xad4b e_derecha: Una
+C 0xad4e e_sube: Una casilla
+C 0xad51 e_muro_derecha: ¿Muro dos casillas a la derecha?
+C 0xad55 e_derecha: Una
+C 0xad58 e_muro_derecha: ¿Muro dos casillas a la derecha?
+C 0xad5c no_cierra: Acarreo si la clase no cierra el paso
+C 0xad5f e_derecha: Una
+C 0xad62 e_choca_derecha: ¿Gil justo a la derecha?
+C 0xad66 choca_arriba_b7: ¿Esta IY justo encima de IX? Acarreo si lo esta
+C 0xad6a e_choca_abajo: ¿Gil justo debajo?
+C 0xad6e e_derecha: Una
+C 0xad71 e_muro_derecha: ¿Muro dos casillas a la derecha?
+C 0xad74 anda_4_a: Solo abajo
+C 0xad76 e_muro_abajo: ¿Muro dos casillas mas abajo?
+C 0xad79 e_derecha: Una
+C 0xad7c e_baja: Una
+C 0xad7f e_derecha: Una
+C 0xad82 e_muro_abajo: ¿Muro dos casillas mas abajo?
+C 0xad86 e_baja: Una
+C 0xad89 e_muro_abajo: ¿Muro dos casillas mas abajo?
+C 0xad8d no_cierra: Acarreo si la clase no cierra el paso
+C 0xad90 e_baja: Una
+C 0xad93 e_choca_abajo: ¿Gil justo debajo?
+C 0xad97 e_choca_derecha: ¿Gil justo a la derecha?
+C 0xad9b e_choca_izquierda: ¿Gil justo a la izquierda?
+C 0xad9f e_baja: Una
+C 0xada2 e_muro_abajo: ¿Muro dos casillas mas abajo?
+C 0xada5 anda_6_a: Solo a la izquierda
+C 0xada7 e_muro_izquierda: ¿Muro a la izquierda?
+C 0xadaa e_baja: Una
+C 0xadad e_izquierda: Una
+C 0xadb0 e_baja: Una
+C 0xadb3 e_muro_izquierda: ¿Muro a la izquierda?
+C 0xadb7 e_izquierda: Una
+C 0xadba e_muro_izquierda: ¿Muro a la izquierda?
+C 0xadbe no_cierra: Acarreo si la clase no cierra el paso
+C 0xadc1 e_izquierda: Una
+C 0xadc4 e_choca_izquierda: ¿Gil justo a la izquierda?
+C 0xadc8 choca_arriba_b7: ¿Esta IY justo encima de IX? Acarreo si lo esta
+C 0xadcc e_choca_abajo: ¿Gil justo debajo?
+C 0xadd0 e_izquierda: Una
+C 0xadd3 e_muro_izquierda: ¿Muro a la izquierda?
+C 0xadd6 anda_8_a: Solo arriba
+C 0xadd8 e_muro_arriba: ¿Muro dos casillas mas arriba?
+C 0xaddb e_izquierda: Una
+C 0xadde e_sube: Una casilla
+C 0xade1 e_izquierda: Una
+C 0xade4 e_muro_arriba: ¿Muro dos casillas mas arriba?
+C 0xade8 e_sube: Una casilla
+C 0xadeb +0x0B clase
+C 0xadf0 no_cierra_si: No lo cierra
+C 0xadf4 no_cierra_no: Los caballeros, si
+C 0xadf8 no_cierra_no: Los caballeros, si
+C 0xadfe 0xE429 Ki: columna en la ventana
+C 0xae01 +0x03 columna en la ventana
+C 0xae04 +0x04 fila en la ventana
+C 0xae09 elige_der: Gil, a la derecha
+C 0xae0d elige_izq_arriba: Gil, a la izquierda y arriba
+C 0xae15 elige_izq_abajo: Le falta mas a lo alto
+C 0xae19 azar_b7: A = un numero menor que B, con los bytes que van saliendo y el registr
+C 0xae1f elige_pon: Y se lo pone
+C 0xae24 elige_pon: Y se lo pone
+C 0xae29 azar_b7: A = un numero menor que B, con los bytes que van saliendo y el registr
+C 0xae2f elige_pon: Y se lo pone
+C 0xae34 elige_pon: Y se lo pone
+C 0xae3d elige_izq_arriba_b: Le falta mas a lo alto
+C 0xae41 azar_b7: A = un numero menor que B, con los bytes que van saliendo y el registr
+C 0xae47 elige_pon: Y se lo pone
+C 0xae4b elige_pon: Y se lo pone
+C 0xae4f azar_b7: A = un numero menor que B, con los bytes que van saliendo y el registr
+C 0xae55 elige_pon: Y se lo pone
+C 0xae59 elige_pon: Y se lo pone
+C 0xae5d elige_der_arriba: Gil, a la derecha y arriba
+C 0xae65 elige_der_abajo: Mas a lo ancho
+C 0xae69 azar_b7: A = un numero menor que B, con los bytes que van saliendo y el registr
+C 0xae6f elige_pon: Y se lo pone
+C 0xae73 elige_pon: Y se lo pone
+C 0xae77 azar_b7: A = un numero menor que B, con los bytes que van saliendo y el registr
+C 0xae7d elige_pon: Y se lo pone
+C 0xae81 elige_pon: Y se lo pone
+C 0xae89 elige_der_arriba_b: Mas a lo ancho
+C 0xae8d azar_b7: A = un numero menor que B, con los bytes que van saliendo y el registr
+C 0xae93 elige_pon: Y se lo pone
+C 0xae97 elige_pon: Y se lo pone
+C 0xae9b azar_b7: A = un numero menor que B, con los bytes que van saliendo y el registr
+C 0xaea1 elige_pon: Y se lo pone
+C 0xaea5 pon_rumbo: Rumbo A, torcido si hay Unseen servant, Panic o humo
+C 0xaeba +0x01 X, en casillas (0 a 127)
+C 0xaebd +0x02 Y, en casillas (0 a 63)
+C 0xaec0 0xE427 Ki: X, en casillas
+C 0xaec3 recto: De E, D a L, H
+C 0xaec5 +0x03 columna en la ventana
+C 0xaec8 +0x04 fila en la ventana
+C 0xaecb 0xE429 Ki: columna en la ventana
+C 0xaed0 recto_b: A la derecha
+C 0xaed4 recto_a: A la izquierda y arriba
+C 0xaeda pon_rumbo: Rumbo A, torcido si hay Unseen servant, Panic o humo
+C 0xaee0 pon_rumbo: Rumbo A, torcido si hay Unseen servant, Panic o humo
+C 0xaee4 pon_rumbo: Rumbo A, torcido si hay Unseen servant, Panic o humo
+C 0xaeea pon_rumbo: Rumbo A, torcido si hay Unseen servant, Panic o humo
+C 0xaef0 pon_rumbo: Rumbo A, torcido si hay Unseen servant, Panic o humo
+C 0xaef4 pon_rumbo: Rumbo A, torcido si hay Unseen servant, Panic o humo
+C 0xaef8 recto_c: A la derecha y arriba
+C 0xaefe pon_rumbo: Rumbo A, torcido si hay Unseen servant, Panic o humo
+C 0xaf04 pon_rumbo: Rumbo A, torcido si hay Unseen servant, Panic o humo
+C 0xaf08 pon_rumbo: Rumbo A, torcido si hay Unseen servant, Panic o humo
+C 0xaf0e pon_rumbo: Rumbo A, torcido si hay Unseen servant, Panic o humo
+C 0xaf14 pon_rumbo: Rumbo A, torcido si hay Unseen servant, Panic o humo
+C 0xaf18 +0x05 rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0xaf1c 0xEA10 Unseen servant
+C 0xaf20 pon_rumbo_panico: Lo mismo con el Panic
+C 0xaf22 +0x0B clase
+C 0xaf27 pon_rumbo_panico: Lo mismo con el Panic
+C 0xaf2b pon_rumbo_panico: Lo mismo con el Panic
+C 0xaf2f pon_rumbo_panico: Lo mismo con el Panic
+C 0xaf35 pon_rumbo_panico: Lo mismo con el Panic
+C 0xaf3e +0x05 rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0xaf42 0xEA08 Panic
+C 0xaf46 pon_rumbo_humo: ¿Esta en el humo?
+C 0xaf48 +0x0B clase
+C 0xaf4d pon_rumbo_humo: ¿Esta en el humo?
+C 0xaf51 pon_rumbo_humo: ¿Esta en el humo?
+C 0xaf55 pon_rumbo_humo: ¿Esta en el humo?
+C 0xaf59 pon_rumbo_humo: ¿Esta en el humo?
+C 0xaf5f pon_rumbo_humo: ¿Esta en el humo?
+C 0xaf68 +0x05 rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0xaf6c +0x15 en el humo
+C 0xaf76 pon_rumbo_humo_a: Aqui no llega nunca
+C 0xaf84 +0x05 rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0xaf88 +0x02 Y, en casillas (0 a 63)
+C 0xaf8d resta_y_b7: A - B, en 64 filas
+C 0xaf90 +0x02 Y, en casillas (0 a 63)
+C 0xaf94 +0x01 X, en casillas (0 a 127)
+C 0xaf99 suma_x_b7: A + B, en 128 columnas
+C 0xaf9c +0x01 X, en casillas (0 a 127)
+C 0xafa0 +0x02 Y, en casillas (0 a 63)
+C 0xafa5 suma_y_b7: A + B, en 64 filas
+C 0xafa8 +0x02 Y, en casillas (0 a 63)
+C 0xafac +0x01 X, en casillas (0 a 127)
+C 0xafb1 resta_x_b7: A - B, en 128 columnas
+C 0xafb4 +0x01 X, en casillas (0 a 127)
+C 0xafb8 +0x01 X, en casillas (0 a 127)
+C 0xafbb +0x02 Y, en casillas (0 a 63)
+C 0xafc0 resta_y_b7: A - B, en 64 filas
+C 0xafc3 e_muro_columnas: La casilla y la de su derecha
+C 0xafc5 +0x01 X, en casillas (0 a 127)
+C 0xafca e_muro_derecha_AFD1
+C 0xafcc +0x01 X, en casillas (0 a 127)
+C 0xafd1 suma_x_b7: A + B, en 128 columnas
+C 0xafd4 e_muro_filas: La de arriba, la suya y la de abajo
+C 0xafd6 +0x01 X, en casillas (0 a 127)
+C 0xafd9 +0x02 Y, en casillas (0 a 63)
+C 0xafde e_muro_abajo_AFE8
+C 0xafe0 +0x01 X, en casillas (0 a 127)
+C 0xafe3 +0x02 Y, en casillas (0 a 63)
+C 0xafe8 suma_y_b7: A + B, en 64 filas
+C 0xafec e_casilla: A = la casilla L, H del mapa
+C 0xafef menos de 0x0B: muro
+C 0xaff5 suma_x_b7: A + B, en 128 columnas
+C 0xaff9 e_casilla: A = la casilla L, H del mapa
+C 0xaffc menos de 0x0B: muro
+C 0xafff +0x01 X, en casillas (0 a 127)
+C 0xb002 e_muro_filas: La de arriba, la suya y la de abajo
+C 0xb004 +0x01 X, en casillas (0 a 127)
+C 0xb009 resta_x_b7: A - B, en 128 columnas
+C 0xb00d +0x02 Y, en casillas (0 a 63)
+C 0xb012 resta_y_b7: A - B, en 64 filas
+C 0xb016 e_casilla: A = la casilla L, H del mapa
+C 0xb019 menos de 0x0B: muro
+C 0xb01f suma_y_b7: A + B, en 64 filas
+C 0xb023 e_casilla: A = la casilla L, H del mapa
+C 0xb026 menos de 0x0B: muro
+C 0xb02c suma_y_b7: A + B, en 64 filas
+C 0xb030 e_casilla: A = la casilla L, H del mapa
+C 0xb033 menos de 0x0B: muro
+C 0xb037 ¿pasa del borde?
+C 0xb03a da la vuelta: 128 casillas de ancho
+C 0xb043 ¿pasa del borde?
+C 0xb046 da la vuelta: 64 casillas de alto
+C 0xb04e +0x05 rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0xb051 +0x14 rumbo cerrado
+C 0xb056 0xE455 Gil esta fuera de la ventana
+C 0xb05a e_choca_nadie: Gil fuera de la ventana no estorba
+C 0xb060 +0x01 X, en casillas (0 a 127)
+C 0xb063 choca_arriba_no_b7: Libre
+C 0xb066 +0x02 Y, en casillas (0 a 63)
+C 0xb069 +0x02 Y, en casillas (0 a 63)
+C 0xb06e choca_arriba_no_b7: Libre
+C 0xb071 +0x14 rumbo cerrado
+C 0xb077 +0x14 rumbo cerrado
+C 0xb07d 0xE455 Gil esta fuera de la ventana
+C 0xb081 e_choca_nadie: Gil fuera de la ventana no estorba
+C 0xb084 +0x01 X, en casillas (0 a 127)
+C 0xb087 +0x01 X, en casillas (0 a 127)
+C 0xb08c sin_uso_b0a0: Lo mismo, encima
+C 0xb08f +0x02 Y, en casillas (0 a 63)
+C 0xb092 +0x02 Y, en casillas (0 a 63)
+C 0xb097 sin_uso_b0a0: Lo mismo, encima
+C 0xb09a +0x14 rumbo cerrado
+C 0xb0a0 +0x02 Y, en casillas (0 a 63)
+C 0xb0a3 +0x02 Y, en casillas (0 a 63)
+C 0xb0a8 sin_uso_b0be: Lo mismo, libre
+C 0xb0ab +0x01 X, en casillas (0 a 127)
+C 0xb0ae +0x01 X, en casillas (0 a 127)
+C 0xb0b1 sin_uso_b0a0_B0B8
+C 0xb0b5 sin_uso_b0be: Lo mismo, libre
+C 0xb0b8 +0x14 rumbo cerrado
+C 0xb0be +0x14 rumbo cerrado
+C 0xb0c4 0xE455 Gil esta fuera de la ventana
+C 0xb0c8 e_choca_nadie: Gil fuera de la ventana no estorba
+C 0xb0cb +0x02 Y, en casillas (0 a 63)
+C 0xb0ce +0x02 Y, en casillas (0 a 63)
+C 0xb0d1 e_choca_derecha_no: Libre
+C 0xb0d4 +0x01 X, en casillas (0 a 127)
+C 0xb0d7 +0x01 X, en casillas (0 a 127)
+C 0xb0dc e_choca_derecha_no: Libre
+C 0xb0df +0x14 rumbo cerrado
+C 0xb0e5 +0x14 rumbo cerrado
+C 0xb0eb 0xE455 Gil esta fuera de la ventana
+C 0xb0ef e_choca_nadie: Gil fuera de la ventana no estorba
+C 0xb0f2 +0x01 X, en casillas (0 a 127)
+C 0xb0f5 +0x01 X, en casillas (0 a 127)
+C 0xb0fa sin_uso_b0eb_B110
+C 0xb0fd +0x02 Y, en casillas (0 a 63)
+C 0xb100 +0x02 Y, en casillas (0 a 63)
+C 0xb103 sin_uso_b0eb_B10A
+C 0xb107 sin_uso_b0eb_B110
+C 0xb10a +0x14 rumbo cerrado
+C 0xb110 +0x02 Y, en casillas (0 a 63)
+C 0xb113 +0x02 Y, en casillas (0 a 63)
+C 0xb118 sin_uso_b0eb_B12E
+C 0xb11b +0x01 X, en casillas (0 a 127)
+C 0xb11e +0x01 X, en casillas (0 a 127)
+C 0xb121 sin_uso_b0eb_B128
+C 0xb125 sin_uso_b0eb_B12E
+C 0xb128 +0x14 rumbo cerrado
+C 0xb12e +0x14 rumbo cerrado
+C 0xb134 0xE455 Gil esta fuera de la ventana
+C 0xb138 e_choca_nadie: Gil fuera de la ventana no estorba
+C 0xb13b +0x01 X, en casillas (0 a 127)
+C 0xb13e +0x01 X, en casillas (0 a 127)
+C 0xb141 e_choca_abajo_no: Libre
+C 0xb144 +0x02 Y, en casillas (0 a 63)
+C 0xb147 +0x02 Y, en casillas (0 a 63)
+C 0xb14c e_choca_abajo_no: Libre
+C 0xb14f +0x14 rumbo cerrado
+C 0xb155 +0x14 rumbo cerrado
+C 0xb15b 0xE455 Gil esta fuera de la ventana
+C 0xb15f e_choca_nadie: Gil fuera de la ventana no estorba
+C 0xb162 +0x01 X, en casillas (0 a 127)
+C 0xb165 +0x01 X, en casillas (0 a 127)
+C 0xb16a sin_uso_b15b_B180
+C 0xb16d +0x02 Y, en casillas (0 a 63)
+C 0xb170 +0x02 Y, en casillas (0 a 63)
+C 0xb173 sin_uso_b15b_B17A
+C 0xb177 sin_uso_b15b_B180
+C 0xb17a +0x14 rumbo cerrado
+C 0xb180 +0x02 Y, en casillas (0 a 63)
+C 0xb183 +0x02 Y, en casillas (0 a 63)
+C 0xb188 sin_uso_b15b_B19C
+C 0xb18b +0x01 X, en casillas (0 a 127)
+C 0xb18e +0x01 X, en casillas (0 a 127)
+C 0xb193 sin_uso_b15b_B19C
+C 0xb196 +0x14 rumbo cerrado
+C 0xb19c +0x14 rumbo cerrado
+C 0xb1a2 0xE455 Gil esta fuera de la ventana
+C 0xb1a6 e_choca_nadie: Gil fuera de la ventana no estorba
+C 0xb1a9 +0x02 Y, en casillas (0 a 63)
+C 0xb1ac +0x02 Y, en casillas (0 a 63)
+C 0xb1af e_choca_izquierda_no: Libre
+C 0xb1b2 +0x01 X, en casillas (0 a 127)
+C 0xb1b5 +0x01 X, en casillas (0 a 127)
+C 0xb1ba e_choca_izquierda_no: Libre
+C 0xb1bd +0x14 rumbo cerrado
+C 0xb1c3 +0x14 rumbo cerrado
+C 0xb1c9 0xE455 Gil esta fuera de la ventana
+C 0xb1cd e_choca_nadie: Gil fuera de la ventana no estorba
+C 0xb1d0 +0x01 X, en casillas (0 a 127)
+C 0xb1d3 +0x01 X, en casillas (0 a 127)
+C 0xb1d8 sin_uso_b1c9_B1EC
+C 0xb1db +0x02 Y, en casillas (0 a 63)
+C 0xb1de +0x02 Y, en casillas (0 a 63)
+C 0xb1e3 sin_uso_b1c9_B1EC
+C 0xb1e6 +0x14 rumbo cerrado
+C 0xb1ec +0x02 Y, en casillas (0 a 63)
+C 0xb1ef +0x02 Y, en casillas (0 a 63)
+C 0xb1f4 sin_uso_b1c9_B208
+C 0xb1f7 +0x01 X, en casillas (0 a 127)
+C 0xb1fa +0x01 X, en casillas (0 a 127)
+C 0xb1ff sin_uso_b1c9_B208
+C 0xb202 +0x14 rumbo cerrado
+C 0xb208 +0x14 rumbo cerrado
+C 0xb21f 0xE301 puntero del azar
+C 0xb222 el registro R: azar
+C 0xb226 0 a 15
+C 0xb229 azar_a_b7: Otro, hasta que valga
+C 0xb22c 0xE301 puntero del azar
+C 0xb230 +0x01 X, en casillas (0 a 127)
+C 0xb233 +0x02 Y, en casillas (0 a 63)
+C 0xb236 0xE706 ventana: X, en casillas
+C 0xb23c en_ventana_cero_b7: La ventana empieza en las tres primeras
+C 0xb243 en_ventana_borde_b7: La ventana da la vuelta por la derecha
+C 0xb24d en_ventana_no_b7: Fuera
+C 0xb252 en_ventana_mas_b7: Asoma por la derecha
+C 0xb254 en_ventana_menos_b7: Asoma por la izquierda
+C 0xb264 en_ventana_otro_b7: Al otro lado del borde
+C 0xb268 en_ventana_mas_b7: Asoma por la derecha
+C 0xb26a en_ventana_menos_b7: Asoma por la izquierda
+C 0xb272 en_ventana_no_b7: Fuera
+C 0xb278 en_ventana_mas_b7: Asoma por la derecha
+C 0xb284 en_ventana_cero_b_b7: Dentro
+C 0xb289 en_ventana_cero_a_b7: Columna 0
+C 0xb28f en_ventana_cero_a_b7: Columna 0
+C 0xb293 en_ventana_x0_b7: Columna 0
+C 0xb29b en_ventana_no_b7: Fuera
+C 0xb2a5 en_ventana_mas_b7: Asoma por la derecha
+C 0xb2ab en_ventana_x0_b7: Columna 0
+C 0xb2b0 en_ventana_y_b7: Y lo mismo a lo alto
+C 0xb2b6 en_ventana_menos_a_b7: Columna 0
+C 0xb2bc en_ventana_menos_a_b7: Columna 0
+C 0xb2c1 en_ventana_y_b7: Y lo mismo a lo alto
+C 0xb2c7 en_ventana_y_b7: Y lo mismo a lo alto
+C 0xb2cd en_ventana_y_b7: Y lo mismo a lo alto
+C 0xb2d3 en_ventana_y_b7: Y lo mismo a lo alto
+C 0xb2d9 0xE71B recorte a lo ancho
+C 0xb2df en_ventana_y_cero_b7: Empieza en las tres primeras
+C 0xb2e6 en_ventana_y_borde_b7: La ventana da la vuelta por abajo
+C 0xb2f0 en_ventana_no_b7: Fuera
+C 0xb2f5 en_ventana_y_mas_b7: Asoma por abajo
+C 0xb2f7 en_ventana_y_menos_b7: Asoma por arriba
+C 0xb307 en_ventana_y_otro_b7: Al otro lado
+C 0xb30b en_ventana_y_mas_b7: Asoma por abajo
+C 0xb30d en_ventana_y_menos_b7: Asoma por arriba
+C 0xb315 en_ventana_no_b7: Fuera
+C 0xb31a en_ventana_y_mas_b7: Asoma por abajo
+C 0xb326 en_ventana_y_cero_b_b7: Dentro
+C 0xb32b en_ventana_y_cero_a_b7: Fila 0
+C 0xb331 en_ventana_y_cero_a_b7: Fila 0
+C 0xb335 en_ventana_y0_b7: Fila 0
+C 0xb33d en_ventana_no_b7: Fuera
+C 0xb346 en_ventana_y_mas_b7: Asoma por abajo
+C 0xb34c en_ventana_y0_b7: Fila 0
+C 0xb351 en_ventana_si_b7: C columna, B fila
+C 0xb357 en_ventana_y_menos_a_b7: Fila 0
+C 0xb35d en_ventana_y_menos_a_b7: Fila 0
+C 0xb362 en_ventana_si_b7: C columna, B fila
+C 0xb368 en_ventana_si_b7: C columna, B fila
+C 0xb36e en_ventana_si_b7: C columna, B fila
+C 0xb374 en_ventana_si_b7: C columna, B fila
+C 0xb37a 0xE71C recorte a lo alto
+C 0xb385 efecto 0xd
+C 0xb387 0xED02 efecto que se pide
+C 0xb38a +0x05 rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0xb392 x2
+C 0xb393 x4
+C 0xb394 x8
+C 0xb395 x16
+C 0xb3a1 pon_vram_b7: Prepara la VRAM para escribir en DE
+C 0xb3a4 banco a
+C 0xb3a6 0x67FF mapper: ventana 0x4000
+C 0xb3ab +0x00 vive
+C 0xb3ae +0x01 X, en casillas (0 a 127)
+C 0xb3b1 x2
+C 0xb3b2 x4
+C 0xb3b3 x8
+C 0xb3cc dispara_a_b7: Ocho bytes del dibujo
+C 0xb3cf banco 0
+C 0xb3d0 0x67FF mapper: ventana 0x4000
+C 0xb3d6 pon_vram_b7: Prepara la VRAM para escribir en DE
+C 0xb3de dispara_b_b7: Y con el color se sabe de quien es
+C 0xb3e3 dispara_b_b7: Y con el color se sabe de quien es
+C 0xb3e8 dispara_b_b7: Y con el color se sabe de quien es
+C 0xb3ed dispara_b_b7: Y con el color se sabe de quien es
+C 0xb3f2 dispara_b_b7: Y con el color se sabe de quien es
+C 0xb3f7 dispara_b_b7: Y con el color se sabe de quien es
+C 0xb3fc dispara_b_b7: Y con el color se sabe de quien es
+C 0xb400 0xEA17 disparo: de quien
+C 0xb409 dispara_c_b7: Una linea
+C 0xb40c 0xEA12 disparo de un mago: Y
+C 0xb40f +0x04 fila en la ventana
+C 0xb412 x2
+C 0xb413 x4
+C 0xb414 x8: puntos
+C 0xb419 +0x03 columna en la ventana
+C 0xb41c x2
+C 0xb41d x4
+C 0xb41e x8: puntos
+C 0xb427 +0x05 rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0xb42c el puerto de control del VDP
+C 0xb42e los dos bits altos de la direccion
+C 0xb435 R#14
+C 0xb439 la baja
+C 0xb43d para escribir
+C 0xb43f y la alta
+C 0xb441 queda el puerto de datos

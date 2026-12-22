@@ -1,0 +1,9 @@
+# Banco 0x04: datos. En 0x8000 (b00) y en 0x4000 (b01).
+B 0x8000 ===== LOS MAPAS =====
+D 0x8000 0xA000 MAPAS  Los 128 pisos: 64 bytes cada uno, 16 filas de 32 bloques, un bit por bloque de muro
+D 0xA000 0xAC00 CASILLAS  96 casillas de 8 x 8 a 16 colores: muros, suelo, puertas, llaves y adornos
+D 0xAC00 0xC000 ADORNOS_1  Los adornos: las casillas de las clases 0x2F a 0x38, 16 por clase; cada una se carga con las 16 de la siguiente
+F 0x8000 4
+F 0xA000 4
+F 0xAC00 4
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

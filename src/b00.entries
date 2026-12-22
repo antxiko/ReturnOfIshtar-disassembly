@@ -1,0 +1,25 @@
+0x41A1  # INIT de la cabecera
+0x4010  # vector para los otros bancos
+0x4013  # vector para los otros bancos
+0x4016  # vector para los otros bancos
+0x4019  # vector para los otros bancos
+0x4021  # H.TIMI, puesto en RAM
+!skip 0x5715 13
+0x55F5  # b00:55F4, 16 bytes por entrada
+0x5605  # b00:55F4, 16 bytes por entrada
+0x5615  # b00:55F4, 16 bytes por entrada
+0x5625  # b00:55F4, 16 bytes por entrada
+0x5635  # b00:55F4, 16 bytes por entrada
+0x5645  # b00:55F4, 16 bytes por entrada
+0x5655  # b00:55F4, 16 bytes por entrada
+0x5665  # b00:55F4, 16 bytes por entrada
+0x5675  # b00:55F4, 16 bytes por entrada
+0x5685  # b00:55F4, 16 bytes por entrada
+0x5695  # b00:55F4, 16 bytes por entrada
+0x56A5  # b00:55F4, 16 bytes por entrada
+0x56B5  # b00:55F4, 16 bytes por entrada
+0x56C5  # b00:55F4, 16 bytes por entrada
+0x56D5  # b00:55F4, 16 bytes por entrada
+0x56E5  # b00:55F4, 16 bytes por entrada
+0x56F5  # b00:55F4, 16 bytes por entrada
+0x5705  # b00:55F4, 16 bytes por entrada

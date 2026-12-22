@@ -1,0 +1,7 @@
+# Banco 0x09: datos, en la ventana 0x4000.
+D 0x4000 0x7900 FIGURAS_2  114 dibujos de 16 x 16 de los que siempre estan cargados
+D 0x7900 0x7A00 BICHOS_64  Los dos dibujos de los bichos del piso 0x64
+D 0x7A00 0x8000 MAPA_CALLE  48 filas de 32 casillas: MAIN GATE, la puerta, el puente y el foso
+F 0x4000 8
+F 0x7900 8
+F 0x7A00 16

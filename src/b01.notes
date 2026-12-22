@@ -1,0 +1,3916 @@
+# Banco 0x01: en 0x8000. Los hechizos, los choques, los cofres y la carga de los dibujos.
+L 0x8000 j_nombre_hechizo  El dibujo del hechizo elegido
+L 0x8003 j_lanza  Lanza el hechizo elegido
+L 0x8006 j_mueve  Mueve los sprites de los hechizos
+L 0x8009 j_alcanza  A quien alcanzan
+L 0x8015 j_choque_ki  Los enemigos con Ki
+L 0x8018 j_choque_gil  Los enemigos con Gil
+L 0x801B j_espada  ¿Gil saca la espada?
+L 0x801E j_ident_puerta  Identify Door
+L 0x8021 j_llaves  Detect Key
+L 0x8024 j_pasadizo  Find Secret Passage
+L 0x8027 j_escalera  Detect Magic Ladder
+L 0x802A j_monstruos  Detect Monster
+L 0x802D j_borra_letrero  El letrero de la fila de arriba
+L 0x8030 j_letrero_estado  Detect Magic
+L 0x8033 j_barro  Rock to Mud
+L 0x8036 j_quita_vida  Le quita DE a Gil
+L 0x8039 j_abre_cofre  Los cofres
+L 0x803C j_coge_adorno  Lo que coge Gil
+L 0x803F j_carga_comunes  Los dibujos de Ki, Gil y la entrada de los magos
+L 0x8042 j_carga_comunes2  El resto de los dibujos
+L 0x8045 j_carga_entrada  Los de la entrada del piso 0
+L 0x8048 j_hombre58  El hombre dormido del piso 0x58
+L 0x804B j_carga58  Sus dibujos
+L 0x804E j_figuras64  Los cuatro bichos del piso 0x64
+L 0x8051 j_carga64  Sus dibujos
+L 0x8054 j_carga_enemigos  Los enemigos del piso y sus dibujos
+L 0xA589 h00_fire_ball  Una bola que va en linea recta y mata lo que lleve 1 de vida
+L 0xA5C9 h01_flying_disk  Un disco: quita 10
+L 0xA60E h02_lightning_bolt  Un rayo: quita 23
+L 0xA64E h03_fire_element  Dos llamas: quita 50
+L 0xA6CC h04_press  Aplasta todo vampiro, slime, murcielago, serpiente, Mage y Blue Knight a la vista
+L 0xAA83 h05_spark  Una chispa: quita 150
+L 0xAAC6 h06_ice_breath  Cuatro trozos delante de Ki; mata de un golpe a los que alcanza
+L 0xABC0 h07_heat_body  Cuesta 20 de vida de Gil, de la de ahora y de la maxima; con el, tocar a Gil mata
+L 0xABF0 h08_fire_explosion  Una explosion de cuatro trozos: mata sin mirar la vida
+L 0xACDE h09_thunder_bolt  Mata a todo Green, Red y Blue Roper y a los caballeros 0x2C a 0x32 a la vista
+L 0xAD59 h0A_killer_cloud  Una nube que se pega al que toca y le va quitando 7
+L 0xAE67 h0B_death_spell  Mata al que toca; a Ki le cuesta 1.000 de su MP
+L 0xAFFB h0C_big_burn  Mata a casi todo lo que esta a la vista; a Ki le cuesta 3.000 de su MP
+L 0xB061 h0D_shield  Gil pierde 6 por golpe como mucho, y no 12
+L 0xAEAA h0E_protection  Un escudo alrededor de Ki que aguanta 3
+L 0xB070 h10_reflect_spell_i  La espada devuelve los disparos si Gil mira hacia ellos
+L 0xB078 h11_shield_redline  4 por golpe como mucho
+L 0xAEB2 h12_protection_large  El escudo de Ki aguanta 63 mas
+L 0xB087 h14_reflect_spell_ii  Los devuelve mirando casi a cualquier lado
+L 0xB08F h15_shield_blueline  3 por golpe, y el Mage ya no puede
+L 0xAEBA h16_sword_barrier  El escudo de Ki aguanta 512 mas
+L 0xB09E h17_high_speed  Solo los disparos del Hyper Druid y del Hyper Wizard alcanzan a Gil
+L 0xB0A6 h18_sleep  Duerme a slimes y oozes; otra vez, los despierta
+L 0xB3D7 h19_rock_hold_i  Clava a vampiros y slimes 16 cuadros
+L 0xB0B2 h1A_silence  Solo deshace el Wizard Lock: su marca no la lee nadie
+L 0xB0BE h1B_smoke_screen  Una nube de humo delante de Ki que marca a los caballeros
+L 0xB3E6 h1C_rock_hold_ii  Clava tambien a oozes y Blue Knights
+L 0xB1B8 h1D_panic  32 cuadros con los enemigos torcidos
+L 0xB1C0 h1E_rock_to_mud  Con un Rock Hold en marcha, borra a los clavados
+L 0xB1C8 h1F_wizard_lock  Ningun mago dispara
+L 0xB1D0 h20_identify_monster_i  Al tocar a un enemigo sale su nombre, si no es de los faciles
+L 0xB33E h21_identify_door  Las puertas ensenan de que color es su cerradura
+L 0xB1D8 h22_detect_monster  Los muros dejan de tapar a los enemigos, y salen las llaves escondidas en ellos
+L 0xB346 h23_detect_key  Aparecen los colores de las llaves
+L 0xB1E0 h24_detect_magic  Un letrero dice si Gil esta envenenado o paralizado
+L 0xB35E h25_find_trap_door  Las puertas falsas del piso, a la vista
+L 0xB1E8 h26_identify_monster_ii  El nombre de cualquier enemigo
+L 0xB34E h27_find_secret_passage  En los pisos 0x50 y 0x7D aparece el pasadizo
+L 0xB356 h28_detect_magic_ladder  En el 0x70 aparece la escalera
+L 0xB1F0 h29_heal_i  8 de vida para Gil
+L 0xB268 h2A_cure_i  2 mas de tiempo
+L 0xB2AF h2B_antidote  Quita el veneno, una vez de cada dos
+L 0xB1F9 h2C_heal_ii  64 de vida
+L 0xB271 h2D_cure_ii  20 mas de tiempo
+L 0xB202 h2F_heal_iii  480 de vida
+L 0xB27A h30_cure_iii  60 mas de tiempo
+L 0xB2BF h31_super_antidote  Quita el veneno y la paralisis
+L 0xB20B h32_heal_iv  Toda la vida
+L 0xB283 h33_cure_iv  Todo el tiempo
+L 0xB2C9 h34_recover  Vida, tiempo, veneno y paralisis
+L 0xB41B h35_blue_crystal_rod  Deshace el Metamorphose. Tenerla elegida abre los cofres y despierta al hombre del piso 0x58
+L 0xB2E0 h36_call_gil  Trae a Gil al lado de Ki si esta fuera de la ventana
+L 0xB413 h37_see_status  Ensena el tiempo que queda
+L 0xB3F5 h38_dispell_magic  Los escudos vuelven a valer
+L 0xB44D h39_write_mark  Pinta una marca en el suelo; cuatro por piso
+L 0xB46C h3A_extrasensory_hearing  Calla la musica
+L 0xB2FA h3B_duo_dimension  Carga otra vez el piso
+L 0xB302 h3C_unseen_servant  Los enemigos huyen 17 cuadros
+L 0xB43E h3D_metamorphose  Ki no anda y casi nadie le hace dano
+L 0xB30A h3E_time_stop  32 cuadros parados
+L 0xB3FC h3F_reincarnation  Todos los pisos vuelven a tener 120 de tiempo
+D 0x800C 0x8015 HUECO_800C  Nueve ceros donde cabrian tres vectores mas
+B 0x8000 ===== VECTORES =====
+B 0x8057 ===== EXPERIENCIA Y EFECTOS =====
+L 0x8057 gana_experiencia  Suma DE a la experiencia de Ki y pide el efecto A
+C 0x8059 si vale mas de 255, cuenta siempre
+C 0x805C si no, solo si pasa de la parte alta de su MP
+C 0x8060 un enemigo demasiado facil no da nada
+L 0x8065 gana_experiencia_a  Suma
+C 0x806C como mucho 65.535
+L 0x8072 pide_efecto  Efecto A, si no es el que ya esta pedido
+B 0x8079 ===== LOS ENEMIGOS DEL PISO =====
+L 0x8079 carga_enemigos  Sus dibujos a la VRAM y sus fichas a la RAM
+C 0x807A los datos del banco 2
+C 0x8088 un puntero por piso, en b02:8000
+C 0x8098 los punteros son de la ventana 0x8000 y aqui se leen en 0x4000
+C 0x809D los dibujos
+C 0x80A4 las fichas
+L 0x80A8 carga_ficha  Tres bytes por enemigo: X, Y y clase; 0xFFFF acaba
+C 0x80B1 mirando abajo
+C 0x80CB los tres Super Roper, despiertos desde el principio
+L 0x80D7 carga_ficha_a  Seis bytes por clase, en b02:A816
+C 0x80E4 la vida
+C 0x80F3 la vida que da a Gil
+C 0x80FB la experiencia
+C 0x8108 fuera de la ventana
+L 0x8118 carga_ficha_fin  Ya
+L 0x811D carga_dibujos_enemigos  Cinco bytes por clase del piso: Y en la VRAM, clase y lista de dibujos
+C 0x8125 0xFFFF acaba
+C 0x8141 donde se han cargado los de esa clase
+C 0x8153 por debajo de la 0x2C, en los bancos 0x0C y 0x0D
+C 0x815E caballeros, en el 0x0E y el 0x0F
+L 0x815C carga_dib_a  De 0x2C en adelante
+L 0x8165 carga_dib_b  De 0x3E en adelante, en el 0x0A
+L 0x8168 carga_dib_c  La clase siguiente
+L 0x816F lista_banco_A  Todos sus dibujos, del banco 0x0A
+L 0x8183 lista_bancos_EF  Numero de dibujo: de 0x80 en adelante, en el banco 0x0F
+L 0x8198 lista_bancos_EF_a  Manda uno
+L 0x81A0 lista_bancos_CD  De 0x80 en adelante, en el banco 0x0D
+L 0x81B5 lista_bancos_CD_a  Manda uno
+L 0x81BD manda_dibujo_color  El dibujo H (128 bytes), con cada punto pasado por la paleta de la clase
+C 0x81BF 128 bytes por dibujo
+C 0x81DC 16 colores por clase
+C 0x81E6 128 bytes
+L 0x81E8 manda_dib_color_a  Dos puntos
+C 0x81ED el de la derecha
+C 0x81F0 el de la izquierda
+C 0x8208 los dos juntos
+C 0x8215 a la VRAM
+C 0x8218 16 puntos mas alla
+L 0x822C manda_dib_color_b  Listo
+L 0x822E carga_64  Un dibujo del banco 9 a la linea 0x3A0: los bichos del piso 0x64
+C 0x824B una fila de 16
+B 0x8250 ===== LOS CUATRO BICHOS DEL PISO 0x64 =====
+L 0x8250 figuras64  Cuatro bichos que se mueven en la pared, seis pasos
+C 0x825A cuatro
+L 0x825C figuras64_a  Una
+C 0x8266 seis pasos
+L 0x826B figuras64_b  La Y de este paso
+C 0x827C debajo, todo suelo: nada las tapa
+C 0x828A dos dibujos
+L 0x8292 figuras64_c  Solo su cuarto de arriba a la izquierda
+C 0x829F desde la linea 0x3A0
+L 0x82A9 figuras64_d  Marca lo que ocupa
+L 0x82AC figuras64_e  La siguiente
+D 0x82B5 0x82BD FIGURAS64  Sus dos dibujos y la Y de cada uno de los seis pasos
+F 0x82B5 2,6
+B 0x82BD ===== EL HOMBRE DORMIDO DEL PISO 0x58 =====
+L 0x82BD hombre58  Duerme junto a su ordenador; con la Blue Crystal Rod elegida y el boton A, delante, se despierta
+C 0x82CC el hechizo 0x35
+C 0x82DA X entre 0x12 y 0x16
+C 0x82E3 Y entre 0x1A y 0x1E
+C 0x82EB se despierta
+C 0x82F2 paso -1
+L 0x8308 hombre58_duerme  Aun no: tumbado
+L 0x8320 hombre58_paso  Un paso, 23 en total
+C 0x832D 0x17: ya esta sentado a la maquina
+C 0x8332 en el 8 se incorpora
+L 0x8339 hombre58_a  En el 15 y el 16 anda
+L 0x8340 hombre58_b  En el 16
+L 0x8347 hombre58_c  En el 17
+L 0x834E hombre58_d  El y su silla, cuatro dibujos cada uno
+C 0x8369 uno
+C 0x8372 el otro
+L 0x837A hombre58_fin  THANK YOU, y a la puerta del piso 0x5A
+C 0x8381 no se vuelve por donde se vino
+L 0x8387 hombre58_espera  Un rato
+L 0x8394 pinta_hombre58  El o la silla: cuatro trozos
+C 0x8399 ¿esta en la ventana?
+L 0x83B7 pinta_hombre58_b  Arriba a la derecha
+L 0x83C9 pinta_hombre58_c  Abajo a la izquierda
+L 0x83E3 pinta_hombre58_d  Abajo a la derecha
+L 0x8403 pinta_hombre58_e  Marca lo que ocupa
+L 0x8407 suma_x_b1  A + B, en 128 columnas
+D 0x840E 0x8413 SIN_USO_RESTA_X  `sub b / ret nc / add a,80 / ret`: nadie llega
+L 0x8413 suma_y_b1  A + B, en 64 filas
+D 0x841A 0x841F SIN_USO_RESTA_Y  Lo mismo con 64: nadie llega
+L 0x841F y_de_gil_b1  Los dibujos de Gil, 0x50 lineas mas abajo
+L 0x8443 pinta_trozo_b1  La orden de 0xE709, sin el color 0
+C 0x8449 R#32
+C 0x8453 once registros
+L 0x8BFE y_del_hombre  0x150 lineas mas abajo
+B 0x8C09 ===== DIBUJOS A LA VRAM =====
+L 0x8C09 carga_58  Banco 7: seis filas de 16 dibujos a la linea 0x350
+L 0x8C2B carga_entrada  Banco 8: tres filas a la linea 0x330
+L 0x8C4D carga_iconos  Banco 5: cuatro filas a la linea 0x1C0, los dibujos de los hechizos
+L 0x8C6E carga_figuras  Bancos 8 y 9: Ki y Gil a la linea 0x200 y los que no cambian
+C 0x8C8B cinco filas
+C 0x8CA4 una mas a la linea 0x250
+C 0x8CB1 y ocho del banco 9
+L 0x8CB3 manda_filas  C filas de 16 dibujos de 16 x 16 desde DE
+L 0x8CB5 manda_filas_a  Uno
+C 0x8CBC 16 puntos mas alla
+C 0x8CD0 16 lineas mas abajo
+B 0x8CE0 ===== LO QUE COGE GIL =====
+L 0x8CE0 coge_adorno  Gil se acerca a uno de los seis adornos que se pueden coger, y desaparece
+C 0x8CE5 cuatro bytes por adorno
+C 0x8CEE seis
+L 0x8CF0 adorno_busca  ¿Es este piso?
+L 0x8CF7 adorno_cerca  Gil a menos de tres columnas y dos filas
+C 0x8D1A A = cual es
+C 0x8D1F 16 casillas por adorno
+C 0x8D29 4 x 4 casillas
+L 0x8D2B adorno_fila  Cuatro
+L 0x8D2D adorno_una  Una
+C 0x8D3D todo por repintar
+C 0x8D56 el cetro del piso 0x35: paralisis
+C 0x8D5A la estatua del 0x39: veneno y paralisis
+C 0x8D5E la botella del 0x51: 400 menos de vida maxima; los otros, nada
+L 0x8D64 quita_maxima  Le quita DE a la vida maxima de Gil
+C 0x8D71 si no le queda, 15
+L 0x8D74 quita_maxima_a  Y la de ahora, igual
+L 0x8D7D adorno_veneno  Envenenado
+L 0x8D82 adorno_paraliza  Paralizado
+D 0x8D88 0x8DE8 SIN_ADORNO  Las 16 casillas que quedan donde estaba cada uno
+D 0x8DE8 0x8E00 ADORNOS_COGIBLES  Piso, X, Y y cual de los seis
+F 0x8D88 4
+F 0x8DE8 4
+B 0x8E00 ===== LOS COFRES =====
+L 0x8E00 abre_cofre  Con la Blue Crystal Rod elegida y el boton A, debajo de un cofre: se abre y da algo
+C 0x8E03 el hechizo 0x35
+C 0x8E17 cinco bytes por cofre
+C 0x8E1A diez
+L 0x8E1C cofre_busca  ¿Es este piso?
+L 0x8E23 cofre_aqui  Ki a menos de tres columnas y justo debajo
+C 0x8E44 el cofre abierto
+L 0x8E49 cofre_fila  Cuatro
+L 0x8E4B cofre_una  Una
+C 0x8E5B todo por repintar
+C 0x8E6E el efecto 0x13
+C 0x8E75 0x40 en adelante no es un hechizo
+C 0x8E79 la MP no se toca
+C 0x8E85 el hechizo que regala
+L 0x8E95 cofre_otro  ¿Regala otro?
+L 0x8EAD cofre_fin  Repone la MP
+L 0x8EB8 premio  0x40 a 0x43: vida maxima o MP
+L 0x8EC7 premio_mp800  La MP de Ki, 800 al menos
+C 0x8EC2 2.500
+L 0x8ECA premio_mp  Si tenia menos
+L 0x8ED8 premio_vida400  La vida maxima de Gil, 400 al menos
+L 0x8EDD premio_vida100  100 al menos
+L 0x8EE0 premio_vida  Si tenia menos
+L 0x8EF6 escribe_vidas  Las dos vidas, al marcador
+L 0x8F14 cifras_3  HL en BCD (L las centenas) a tres letras: B, C y A
+C 0x8F1A sin ceros delante
+L 0x8F1E cifras_3_a  La primera
+L 0x8F30 cifras_3_b  La segunda
+C 0x8F33 la tercera
+D 0x8F39 0x8F49 COFRE_ABIERTO  Sus 4 x 4 casillas
+D 0x8F49 0x8F7B COFRES  Piso, X, Y y lo que da: uno o dos hechizos, o 0x40 a 0x43
+F 0x8F39 4
+F 0x8F49 5
+B 0x8F7B ===== VIDA, BARRO Y LETREROS =====
+L 0x8F7B quita_vida  Le quita DE (BCD) a la vida de Gil y la escribe
+C 0x8F88 muere
+L 0x8F90 quita_vida_a  Al marcador
+L 0x8FA0 quita_vida_b  La segunda cifra
+L 0x8FB3 quita_vida_c  La tercera
+L 0x8FBE barro  Rock to Mud: borra a los clavados que se ven
+C 0x8FC9 sin un Rock Hold no hace nada
+L 0x8FD4 barro_a  Uno de los 21
+C 0x8FE3 vampiros y slimes
+C 0x8FEB oozes
+C 0x8FEF Blue Knight
+L 0x8FF3 barro_b  Estos, solo con el Rock Hold II
+L 0x8FF9 barro_c  Fuera
+L 0x8FFD barro_d  El siguiente
+L 0x9002 borra_letrero  A los ocho pasos vuelve el nombre del piso
+C 0x900B los colores del nombre
+L 0x9016 borra_letrero_a  Uno
+C 0x9020 los ocho primeros sprites
+L 0x9025 borra_letrero_b  Ocho bytes
+C 0x9038 el nombre del piso
+L 0x9050 borra_letrero_c  Una letra
+L 0x907A borra_letrero_d  Media vacia
+L 0x9089 letrero_estado  Detect Magic: POISON, PARALYZE o las dos cosas
+C 0x9097 las dos: 0x44
+C 0x90A3 solo la paralisis: 0x43
+C 0x90A8 solo el veneno: 0x42
+L 0x90AC letrero_estado_a  Ese
+L 0x90B0 letrero_enemigo  El nombre del enemigo que se toca, con el Identify Monster
+C 0x90B3 aun esta el de antes
+C 0x90B8 el II los sabe todos
+C 0x90C6 el I, solo los que marca la tabla
+C 0x90CE y de los demas dice "Un Identified"
+L 0x90D3 letrero_enemigo_a  Su clase
+L 0x90D6 letrero  El letrero L: dos lineas de 16 letras de b0A:AA80
+C 0x90E4 a los dibujos de los sprites
+L 0x90ED letrero_a  Una letra de cada linea
+C 0x9145 en otro color
+L 0x9149 letrero_b  Una linea
+C 0x9156 ocho sprites, juntos
+L 0x9158 letrero_c  Ocho bytes
+C 0x9170 ocho pasos
+D 0x9176 0x91B7 IDENTIFICA_I  Un 1 por cada clase que conoce el Identify Monster I
+D 0x91B7 0x91D7 SPRITES_LETRERO  Los ocho sprites del letrero
+F 0x9176 16
+F 0x91B7 4
+B 0x91D7 ===== LOS HECHIZOS QUE CAMBIAN EL FONDO =====
+L 0x91D7 monstruos  Las tres casillas de las llaves escondidas en los muros
+C 0x91DF columna 21, fila 26 de casillas
+C 0x91F5 con el Detect Key hecho, de su color
+L 0x9202 monstruos_a  Tres iguales
+L 0x9204 monstruos_b  Una
+L 0x9212 pasadizo  Solo en los pisos 0x50 y 0x7D
+L 0x9220 escalera  Solo en el 0x70
+L 0x9228 destapa  Las casillas de verdad del adorno, donde se cargo un muro
+C 0x924B los objetos del piso
+L 0x9257 destapa_a  El primer adorno
+L 0x9267 destapa_b  No es
+L 0x926A destapa_c  Como en b00:4BB3
+L 0x927A destapa_d  32 casillas
+L 0x9294 destapa_no  No es este piso
+L 0x929A ident_puerta  Las ocho casillas de las cerraduras
+L 0x92BF llaves  Las llaves, a la vista
+C 0x92D9 con el Detect Monster, 13
+L 0x92E3 llaves_a  Sin el, 10
+L 0x92E9 todo_por_pintar  Las 768 casillas de la ventana
+L 0x92FC fila_siguiente_b1  8 lineas mas abajo, X = 0
+L 0x930D manda_casillas_b1  B casillas de 8 x 8 desde DE
+L 0x931F manda_dibujo_b1  DE a la VRAM con una HMMC
+C 0x9322 R#36, el destino
+C 0x933F el primer byte va en R#44
+C 0x9351 bit 7: pide otro
+L 0x9353 manda_dibujo_b1_a  Mientras la orden siga
+L 0x9369 manda_dibujo_b1_b  Ya
+L 0x936E espera_vdp_b1  Hasta que acabe la orden anterior
+C 0x9371 R#15
+L 0x9374 espera_vdp_b1_a  Mira otra vez
+L 0x9387 lee_s0_b1  Deja S#0 elegido
+B 0x9390 ===== LOS CHOQUES =====
+L 0x9390 espada  Gil saca la espada con un enemigo a menos de seis casillas
+C 0x939E uno de los 21
+L 0x939E espada_a  Uno
+C 0x93B0 seis columnas
+L 0x93B8 espada_b  Seis filas
+L 0x93C6 espada_c  El siguiente
+C 0x93CA nadie cerca: la guarda
+L 0x93CF espada_d  La saca, y suena si no la tenia fuera
+L 0x93DE choque_gil  Gil toca a los enemigos: los hiere y le hieren
+C 0x93E6 fuera de la ventana no pasa nada
+C 0x93ED sin el Heat Body
+C 0x93F1 con el, tocar mata
+L 0x93FD heat_a  Uno de los 21
+C 0x9411 el Akynd Knight no
+C 0x9415 los fuegos fatuos y el Land Archin tampoco
+L 0x941B heat_b  Los de dos casillas y los de una
+L 0x9423 heat_c  Una casilla de margen
+L 0x942F heat_d  Y de columnas
+L 0x943E heat_e  Los pequenos
+L 0x944A heat_f  Su columna o la de al lado
+L 0x9454 heat_g  Muerto
+L 0x9466 heat_h  El siguiente
+L 0x9471 toca  Sin Heat Body
+L 0x9477 toca_a  Uno de los 21
+L 0x9494 toca_b  Una fila de margen
+L 0x94A1 toca_c  Y una columna
+L 0x94B1 toca_d  Los pequenos, del 0x0C al 0x1B
+L 0x94BE toca_e  Tres columnas
+L 0x94C9 toca_f  Tocado
+C 0x94D0 los fuegos fatuos y el Land Archin matan
+L 0x94D9 toca_g  A las serpientes solo las hiere si Gil esta quieto
+L 0x94ED toca_h  Y a los murcielagos, si no vuelan
+L 0x94FB toca_i  No los hiere: su vida se queda igual
+L 0x9505 toca_hiere  Gil quita 12
+C 0x9508 su vida menos 12
+L 0x9519 toca_mata  Muerto: Gil gana vida y Ki experiencia
+C 0x952F vida que da el enemigo
+C 0x9530 sin pasar de la maxima
+L 0x9541 toca_mata_a  Apuntada
+L 0x9556 toca_vive  Le queda vida
+L 0x9557 toca_dano  Gil pierde lo que le quede al enemigo menos 1, y como mucho 12, 6, 4 o 3
+C 0x9567 la vida que le queda
+C 0x9571 si le quedan menos de 12
+L 0x9576 toca_escudo  El tope segun el escudo
+C 0x957A Shield Blueline: 3
+C 0x9583 Shield Redline: 4
+C 0x958C Shield: 6
+C 0x9591 sin escudo, 12
+L 0x9594 toca_resta  Se lo quita
+C 0x95A2 muere
+L 0x95AA toca_escribe  La vida, al marcador
+L 0x95C6 toca_escribe_a  La primera cifra
+L 0x95D1 toca_escribe_b  La segunda
+L 0x95D5 toca_escribe_c  Y la tercera; y el nombre del enemigo
+L 0x95DE toca_sig  El siguiente
+L 0x95E8 toca_fin  Ya
+L 0x95E9 choque_ki  Los enemigos tocan a Ki: muere, si no lleva escudo
+C 0x95EC ya esta muerta
+L 0x95F4 ki_a  Uno de los 21
+C 0x9606 los pequenos, un paso mas a la derecha
+C 0x960E Ki esta siempre en la columna 15
+L 0x961D ki_b  Los demas
+L 0x962A ki_c  Y en la fila 10
+C 0x9637 su nombre
+C 0x9646 los fuegos fatuos no hacen caso del escudo
+L 0x9654 ki_d  Convertida solo le hacen dano los fuegos fatuos
+L 0x9660 ki_muere  Muere
+L 0x9665 ki_escudo  El escudo le quita 3 al enemigo, o lo que le quede
+C 0x966E aguante bajo
+L 0x9675 ki_escudo_a  Su vida menos eso
+L 0x9686 ki_escudo_mata  Muerto, y Ki gana experiencia
+L 0x9698 ki_escudo_vive  Le queda vida
+L 0x969E ki_escudo_gasta  Y el escudo pierde lo que le quede al enemigo, hasta 5
+C 0x96A4 5
+L 0x96B2 ki_escudo_5  5
+L 0x96B5 ki_escudo_b  Se le resta
+C 0x96C3 si no le llega, muere
+L 0x96CA ki_escudo_c  ¿Se ha acabado?
+L 0x96CD ki_escudo_fin  Fuera el escudo: busca sus cuatro sprites
+L 0x96DA ki_escudo_busca  Una ficha
+L 0x96E7 ki_escudo_sig  La siguiente
+C 0x96E3 el hechizo 0x0E
+L 0x96EB ki_escudo_borra  Los cuatro, fuera de la vista
+L 0x96FE ki_escudo_apunta  Lo que aguanta
+L 0x9701 ki_sig  El siguiente
+B 0x970C ===== A QUIEN ALCANZAN LOS HECHIZOS =====
+L 0x970C alcanza  Cada sprite de hechizo, contra los muros y los enemigos
+L 0x9712 alcanza_a  Uno de los ocho
+C 0x971D solo el primer trozo de cada hechizo
+C 0x9724 las nubes, sueltas otra vez
+L 0x972C alcanza_nube  Sus cuatro trozos
+L 0x973C alcanza_b  Los que no vuelan no cuentan
+L 0x9745 alcanza_c  Su casilla, redondeada
+C 0x9754 lo que pasa de la casilla
+L 0x975E alcanza_d  La X igual
+L 0x9771 alcanza_e  Los que se miran por delante, segun el rumbo
+L 0x979B alcanza_1  Arriba
+L 0x979F alcanza_2  Arriba y derecha
+L 0x97A5 alcanza_3  Derecha
+L 0x97AC alcanza_4  Abajo y derecha
+L 0x97B5 alcanza_5  Abajo
+L 0x97BC alcanza_6  Abajo e izquierda
+L 0x97C2 alcanza_7  Izquierda
+L 0x97C6 alcanza_muro  Un muro macizo lo para
+C 0x97C9 a casillas del piso
+L 0x97D1 alcanza_muro_a  Con la vuelta
+L 0x97DA alcanza_muro_b  La casilla de debajo
+C 0x97E9 0: macizo
+C 0x97EF la Fire Element, dos trozos; las nubes, cuatro
+L 0x980A alcanza_muro_2  Los dos fuera
+L 0x9815 alcanza_muro_4  Los cuatro fuera
+L 0x9828 alcanza_enemigos  Su casilla en la ventana, contra los 21
+C 0x983F con el otro juego de registros
+L 0x9844 alcanza_en  Uno
+C 0x9856 los pequenos, con otra caja
+L 0x9867 alcanza_en_peq  Pequeno
+L 0x9892 alcanza_en_peq_nube  Contra una nube
+L 0x989D alcanza_en_peq_b  Tres columnas
+L 0x98A9 alcanza_en_gr  Grande
+L 0x98D0 alcanza_en_gr_nube  Contra una nube
+L 0x98DE alcanza_en_gr_b  Tres columnas
+L 0x98EB alcanza_da  Le da: lo que haga cada hechizo, con A = la clase
+C 0x98FC a la rutina del hechizo
+L 0x98FD da_fire_ball  Quita 1, y solo a vampiros y slimes
+C 0x98FD de 0x0C en adelante, nada
+L 0x991C da_fire_ball_mata  Muerto
+L 0x992B da_fire_ball_fin  Se gasta
+L 0x9932 da_disk  Quita 10 a vampiros, slimes y murcielagos
+L 0x9950 da_disk_mata  Muerto
+L 0x995F da_disk_fin  Se gasta
+L 0x9966 da_bolt  Quita 23, y tambien al Blue Knight
+L 0x996F da_bolt_a  Su vida
+L 0x9988 da_bolt_mata  Muerto
+L 0x9997 da_bolt_fin  Se gasta
+L 0x999E da_element  Quita 50, y tambien a serpientes y Blue Knight
+L 0x99A7 da_element_a  Su vida
+L 0x99C0 da_element_mata  Muerto
+L 0x99CF da_element_fin  Sus dos llamas se gastan
+L 0x99DA da_spark  Quita 150: hasta los oozes, Green Roper y cuatro caballeros
+C 0x99DA Mirror Knight, Black Knight, Blue Captain y Blue Knight
+L 0x99F3 da_spark_a  Su vida
+L 0x9A0C da_spark_mata  Muerto
+L 0x9A1B da_spark_fin  Se gasta
+L 0x9A22 da_ice  Mata: hasta los oozes, Green Roper y los caballeros 0x2C a 0x31
+L 0x9A34 da_ice_mata  Muerto
+C 0x9A43 hacia abajo, ademas, se gasta
+L 0x9A63 da_explosion  Mata: hasta el Blue Roper y los caballeros 0x2C a 0x33
+L 0x9A71 da_explosion_mata  Se gasta y mata
+L 0x9A93 da_cloud  Quita 7 en cada paso
+L 0x9AA1 da_cloud_a  Su vida
+L 0x9ABA da_cloud_mata  Muerto: la nube se suelta
+C 0x9ADC si era de los caballeros se queda 48 cuadros mas
+L 0x9AE8 da_cloud_quieta  Y sigue con su rumbo
+L 0x9B07 da_cloud_c  Hacia abajo se gasta
+L 0x9B27 da_cloud_vive  Sigue vivo
+L 0x9B45 da_cloud_pega  La nube se pone encima
+C 0x9B4C si cabe en la pantalla
+L 0x9B55 da_cloud_x  Y a lo ancho
+C 0x9B67 solo a los caballeros y a los de 0x3E en adelante
+L 0x9B75 da_cloud_pon  Los cuatro trozos, sobre el enemigo
+C 0x9BA2 no andan
+L 0x9BB5 da_death  Mata a cualquiera menos a los magos (0x1C a 0x23) y al Akynd Knight
+L 0x9BC3 da_death_mata  Muerto
+L 0x9BD5 da_smoke  El humo, solo a los caballeros y lagartos (0x2C a 0x3A)
+C 0x9BDA por debajo, nada
+L 0x9BEF da_smoke_x  Si cabe en la pantalla
+C 0x9C3B su bit 0 lo deberia torcer (b07:AF6C)
+L 0x9C42 alcanza_sig  El enemigo siguiente
+L 0x9C49 alcanza_otro  El sprite siguiente
+D 0x9C54 0x9CD4 DA_HECHIZOS  A donde va cada hechizo cuando alcanza a alguien (64)
+F 0x9C54 w8
+B 0x9CD4 ===== EL DISPARO DE LOS MAGOS =====
+L 0x9CD4 mueve  El disparo de un mago, y los sprites de los hechizos
+C 0x9CE4 dos dibujos que se alternan
+C 0x9CEE arriba
+C 0x9CF2 derecha
+C 0x9CF6 abajo
+C 0x9CFA izquierda: 2 puntos menos
+L 0x9D08 disparo_arriba  2 lineas
+L 0x9D10 disparo_derecha  2 puntos
+L 0x9D1E disparo_abajo  2 lineas
+L 0x9D23 disparo_y  Por el pie de la pantalla se pierde
+L 0x9D2C disparo_y_a  Su sitio
+L 0x9D2F disparo_gil  ¿Le da a Gil?
+C 0x9D32 si esta en la ventana
+C 0x9D40 el High Speed solo no vale con el Hyper Druid ni el Hyper Wizard
+L 0x9D49 disparo_caja  Dos columnas
+L 0x9D65 disparo_caja_y  Tres filas
+C 0x9D71 segun de donde venga
+C 0x9D7F viene de la derecha
+L 0x9D96 refleja_7  Con el Reflect Spell II, de cualquier lado menos de espaldas
+L 0x9DA8 refleja_7_hw  El del Hyper Wizard pide mas punteria
+L 0x9DB3 refleja_7_I  Con el I, de tres rumbos
+L 0x9DC0 rebota_7  Rebota a la derecha
+L 0x9DCD refleja_1  Hacia arriba
+L 0x9DE4 refleja_1_II  Con el II
+L 0x9DF6 refleja_1_hw  El del Hyper Wizard
+L 0x9E06 refleja_1_I  Con el I
+L 0x9E13 rebota_1  Rebota hacia abajo
+L 0x9E20 refleja_3  Hacia la derecha
+L 0x9E37 refleja_3_II  Con el II
+L 0x9E49 refleja_3_hw  El del Hyper Wizard
+L 0x9E59 refleja_3_I  Con el I
+L 0x9E63 rebota_3  Rebota a la izquierda
+L 0x9E70 refleja_5  Hacia abajo
+L 0x9E87 refleja_5_II  Con el II
+L 0x9E99 refleja_5_hw  El del Hyper Wizard
+L 0x9EA9 refleja_5_I  Con el I
+L 0x9EB7 rebota_5  Rebota hacia arriba
+L 0x9EC1 rebota_dibujo  Su dibujo para el rumbo nuevo
+C 0x9EC6 32 bytes... x 2: 16 palabras por rumbo
+L 0x9EDE rebota_dibujo_a  Ocho bytes
+L 0x9F06 disparo_muro  Los cuatro primeros magos no atraviesan los muros; los Hyper, si
+C 0x9F09 Hyper Mage
+C 0x9F0E Hyper Druid
+C 0x9F13 Hyper Sorcerer
+C 0x9F18 Hyper Wizard
+C 0x9F24 a casillas del piso
+L 0x9F2F disparo_muro_a  Con la vuelta
+L 0x9F3F disparo_muro_b  La casilla de debajo
+C 0x9F4D 0: macizo
+L 0x9F51 disparo_fuera  Se acaba
+L 0x9F5D disparo_da  Le da a Gil: segun de quien sea
+C 0x9F69 Mage
+C 0x9F6D Sorcerer
+C 0x9F71 Druid
+C 0x9F75 Wizard
+C 0x9F79 Hyper Mage
+C 0x9F7D Hyper Sorcerer
+C 0x9F81 Hyper Druid
+L 0x9F88 da_mage  10 de vida
+L 0x9F91 da_sorcerer  10 y veneno
+L 0x9F9F da_druid  10, y le quita los escudos y no le deja poner otros
+L 0x9FB7 da_wizard  10 y paralisis
+L 0x9FC5 da_hyper_mage  50 menos de vida maxima
+L 0x9FCE da_hyper_sorcerer  50, veneno y paralisis
+L 0x9FDF da_hyper_druid  50 y sin escudos
+L 0x9FF7 da_hyper_wizard  250
+L 0x9FFD disparo_pinta  Su sprite, el 31
+B 0xA00C ===== EL MOVIMIENTO DE LOS HECHIZOS =====
+L 0xA00C mueve_hechizos  Los ocho sprites
+C 0xA015 B sprites; C los que quedan a la vista
+L 0xA016 mueve_hechizos_a  Uno
+L 0xA025 mueve_hechizos_b  A la rutina de su hechizo
+C 0xA03D vuelve por 0xA42D
+L 0xA03F m_fire_ball  Anda, con dos dibujos
+L 0xA05C m_fire_ball_a  Puesto
+L 0xA062 m_bolt  Solo anda
+L 0xA068 m_disk  Anda, con tres dibujos
+L 0xA080 m_disk_a  El que toca
+L 0xA08F m_disk_b  Puesto
+L 0xA095 m_element  La llama: anda hasta que se suelta el boton y se queda ardiendo
+C 0xA0A8 o 32 cuadros
+C 0xA0B7 la barra tambien vale
+L 0xA0BA m_element_prende  Se queda
+L 0xA0C5 m_element_arde  Arde en su sitio
+L 0xA0CE m_element_arde_a  Dos dibujos
+L 0xA0E1 m_element_arde_b  La otra llama
+C 0xA0EC 128 cuadros
+L 0xA0F8 m_element_fondo  Si la ventana se mueve, ella con el suelo
+L 0xA11D m_el_1  Ki sube
+L 0xA123 m_el_2  Arriba y derecha
+L 0xA129 m_el_3  Derecha
+L 0xA12F m_el_4  Abajo y derecha
+L 0xA135 m_el_5  Abajo
+L 0xA13B m_el_6  Abajo e izquierda
+L 0xA141 m_el_7  Izquierda
+L 0xA147 m_el_8  Arriba e izquierda
+L 0xA14B m_element_corre  8 puntos al contrario
+L 0xA159 m_element_pon  Puesta
+L 0xA165 m_press  La huella del Press: 40 cuadros quieta en el suelo
+L 0xA178 m_press_fondo  Se mueve con el
+L 0xA19D m_pr_1  Ki sube
+L 0xA1A3 m_pr_2  Arriba y derecha
+L 0xA1A9 m_pr_3  Derecha
+L 0xA1AF m_pr_4  Abajo y derecha
+L 0xA1B5 m_pr_5  Abajo
+L 0xA1BB m_pr_6  Abajo e izquierda
+L 0xA1C1 m_pr_7  Izquierda
+L 0xA1C7 m_pr_8  Arriba e izquierda
+L 0xA1CB m_press_corre  8 puntos al contrario
+L 0xA1D9 m_press_pon  Puesta
+L 0xA1E5 m_cloud  La nube: quieta si esta pegada a alguien
+L 0xA1F2 m_ice  El hielo y el humo: crecen a los 16, 32 y 48 cuadros
+L 0xA1F8 m_cloud_quieta  En su sitio
+L 0xA204 m_ice_anda  Anda
+L 0xA207 m_ice_a  Fuera de la pantalla
+C 0xA20D 0x10, 0x20 y 0x30
+L 0xA226 m_ice_crece  16 dibujos mas alla
+L 0xA22E m_ice_b  Dos dibujos que se alternan
+L 0xA240 m_ice_c  Puesto
+L 0xA247 m_explosion  La bola anda hasta que se suelta el boton; entonces estalla en cuatro
+C 0xA25A o 40 cuadros
+L 0xA26C m_explosion_ya  Cada trozo a su esquina
+L 0xA295 m_ex_der  Arriba a la derecha
+L 0xA2A4 m_ex_abajo  Abajo a la izquierda
+L 0xA2B3 m_ex_abajo_der  Abajo a la derecha
+L 0xA2C2 m_explosion_crece  Diez cuadros
+L 0xA2EA m_explosion_a  El dibujo de su trozo
+L 0xA2F2 m_explosion_fin  Se acabo
+L 0xA2F6 m_explosion_pon  Puesto
+L 0xA302 m_thunder  El rayo ocupa los 32 sprites: 40 cuadros de cuatro pantallas
+C 0xA302 no vuelve por donde los demas
+C 0xA30A 40
+L 0xA317 m_thunder_a  Cuatro dibujos
+C 0xA324 96 bytes cada uno
+L 0xA332 m_thunder_b  Ocho bytes
+C 0xA345 la primera vez, sus colores
+L 0xA35B m_thunder_c  384 bytes
+L 0xA35D m_thunder_d  Uno
+L 0xA367 m_thunder_fin  Repone los colores y los sprites del pie
+L 0xA375 m_th_col_a  Como en b00:76CE
+L 0xA37F m_th_col_b  Cuatro de dos colores
+L 0xA381 m_th_col_c  Ocho lineas
+L 0xA387 m_th_col_d  Y otras ocho
+L 0xA393 m_th_col_e  Los del hechizo
+L 0xA39B m_th_col_f  Uno mas
+L 0xA3D9 m_th_col_g  11 sprites fuera de la vista
+L 0xA3F5 m_escudo  El escudo: sus cuatro trozos alrededor de Ki, quietos
+L 0xA409 m_escudo_a  El dibujo de su trozo
+L 0xA412 m_escudo_b  Dos dibujos que se alternan
+L 0xA421 m_escudo_pon  Puesto
+L 0xA42D m_vuelve  El siguiente
+L 0xA42E m_siguiente  Su ficha
+L 0xA437 m_a_la_vram  Los 8 sprites a la VRAM, si hay alguno
+C 0xA43E VRAM 0x17654: los sprites 21 a 28
+L 0xA455 m_a_la_vram_a  Ocho bytes
+L 0xA468 m_hay  Hay alguno
+L 0xA46D m_fin  Repone el banco
+L 0xA47B hechizo_anda  2 puntos en su rumbo; acarreo si se ha salido
+L 0xA4A0 h_anda_1  Arriba
+L 0xA4A5 h_anda_2  Arriba y derecha
+L 0xA4AC h_anda_3  Derecha
+L 0xA4B1 h_anda_4  Abajo y derecha
+L 0xA4B8 h_anda_5  Abajo
+L 0xA4BD h_anda_6  Abajo e izquierda
+L 0xA4C4 h_anda_7  Izquierda
+L 0xA4C6 h_anda_pon  Su sitio nuevo
+L 0xA4CC hechizo_pon  A la tabla de sprites, si no se sale
+C 0xA4CD el pie de la pantalla
+L 0xA4D5 hechizo_pon_a  Y, X y dibujo
+L 0xA4E5 hechizo_fuera  Se sale: libre
+D 0xA4F1 0xA571 MUEVE_HECHIZOS  La rutina que mueve cada hechizo (64)
+F 0xA4F1 w8
+B 0xA571 ===== LANZAR UN HECHIZO =====
+L 0xA571 lanza  A la rutina del hechizo elegido
+C 0xA574 con cuatro marcas en el suelo, no
+C 0xA588 salen por hecho
+L 0xA746 huella  La mitad de la huella que deja uno grande
+C 0xA74D de casillas del piso a la ventana
+L 0xA759 huella_a  Y
+L 0xA76D huella_b  X
+L 0xA76F huella_c  x 8
+L 0xA775 huella_d  Nunca 0
+C 0xA794 su color
+C 0xA79C Light Violet Vampire
+C 0xA7A1 Orange
+C 0xA7A6 Green
+L 0xA7AB huella_color  De ese color
+L 0xA7AE huella_color_a  Una linea
+L 0xA713 press_vampiro  Un vampiro
+L 0xA740 press_vampiro_a  La segunda mitad no cabe
+L 0xA7B4 press_slime  Un slime
+L 0xA7DB press_slime_a  La segunda mitad no cabe
+L 0xA7E1 huella_slime  Lo mismo, con sus colores
+L 0xA7F4 huella_slime_a  Y
+L 0xA808 huella_slime_b  X
+L 0xA80A huella_slime_c  x 8
+L 0xA810 huella_slime_d  Nunca 0
+C 0xA837 Green Slime
+L 0xA85B huella_slime_e  De ese color
+L 0xA85E huella_slime_f  Una linea
+L 0xA864 press_murcielago  Un murcielago: un solo sprite
+L 0xA883 press_mur_a  Y
+L 0xA897 press_mur_b  X
+L 0xA899 press_mur_c  x 8
+L 0xA89F press_mur_d  Su ficha
+C 0xA8C7 Light Violet Bat
+L 0xA8D7 press_mur_e  De ese color
+L 0xA8DA press_mur_f  Una linea
+L 0xA8E1 press_serpiente  Una serpiente: otro
+L 0xA900 press_ser_a  Y
+L 0xA914 press_ser_b  X
+L 0xA916 press_ser_c  x 8
+L 0xA91C press_ser_d  Su ficha
+C 0xA944 Green Sneak
+L 0xA954 press_ser_e  De ese color
+L 0xA957 press_ser_f  Una linea
+L 0xA95E press_mage  El Mage, si se ve
+L 0xA98C press_mage_a  La segunda mitad no cabe
+L 0xA992 huella_mage  Como la del vampiro
+L 0xA9A5 huella_mage_a  Y
+L 0xA9B9 huella_mage_b  X
+L 0xA9BB huella_mage_c  x 8
+L 0xA9C1 huella_mage_d  Nunca 0
+L 0xA9E7 huella_mage_e  Una linea
+L 0xA9ED press_blue_knight  Un Blue Knight
+L 0xAA15 press_bk_a  La segunda mitad no cabe
+L 0xAA1B huella_bk  Como la del vampiro
+L 0xAA2E huella_bk_a  Y
+L 0xAA42 huella_bk_b  X
+L 0xAA44 huella_bk_c  x 8
+L 0xAA4A huella_bk_d  Nunca 0
+L 0xAA70 huella_bk_e  Una linea
+L 0xAA76 press_sig  El siguiente enemigo
+C 0xA6D4 los 21
+C 0xA6E8 el Dark Green Slime y el Dark Yellow, no
+L 0xA6D6 press_a  Uno, si esta en la ventana
+C 0xA5B9 su color
+C 0xA5FF mitad de un color y mitad de otro
+L 0xAD12 thunder_a  Uno de los 21
+C 0xAD24 hasta el Golden Mirror Knight
+C 0xAD30 y los ropers 0x24 a 0x26
+L 0xAD38 thunder_mata  Muerto; la experiencia, sin mirar si es facil
+L 0xAD4B thunder_exp  Como mucho 65.535
+L 0xAD4E thunder_sig  El siguiente
+L 0xAEBF escudo_pon  Suma HL al aguante; D = 1 si es el de Sword Barrier
+C 0xAED5 con 200 o mas, se queda en 500
+L 0xAEE3 escudo_dibujo  Si no lo tenia ya, sus cuatro sprites
+C 0xAEFD cuatro trozos, encima de Ki
+L 0xAF32 escudo_color_1  Azul, o rojo si aguanta menos de 100
+L 0xAF72 escudo_color_2  Lo mismo
+L 0xAFB2 escudo_color_3  Lo mismo
+L 0xAFF2 escudo_color_4  Lo mismo
+C 0xB000 3.000
+L 0xB00C big_burn_a  Uno de los 21
+C 0xB01D Land Archin
+C 0xB021 Red Will 'O' Wisp
+C 0xB025 de 0x39 en adelante, no
+C 0xB029 caballeros
+C 0xB02D Yellow Roper en adelante, no
+C 0xB031 ropers
+C 0xB035 magos, no
+L 0xB039 big_burn_mata  Muerto
+L 0xB04C big_burn_exp  Como mucho 65.535
+L 0xB04F big_burn_sig  El siguiente
+C 0xB059 diez destellos
+C 0xB061 con los escudos anulados, no
+L 0xB215 cura  Suma DE a la vida de Gil, sin pasar de la maxima
+L 0xB231 cura_maxima  La maxima
+L 0xB235 cura_pon  Al marcador
+L 0xB252 cura_a  La primera cifra
+L 0xB25D cura_b  La segunda
+L 0xB261 cura_c  La tercera
+L 0xB28C mas_tiempo  Suma DE al tiempo, hasta 120; si ya es cero, no
+L 0xB2A7 tiempo_120  120
+L 0xB2AA tiempo_pon  Puesto
+C 0xB2B1 cara o cruz
+L 0xB2F3 trae_gil  Dos casillas a la derecha de Ki
+L 0xB319 time_stop_a  Apunta donde esta cada Land Archin
+L 0xB332 time_stop_b  El siguiente
+L 0xB336 time_stop_c  32 cuadros
+C 0xB366 los objetos del piso
+L 0xB378 trampas_a  Los que tienen el bit 7: puertas falsas
+C 0xB387 el dibujo de la puerta falsa
+L 0xB39B trampas_b  Cuatro casillas
+L 0xB39D trampas_c  Una
+L 0xB3AD trampas_sig  El siguiente
+L 0xB3B5 trampas_fin  Todo por repintar
+D 0xB3C7 0xB3D7 PUERTA_FALSA  Las 4 x 4 casillas de una puerta falsa descubierta
+F 0xB3C7 4
+L 0xB474 sin_efecto  Fin de todos; y todo lo que hacen Neutralize Spell I, Neutralize Spell II y First Aid
+L 0xB479 gasta_mp  Le quita DE a la MP de Ki; si no llega, se queda en 7
+L 0xB484 gasta_mp_a  Puesta
+L 0xB488 ficha_libre  HL = una ficha de sprite libre; acarreo si no hay
+C 0xB490 una de las ocho
+L 0xB490 ficha_libre_a  Una
+L 0xB498 hay_dos  ¿Quedan dos libres?
+L 0xB4A2 hay_dos_a  Una
+L 0xB4A8 hay_dos_b  Ocupada
+L 0xB4AD hay_cuatro  ¿Quedan cuatro?
+L 0xB4B7 hay_cuatro_a  Una
+L 0xB4BD hay_cuatro_b  Ocupada
+D 0xB4C2 0xB542 HECHIZOS  La rutina de cada uno de los 64 hechizos
+F 0xB4C2 w8
+B 0xB542 ===== EL DIBUJO DEL HECHIZO ELEGIDO =====
+L 0xB542 nombre_hechizo  Carga los sprites que usa, desde el dibujo 0x80
+C 0xB548 una lista por hechizo
+C 0xB555 VRAM 0x7C00
+L 0xB561 nombre_hechizo_a  Un numero de casilla; 0 acaba
+L 0xB589 nombre_hechizo_b  Ya
+L 0xB5B8 wrtvdp_b1  A al registro B
+C 0xB5A9 el azar por tablas
+D 0xB5C0 0xB640 LISTAS_SPRITES  La lista de casillas de cada hechizo (64)
+D 0xB640 0xB950 LISTAS  Las listas: numeros de casilla de b0A, y un 0
+D 0xB950 0xBAD0 RAYO  Los cuatro cuadros del Thunder Bolt: 24 sprites cada uno
+D 0xBAD0 0xBB10 DISPARO_SPRITES_B1  Los dibujos del disparo por rumbo (la misma tabla que b00:7570)
+D 0xBB10 0xBBC8 HOMBRE58  Los dibujos de los dos en cada uno de los 23 pasos
+D 0xBBC8 0xBFD8 PALETAS  Los 16 colores de cada clase de enemigo
+D 0xBFD8 0xC000 LIBRE_01  0xFF hasta el final del banco
+F 0xB5C0 w8
+F 0xB640 w8
+F 0xB950 4
+F 0xBAD0 w8
+F 0xBB10 8
+F 0xBBC8 16
+F 0xBFD8 16
+C 0x9764 cada desplazamiento deja un bit en A
+C 0x9757 los tres bits que sobran de la casilla
+C 0x976A los tres bits que sobran
+C 0x937D S#0 otra vez
+C 0x937C la mascara
+C 0x89B1 16 lineas por fila
+C 0x89B6 la linea 0x200
+C 0x9384 aun sigue
+C 0xA6ED Dark Yellow Slime
+C 0x8E96 el segundo
+C 0x8E98 0xFF: no hay mas
+C 0x8EAB vuelve a la salida
+B 0x842A --- copia de b00:5C10 ---
+L 0x842A y_de_su_clase_b1  La Y de origen, segun donde se cargaron los dibujos de su clase
+C 0x8433 dos bytes por clase
+B 0x8476 --- copia de b00:6BDB ---
+L 0x8476 marca_arriba_izq_b1  Marca las 2 x 2 casillas del primer trozo
+L 0x8481 marca_arriba_der_b1  Las del segundo
+L 0x848E marca_abajo_izq_b1  Las del tercero
+L 0x849B marca_abajo_der_b1  Las del cuarto
+L 0x84A8 marca_4_b1  Cuatro casillas desde C, L
+L 0x84B5 marca_1_b1  Una, si cae en la ventana de 32 x 24
+C 0x84B6 32 de ancho
+C 0x84BA 24 de alto
+C 0x84C5 la lista de casillas por pintar
+B 0x84CE --- copia de b00:6D22 ---
+L 0x84CE trozo_1_b1  Origen y tamano del trozo de arriba a la izquierda
+L 0x84D5 trozo_2_b1  Del de arriba a la derecha
+L 0x84DC trozo_3_b1  Del de abajo a la izquierda, sin lo que tapa el muro
+C 0x84E7 los fuegos fatuos van por encima
+C 0x84ED y todos, con el Detect Monster
+C 0x84F9 recortado a la izquierda
+C 0x84FD recortado a la derecha
+L 0x8503 trozo_3_izq_b1  Solo se ve su columna derecha
+L 0x8513 trozo_3_der_b1  Solo la izquierda
+L 0x8523 trozo_3_entero_b1  Se ve entero a lo ancho
+C 0x8530 sus cuatro cuartos: 0, 1, 4 y 5
+L 0x8565 trozo_3_b_b1  Arriba a la izquierda hay suelo
+L 0x8574 trozo_3_c_b1  La mitad de arriba, libre
+L 0x858A trozo_3_d_b1  Falta el cuarto de abajo a la izquierda: el otro, aparte
+C 0x85BF los enemigos y Gil, de sitios distintos
+L 0x85C6 trozo_3_e_b1  Es Gil
+L 0x85C9 trozo_3_f_b1  Pinta el cuarto suelto y repone la orden
+C 0x85DC y la mitad de arriba
+L 0x85E4 trozo_3_g_b1  Falta el de abajo a la derecha
+L 0x8618 trozo_3_h_b1  Es Gil
+L 0x861B trozo_3_i_b1  Pinta el cuarto suelto y repone la orden
+L 0x862E trozo_3_j_b1  Una esquina: cuarto 0
+L 0x8639 trozo_3_k_b1  Cuarto 1
+L 0x8644 trozo_3_l_b1  Cuarto 4
+L 0x864F trozo_3_m_b1  Cuarto 5
+L 0x865A trozo_3_n_b1  Solo la fila de arriba
+L 0x8669 trozo_3_o_b1  Sin su cuarto izquierdo
+L 0x867C trozo_3_p_b1  El izquierdo se ve
+L 0x8683 trozo_3_q_b1  8 de ancho
+L 0x868A trozo_3_r_b1  Solo la de abajo
+L 0x869A trozo_3_s_b1  El izquierdo se ve
+L 0x86A3 trozo_3_t_b1  Solo la columna derecha
+L 0x86B1 trozo_3_u_b1  Sin su cuarto de arriba
+L 0x86C4 trozo_3_v_b1  El de arriba se ve
+L 0x86CB trozo_3_w_b1  8 de alto
+L 0x86D2 trozo_3_x_b1  Solo la columna izquierda
+L 0x86E2 trozo_3_y_b1  El de arriba se ve
+L 0x86EB trozo_se_ve_b1  Hay algo que pintar
+L 0x86ED trozo_tapado_b1  Lo tapa el muro entero
+L 0x86EF trozo_4_b1  Del de abajo a la derecha, sin lo que tapa el muro
+C 0x86FA los fuegos fatuos van por encima
+L 0x8716 trozo_4_izq_b1  Recortado a la izquierda
+L 0x8726 trozo_4_der_b1  Recortado a la derecha
+L 0x8736 trozo_4_entero_b1  Sus cuartos: 2, 3, 6 y 7
+L 0x876B trozo_4_b_b1  El 2 se ve
+L 0x8787 trozo_4_c_b1  La mitad de arriba, libre
+L 0x879D trozo_4_d_b1  Falta el de abajo a la izquierda
+C 0x87D1 los enemigos y Gil, de sitios distintos
+L 0x87D9 trozo_4_e_b1  Es Gil
+L 0x87DC trozo_4_f_b1  Pinta el cuarto suelto y repone la orden
+L 0x87F7 trozo_4_g_b1  Falta el de abajo a la derecha
+L 0x882B trozo_4_h_b1  Es Gil
+L 0x882E trozo_4_i_b1  Pinta el cuarto suelto y repone la orden
+L 0x8841 trozo_4_j_b1  Una esquina: cuarto 2
+L 0x884C trozo_4_k_b1  Cuarto 3
+L 0x8857 trozo_4_l_b1  Cuarto 6
+L 0x8862 trozo_4_m_b1  Cuarto 7
+L 0x886D trozo_4_n_b1  Solo la fila de arriba
+L 0x887C trozo_4_o_b1  Sin su cuarto izquierdo
+L 0x888F trozo_4_p_b1  El izquierdo se ve
+L 0x8896 trozo_4_q_b1  8 de ancho
+L 0x889D trozo_4_r_b1  Solo la de abajo
+L 0x88AD trozo_4_s_b1  El izquierdo se ve
+L 0x88B6 trozo_4_t_b1  Solo la columna izquierda
+L 0x88C4 trozo_4_u_b1  Sin su cuarto de arriba
+L 0x88D7 trozo_4_v_b1  El de arriba se ve
+L 0x88DE trozo_4_w_b1  8 de alto
+L 0x88E5 trozo_4_x_b1  Solo la columna derecha
+L 0x88F5 trozo_4_y_b1  El de arriba se ve
+L 0x88FE trozo_4_ve_b1  Hay algo que pintar
+L 0x8900 trozo_4_no_b1  Lo tapa el muro entero
+L 0x8902 ancho_izq_b1  X de origen y ancho del trozo izquierdo, segun el recorte
+L 0x8915 ancho_der_b1  Lo mismo del derecho
+L 0x8925 ancho_16_b1  Entero
+L 0x8933 ancho_8_der_b1  Su mitad derecha
+L 0x8945 ancho_8_izq_b1  Su mitad izquierda
+L 0x8953 alto_arriba_b1  Y de origen y alto del trozo de arriba
+L 0x8965 alto_abajo_b1  Lo mismo del de abajo
+L 0x8975 alto_16_b1  Entero
+L 0x8983 alto_8_abajo_b1  Su mitad de abajo
+L 0x8995 alto_8_arriba_b1  Su mitad de arriba
+L 0x89A1 trozo_vale_b1  Se ve
+L 0x89A3 trozo_no_vale_b1  No se ve
+L 0x89A5 origen_x_b1  La cifra baja del dibujo: 16 por fila
+L 0x89B0 origen_y_b1  La alta, desde la linea 0x200 de la VRAM
+B 0x89BB --- copia de b00:6C33 ---
+L 0x89BB cabe_arriba_izq_b1  Recorte del primer trozo; acarreo si no se ve
+L 0x89C1 cabe_arriba_der_b1  Del segundo
+L 0x89C7 cabe_abajo_izq_b1  Del tercero
+L 0x89CD cabe_abajo_der_b1  Del cuarto
+L 0x89D3 cabe_izquierda_b1  1 y 2: la mitad izquierda no se ve
+C 0x89D9 3 a 6
+L 0x89DF cabe_derecha_b1  La mitad derecha
+L 0x89F1 cabe_derecha_16_b1  16 puntos mas alla
+L 0x89FD cabe_derecha_8_b1  8: el borde se come medio trozo
+L 0x8A09 cabe_encima_b1  La mitad de arriba
+L 0x8A15 cabe_debajo_b1  La de abajo
+L 0x8A27 cabe_debajo_16_b1  16 lineas mas abajo
+L 0x8A33 cabe_debajo_8_b1  8
+L 0x8A3D cabe_si_b1  Se ve
+L 0x8A3F cabe_no_b1  No se ve
+B 0x8A41 --- copia de b00:6CB9 ---
+L 0x8A41 mira_debajo_b1  Las 4 x 2 casillas que tiene a los pies, a 0xE71D
+C 0x8A48 dos filas mas abajo
+L 0x8A53 mira_debajo_a_b1  Una fila
+L 0x8A56 mira_debajo_b_b1  Una casilla
+L 0x8A73 casilla_b1  A = la casilla L, H del mapa
+C 0x8A78 Y x 128 + X
+C 0x8A7D el mapa del piso
+L 0x8A84 situa_b1  ¿IX esta en la ventana? Si lo esta, su sitio en la pantalla
+C 0x8A8A su columna
+C 0x8A92 x 8
+C 0x8AA2 en la pagina que no se ve
+B 0x8AAA --- copia de b00:720F ---
+L 0x8AAA en_ventana_b1  Con la casilla de IX
+L 0x8AB0 en_ventana_de_b1  Casilla E, D: acarreo si esta fuera; si no, C y B su sitio, y el recorte en 0xE71B y 0xE71C
+C 0x8AB4 tres casillas de margen a la izquierda
+C 0x8AB9 ¿la ventana llega al borde del piso?
+C 0x8AC5 32 de ancho y tres de margen
+L 0x8AD0 en_ventana_borde_b1  La ventana da la vuelta por la derecha
+L 0x8AE6 en_ventana_otro_b1  Al otro lado del borde
+L 0x8AF4 en_ventana_cero_b1  La ventana empieza en las tres primeras
+L 0x8B0D en_ventana_cero_a_b1  Columna 0
+L 0x8B0F en_ventana_cero_b_b1  Dentro
+L 0x8B29 en_ventana_x0_b1  Columna 0
+L 0x8B2C en_ventana_menos_b1  Asoma por la izquierda: 1, 2 o 3 casillas fuera
+L 0x8B3A en_ventana_menos_a_b1  Columna 0
+L 0x8B3D en_ventana_mas_b1  Asoma por la derecha: 4, 5 o 6
+L 0x8B51 en_ventana_y_b1  Y lo mismo a lo alto
+C 0x8B5C 24 de alto
+L 0x8B73 en_ventana_y_borde_b1  La ventana da la vuelta por abajo
+L 0x8B89 en_ventana_y_otro_b1  Al otro lado
+L 0x8B96 en_ventana_y_cero_b1  Empieza en las tres primeras
+L 0x8BAF en_ventana_y_cero_a_b1  Fila 0
+L 0x8BB1 en_ventana_y_cero_b_b1  Dentro
+L 0x8BCA en_ventana_y0_b1  Fila 0
+L 0x8BCD en_ventana_y_menos_b1  Asoma por arriba
+L 0x8BDB en_ventana_y_menos_a_b1  Fila 0
+L 0x8BDE en_ventana_y_mas_b1  Asoma por abajo
+L 0x8BF2 en_ventana_si_b1  C columna, B fila
+L 0x8BFC en_ventana_no_b1  Fuera
+B 0x936E --- copia de b00:4CEF ---
+C 0x936E B = 2, C = la mascara
+B 0xB592 --- copia de b00:778A ---
+L 0xB592 pon_vram_b1  Prepara la VRAM para escribir en DE (+ 0x10000 no: DE son los 16 bits)
+B 0xA3E5 --- copia de b00:777A ---
+L 0xA3E5 fila_de_sprites_b1  B sprites a la altura E, desde X = A, de 16 en 16
+C 0xA3E6 Y
+C 0xA3E8 X
+C 0xA3EA dibujo
+C 0xA3EB el cuarto byte no se toca
+C 0xA3EC 16 puntos mas alla
+B 0xB5A9 --- copia de b00:7554 ---
+L 0xB5A9 azar_b1  A = un numero menor que B, con los bytes que van saliendo y el registro R
+L 0xB5AE azar_a_b1  Otro, hasta que valga
+L 0x806F gana_experiencia_a_806F
+L 0xA5C2 h00_fire_ball_A5C2
+L 0xA601 h01_flying_disk_A601
+L 0xA607 h01_flying_disk_A607
+L 0xA647 h02_lightning_bolt_A647
+L 0xA68D h03_fire_element_A68D
+L 0xA6C5 h03_fire_element_A6C5
+L 0xAABF h05_spark_AABF
+L 0xAB08 h06_ice_breath_AB08
+L 0xAB43 h06_ice_breath_AB43
+L 0xAB7E h06_ice_breath_AB7E
+L 0xABB9 h06_ice_breath_ABB9
+L 0xAC2F h08_fire_explosion_AC2F
+L 0xAC67 h08_fire_explosion_AC67
+L 0xAC9F h08_fire_explosion_AC9F
+L 0xACD7 h08_fire_explosion_ACD7
+L 0xADA0 h0A_killer_cloud_ADA0
+L 0xADE0 h0A_killer_cloud_ADE0
+L 0xAE20 h0A_killer_cloud_AE20
+L 0xAE60 h0A_killer_cloud_AE60
+L 0xAEA3 h0B_death_spell_AEA3
+L 0xAF34 escudo_color_1_AF34
+L 0xAF74 escudo_color_2_AF74
+L 0xAFB4 escudo_color_3_AFB4
+L 0xAFF4 escudo_color_4_AFF4
+L 0xB100 h1B_smoke_screen_B100
+L 0xB13B h1B_smoke_screen_B13B
+L 0xB176 h1B_smoke_screen_B176
+L 0xB1B1 h1B_smoke_screen_B1B1
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x8000 nombre_hechizo: Carga los sprites que usa, desde el dibujo 0x80
+C 0x8003 lanza: A la rutina del hechizo elegido
+C 0x8006 mueve: El disparo de un mago, y los sprites de los hechizos
+C 0x8009 alcanza: Cada sprite de hechizo, contra los muros y los enemigos
+C 0x8015 choque_ki: Los enemigos tocan a Ki
+C 0x8018 choque_gil: Gil toca a los enemigos
+C 0x801b espada: Gil saca la espada con un enemigo a menos de seis casillas
+C 0x801e ident_puerta: Las ocho casillas de las cerraduras
+C 0x8021 llaves: Las llaves, a la vista
+C 0x8024 pasadizo: Solo en los pisos 0x50 y 0x7D
+C 0x8027 escalera: Solo en el 0x70
+C 0x802a monstruos: Las tres casillas de las llaves escondidas en los muros
+C 0x802d borra_letrero: A los ocho pasos vuelve el nombre del piso
+C 0x8030 letrero_estado: Detect Magic
+C 0x8033 barro: Rock to Mud
+C 0x8036 quita_vida: Le quita DE
+C 0x8039 abre_cofre: Con la Blue Crystal Rod elegida y el boton A, debajo de un cofre
+C 0x803c coge_adorno: Gil se acerca a uno de los seis adornos que se pueden coger, y desapar
+C 0x803f carga_iconos: Banco 5
+C 0x8042 carga_figuras: Bancos 8 y 9
+C 0x8045 carga_entrada: Banco 8
+C 0x8048 hombre58: Duerme junto a su ordenador
+C 0x804b carga_58: Banco 7
+C 0x804e figuras64: Cuatro bichos que se mueven en la pared, seis pasos
+C 0x8051 carga_64: Un dibujo del banco 9 a la linea 0x3A0
+C 0x8054 carga_enemigos: Sus dibujos a la VRAM y sus fichas a la RAM
+C 0x805a gana_experiencia_a: Suma
+C 0x8063 pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0x8066 0xE43B experiencia ganada en el piso
+C 0x806a gana_experiencia_a_806F
+C 0x806f 0xE43B experiencia ganada en el piso
+C 0x8072 0xED02 efecto que se pide
+C 0x807c 0x67FF mapper: ventana 0x4000
+C 0x8082 0xE70D X de destino
+C 0x8085 0xE70F Y de destino
+C 0x808d x2
+C 0x80a0 al siguiente
+C 0x80a8 +0x00 X
+C 0x80ab +0x01 Y
+C 0x80af carga_ficha_fin: Ya
+C 0x80b5 +0x00 vive
+C 0x80b9 +0x00 X
+C 0x80bc +0x01 X, en casillas (0 a 127)
+C 0x80bf +0x01 Y
+C 0x80c2 +0x02 Y, en casillas (0 a 63)
+C 0x80c5 +0x02 clase
+C 0x80c8 +0x0B clase
+C 0x80cd carga_ficha_a: Seis bytes por clase, en b02
+C 0x80d1 carga_ficha_a: Seis bytes por clase, en b02
+C 0x80d3 +0x0E despierto
+C 0x80da x2
+C 0x80dd x2
+C 0x80e9 +0x08 vida, BCD alto
+C 0x80ee +0x11 vida que da a Gil, BCD bajo
+C 0x80f8 +0x12 experiencia, bajo
+C 0x80fd +0x13 experiencia, alto
+C 0x8100 +0x0D turno (0 a 3)
+C 0x8104 +0x03 columna en la ventana
+C 0x8116 carga_ficha: Tres bytes por enemigo
+C 0x8118 banco 0
+C 0x8119 0x67FF mapper: ventana 0x4000
+C 0x811d banco 2
+C 0x811f 0x67FF mapper: ventana 0x4000
+C 0x8122 +0x00 Y de sus dibujos (bajo)
+C 0x812d 0xE709 orden del VDP: X de origen
+C 0x8130 +0x00 Y de sus dibujos (bajo)
+C 0x8133 +0x01 Y de sus dibujos (alto)
+C 0x8136 0xE70B Y de origen
+C 0x813a +0x02 clase
+C 0x8140 x2
+C 0x8148 +0x03 lista de dibujos (bajo)
+C 0x814b +0x04 lista de dibujos (alto)
+C 0x8155 carga_dib_a: De 0x2C en adelante
+C 0x8157 lista_bancos_CD: De 0x80 en adelante, en el banco 0x0D
+C 0x815a carga_dib_c: La clase siguiente
+C 0x8160 lista_bancos_EF: Numero de dibujo
+C 0x8163 carga_dib_c: La clase siguiente
+C 0x8165 lista_banco_A: Todos sus dibujos, del banco 0x0A
+C 0x816d carga_dibujos_enemigos: Cinco bytes por clase del piso
+C 0x816f banco 2
+C 0x8171 0x67FF mapper: ventana 0x4000
+C 0x817e manda_dibujo_color: El dibujo H
+C 0x8181 lista_banco_A: Todos sus dibujos, del banco 0x0A
+C 0x8183 banco 2
+C 0x8185 0x67FF mapper: ventana 0x4000
+C 0x8194 lista_bancos_EF_a: Manda uno
+C 0x819b manda_dibujo_color: El dibujo H
+C 0x819e lista_bancos_EF: Numero de dibujo
+C 0x81a0 banco 2
+C 0x81a2 0x67FF mapper: ventana 0x4000
+C 0x81b1 lista_bancos_CD_a: Manda uno
+C 0x81b8 manda_dibujo_color: El dibujo H
+C 0x81bb lista_bancos_CD: De 0x80 en adelante, en el banco 0x0D
+C 0x81cb 0xE7C1 un dibujo de 16 x 16 ya pasado a color
+C 0x81ce banco 2
+C 0x81d0 0x67FF mapper: ventana 0x4000
+C 0x81d3 +0x02 clase
+C 0x81d8 x2
+C 0x81d9 x4
+C 0x81da x8
+C 0x81db x16
+C 0x81e3 0x67FF mapper: ventana 0x4000
+C 0x820f manda_dib_color_a: Dos puntos
+C 0x8212 0xE7C1 un dibujo de 16 x 16 ya pasado a color
+C 0x821d 0xE709 orden del VDP: X de origen
+C 0x8220 manda_dib_color_b: Listo
+C 0x8222 0xE70B Y de origen
+C 0x8229 0xE70B Y de origen
+C 0x822e banco 9
+C 0x8230 0x67FF mapper: ventana 0x4000
+C 0x8236 0xE709 orden del VDP: X de origen
+C 0x823c 0xE70B Y de origen
+C 0x8242 0xE70D X de destino
+C 0x8245 0xE70F Y de destino
+C 0x824d manda_filas: C filas de 16 dibujos de 16 x 16 desde DE
+C 0x8250 0xE300 piso
+C 0x8256 0xEA4A los cuatro bichos del piso 0x64
+C 0x825d situa_b1: ¿IX esta en la ventana? Si lo esta, su sitio en la pantalla
+C 0x8260 figuras64_e: La siguiente
+C 0x8262 +0x08 vida, BCD alto
+C 0x8268 figuras64_b: La Y de este paso
+C 0x826b +0x08 vida, BCD alto
+C 0x8276 +0x02 Y, en casillas (0 a 63)
+C 0x8279 0xE71D las 8 casillas de debajo
+C 0x8286 +0x08 vida, BCD alto
+C 0x828d figuras64_c: Solo su cuarto de arriba a la izquierda
+C 0x8292 cabe_arriba_izq_b1: Recorte del primer trozo
+C 0x8295 figuras64_d: Marca lo que ocupa
+C 0x8297 trozo_1_b1: Origen y tamano del trozo de arriba a la izquierda
+C 0x829a figuras64_d: Marca lo que ocupa
+C 0x829c 0xE70B Y de origen
+C 0x82a3 0xE70B Y de origen
+C 0x82a6 pinta_trozo_b1: La orden de 0xE709, sin el color 0
+C 0x82a9 marca_arriba_izq_b1: Marca las 2 x 2 casillas del primer trozo
+C 0x82b2 figuras64_a: Una
+C 0x82bd 0xE300 piso
+C 0x82c3 0xEA48 el hombre del 0x58 se despierta
+C 0x82c7 hombre58_paso: Un paso, 23 en total
+C 0x82c9 0xE40E hechizo elegido
+C 0x82ce hombre58_duerme: Aun no
+C 0x82d0 0xE717 lo que da el mando: bit 4 A, bit 5 B
+C 0x82d5 hombre58_duerme: Aun no
+C 0x82d7 0xE427 Ki: X, en casillas
+C 0x82de hombre58_duerme: Aun no
+C 0x82e0 0xE428 Ki: Y, en casillas
+C 0x82e7 hombre58_duerme: Aun no
+C 0x82ee 0xEA28 el hombre del piso 0x58: paso
+C 0x82f6 +0x01 X, en casillas (0 a 127)
+C 0x82fa +0x02 Y, en casillas (0 a 63)
+C 0x82fe +0x08 vida, BCD alto
+C 0x8302 +0x09 vida, BCD bajo
+C 0x8306 hombre58_paso: Un paso, 23 en total
+C 0x8308 0xEA28 el hombre del piso 0x58: paso
+C 0x830c +0x00 vive
+C 0x8310 +0x01 X, en casillas (0 a 127)
+C 0x8314 +0x02 Y, en casillas (0 a 63)
+C 0x8318 +0x08 vida, BCD alto
+C 0x831c +0x09 vida, BCD bajo
+C 0x8322 0xE72A se pinta un enemigo
+C 0x8325 0xEA28 el hombre del piso 0x58: paso
+C 0x8329 +0x00 vive
+C 0x832f hombre58_fin: THANK YOU, y a la puerta del piso 0x5A
+C 0x8334 hombre58_a: En el 15 y el 16 anda
+C 0x8336 +0x01 X, en casillas (0 a 127)
+C 0x833b hombre58_b: En el 16
+C 0x833d +0x08 vida, BCD alto
+C 0x8342 hombre58_c: En el 17
+C 0x8344 +0x08 vida, BCD alto
+C 0x8349 hombre58_d: El y su silla, cuatro dibujos cada uno
+C 0x834b +0x02 Y, en casillas (0 a 63)
+C 0x834e +0x00 vive
+C 0x8354 x2
+C 0x8355 x4
+C 0x8356 x8
+C 0x835c 0xEA29 el: X, Y
+C 0x8361 0xEA30 su silla: X, Y
+C 0x8365 0xEA29 el: X, Y
+C 0x836d 0xEA29 el: X, Y
+C 0x8376 0xE72A se pinta un enemigo
+C 0x837c banco 0
+C 0x837d 0x67FF mapper: ventana 0x4000
+C 0x8388 ¿DE = 0?
+C 0x838a hombre58_espera: Un rato
+C 0x838d ¿HL = 0?
+C 0x838f hombre58_espera: Un rato
+C 0x8391 v_piso: Cargar el piso al que lleva IX
+C 0x839d 0xE728 Y de destino guardada
+C 0x83a0 0xE70D X de destino
+C 0x83a3 0xE726 X de destino guardada
+C 0x83a6 mira_debajo_b1: Las 4 x 2 casillas que tiene a los pies, a 0xE71D
+C 0x83a9 cabe_arriba_izq_b1: Recorte del primer trozo
+C 0x83ac pinta_hombre58_b: Arriba a la derecha
+C 0x83ae trozo_1_b1: Origen y tamano del trozo de arriba a la izquierda
+C 0x83b1 y_del_hombre: 0x150 lineas mas abajo
+C 0x83b4 pinta_trozo_b1: La orden de 0xE709, sin el color 0
+C 0x83b7 marca_arriba_izq_b1: Marca las 2 x 2 casillas del primer trozo
+C 0x83bb cabe_arriba_der_b1: Del segundo
+C 0x83be pinta_hombre58_c: Abajo a la izquierda
+C 0x83c0 trozo_2_b1: Del de arriba a la derecha
+C 0x83c3 y_del_hombre: 0x150 lineas mas abajo
+C 0x83c6 pinta_trozo_b1: La orden de 0xE709, sin el color 0
+C 0x83c9 0xE726 X de destino guardada
+C 0x83cc 0xE70D X de destino
+C 0x83cf marca_arriba_der_b1: Las del segundo
+C 0x83d3 cabe_abajo_izq_b1: Del tercero
+C 0x83d6 pinta_hombre58_d: Abajo a la derecha
+C 0x83d8 trozo_3_b1: Del de abajo a la izquierda, sin lo que tapa el muro
+C 0x83db pinta_hombre58_d: Abajo a la derecha
+C 0x83dd y_del_hombre: 0x150 lineas mas abajo
+C 0x83e0 pinta_trozo_b1: La orden de 0xE709, sin el color 0
+C 0x83e3 0xE726 X de destino guardada
+C 0x83e6 0xE70D X de destino
+C 0x83e9 0xE728 Y de destino guardada
+C 0x83ec 0xE70F Y de destino
+C 0x83ef marca_abajo_izq_b1: Las del tercero
+C 0x83f3 cabe_abajo_der_b1: Del cuarto
+C 0x83f6 pinta_hombre58_e: Marca lo que ocupa
+C 0x83f8 trozo_4_b1: Del de abajo a la derecha, sin lo que tapa el muro
+C 0x83fb pinta_hombre58_e: Marca lo que ocupa
+C 0x83fd y_del_hombre: 0x150 lineas mas abajo
+C 0x8400 pinta_trozo_b1: La orden de 0xE709, sin el color 0
+C 0x8403 marca_abajo_der_b1: Las del cuarto
+C 0x8408 ¿pasa del borde?
+C 0x840b da la vuelta: 128 casillas de ancho
+C 0x8414 ¿pasa del borde?
+C 0x8417 da la vuelta: 64 casillas de alto
+C 0x841f 0xE70B Y de origen
+C 0x8426 0xE70B Y de origen
+C 0x842a +0x0B clase
+C 0x842f x2
+C 0x8430 0xE844 Y de los dibujos de cada clase
+C 0x8437 0xE70B Y de origen
+C 0x843f 0xE70B Y de origen
+C 0x8444 espera_vdp_b1: Hasta que acabe la orden anterior
+C 0x844b wrtvdp_b1: A al registro B
+C 0x8450 0xE709 orden del VDP: X de origen
+C 0x846b S#0
+C 0x846c R#44: 0
+C 0x846e R#45: a la derecha y abajo
+C 0x8470 LMMM con TIMP: el color 0 no se copia
+C 0x8472 en marcha
+C 0x8476 +0x03 columna en la ventana
+C 0x847b +0x04 fila en la ventana
+C 0x847f marca_4_b1: Cuatro casillas desde C, L
+C 0x8481 +0x03 columna en la ventana
+C 0x8486 +0x04 fila en la ventana
+C 0x848c marca_4_b1: Cuatro casillas desde C, L
+C 0x848e +0x03 columna en la ventana
+C 0x8493 +0x04 fila en la ventana
+C 0x8499 marca_4_b1: Cuatro casillas desde C, L
+C 0x849b +0x03 columna en la ventana
+C 0x84a0 +0x04 fila en la ventana
+C 0x84a8 marca_1_b1: Una, si cae en la ventana de 32 x 24
+C 0x84ac marca_1_b1: Una, si cae en la ventana de 32 x 24
+C 0x84b1 marca_1_b1: Una, si cae en la ventana de 32 x 24
+C 0x84bf x2
+C 0x84c0 x4
+C 0x84c1 x8
+C 0x84c2 x16
+C 0x84c3 x32
+C 0x84ce ancho_izq_b1: X de origen y ancho del trozo izquierdo, segun el recorte
+C 0x84d2 alto_arriba_b1: Y de origen y alto del trozo de arriba
+C 0x84d5 ancho_der_b1: Lo mismo del derecho
+C 0x84d9 alto_arriba_b1: Y de origen y alto del trozo de arriba
+C 0x84dc ancho_izq_b1: X de origen y ancho del trozo izquierdo, segun el recorte
+C 0x84e0 alto_abajo_b1: Lo mismo del de abajo
+C 0x84e4 +0x0B clase
+C 0x84f2 0xE71D las 8 casillas de debajo
+C 0x84f6 0xE71B recorte a lo ancho
+C 0x84fb trozo_3_izq_b1: Solo se ve su columna derecha
+C 0x84ff trozo_3_der_b1: Solo la izquierda
+C 0x8501 trozo_3_entero_b1: Se ve entero a lo ancho
+C 0x8503 0xE71C recorte a lo alto
+C 0x8508 trozo_3_m_b1: Cuarto 5
+C 0x850d trozo_3_k_b1: Cuarto 1
+C 0x8510 trozo_3_t_b1: Solo la columna derecha
+C 0x8513 0xE71C recorte a lo alto
+C 0x8518 trozo_3_l_b1: Cuarto 4
+C 0x851d trozo_3_j_b1: Una esquina
+C 0x8520 trozo_3_x_b1: Solo la columna izquierda
+C 0x8523 0xE71C recorte a lo alto
+C 0x8528 trozo_3_r_b1: Solo la de abajo
+C 0x852d trozo_3_n_b1: Solo la fila de arriba
+C 0x8533 menos de 0x0B: muro
+C 0x8535 trozo_3_b_b1: Arriba a la izquierda hay suelo
+C 0x8537 +0x01 casilla 1 de debajo
+C 0x853a menos de 0x0B: muro
+C 0x853c trozo_tapado_b1: Lo tapa el muro entero
+C 0x853f 0xE70D X de destino
+C 0x8546 0xE70D X de destino
+C 0x8549 0xE709 orden del VDP: X de origen
+C 0x854d 0xE709 orden del VDP: X de origen
+C 0x8552 0xE711 ancho
+C 0x8555 +0x05 casilla 5 de debajo
+C 0x8558 menos de 0x0B: muro
+C 0x855a trozo_se_ve_b1: Hay algo que pintar
+C 0x855f 0xE713 alto
+C 0x8562 trozo_se_ve_b1: Hay algo que pintar
+C 0x8565 +0x01 casilla 1 de debajo
+C 0x8568 menos de 0x0B: muro
+C 0x856a trozo_3_c_b1: La mitad de arriba, libre
+C 0x856e 0xE711 ancho
+C 0x8571 trozo_se_ve_b1: Hay algo que pintar
+C 0x8574 +0x04 casilla 4 de debajo
+C 0x8577 menos de 0x0B: muro
+C 0x8579 trozo_3_g_b1: Falta el de abajo a la derecha
+C 0x857b +0x05 casilla 5 de debajo
+C 0x857e menos de 0x0B: muro
+C 0x8580 trozo_3_d_b1: Falta el cuarto de abajo a la izquierda
+C 0x8584 0xE713 alto
+C 0x8587 trozo_se_ve_b1: Hay algo que pintar
+C 0x858c 0xE711 ancho
+C 0x858f 0xE713 alto
+C 0x8595 0xE709 orden del VDP: X de origen
+C 0x859a 0xE709 orden del VDP: X de origen
+C 0x859d 0xE70B Y de origen
+C 0x85a2 0xE70B Y de origen
+C 0x85a5 0xE70D X de destino
+C 0x85aa 0xE70D X de destino
+C 0x85ad 0xE70F Y de destino
+C 0x85b2 0xE70F Y de destino
+C 0x85b5 0xE72A se pinta un enemigo
+C 0x85b9 trozo_3_f_b1: Pinta el cuarto suelto y repone la orden
+C 0x85bb 0xE8C6 el dibujo es de un enemigo
+C 0x85c1 y_de_su_clase_b1: La Y de origen, segun donde se cargaron los dibujos de su clase
+C 0x85c4 trozo_3_f_b1: Pinta el cuarto suelto y repone la orden
+C 0x85c6 y_de_gil_b1: Los dibujos de Gil, 0x50 lineas mas abajo
+C 0x85c9 pinta_trozo_b1: La orden de 0xE709, sin el color 0
+C 0x85cd 0xE70F Y de destino
+C 0x85d1 0xE70D X de destino
+C 0x85d5 0xE70B Y de origen
+C 0x85d9 0xE709 orden del VDP: X de origen
+C 0x85de 0xE711 ancho
+C 0x85e1 trozo_se_ve_b1: Hay algo que pintar
+C 0x85e4 +0x05 casilla 5 de debajo
+C 0x85e7 menos de 0x0B: muro
+C 0x85e9 trozo_se_ve_b1: Hay algo que pintar
+C 0x85ee 0xE711 ancho
+C 0x85f1 0xE713 alto
+C 0x85f7 0xE70B Y de origen
+C 0x85fc 0xE70B Y de origen
+C 0x85ff 0xE70F Y de destino
+C 0x8604 0xE70F Y de destino
+C 0x8607 0xE72A se pinta un enemigo
+C 0x860b trozo_3_i_b1: Pinta el cuarto suelto y repone la orden
+C 0x860d 0xE8C6 el dibujo es de un enemigo
+C 0x8611 trozo_3_h_b1: Es Gil
+C 0x8613 y_de_su_clase_b1: La Y de origen, segun donde se cargaron los dibujos de su clase
+C 0x8616 trozo_3_i_b1: Pinta el cuarto suelto y repone la orden
+C 0x8618 y_de_gil_b1: Los dibujos de Gil, 0x50 lineas mas abajo
+C 0x861b pinta_trozo_b1: La orden de 0xE709, sin el color 0
+C 0x861f 0xE70F Y de destino
+C 0x8623 0xE70B Y de origen
+C 0x8628 0xE711 ancho
+C 0x862b trozo_se_ve_b1: Hay algo que pintar
+C 0x862e +0x00 casilla 0 de debajo
+C 0x8631 menos de 0x0B: muro
+C 0x8633 trozo_se_ve_b1: Hay algo que pintar
+C 0x8636 trozo_tapado_b1: Lo tapa el muro entero
+C 0x8639 +0x01 casilla 1 de debajo
+C 0x863c menos de 0x0B: muro
+C 0x863e trozo_se_ve_b1: Hay algo que pintar
+C 0x8641 trozo_tapado_b1: Lo tapa el muro entero
+C 0x8644 +0x04 casilla 4 de debajo
+C 0x8647 menos de 0x0B: muro
+C 0x8649 trozo_se_ve_b1: Hay algo que pintar
+C 0x864c trozo_tapado_b1: Lo tapa el muro entero
+C 0x864f +0x05 casilla 5 de debajo
+C 0x8652 menos de 0x0B: muro
+C 0x8654 trozo_se_ve_b1: Hay algo que pintar
+C 0x8657 trozo_tapado_b1: Lo tapa el muro entero
+C 0x865a +0x00 casilla 0 de debajo
+C 0x865d menos de 0x0B: muro
+C 0x865f trozo_3_p_b1: El izquierdo se ve
+C 0x8661 +0x01 casilla 1 de debajo
+C 0x8664 menos de 0x0B: muro
+C 0x8666 trozo_tapado_b1: Lo tapa el muro entero
+C 0x8669 0xE70D X de destino
+C 0x8670 0xE70D X de destino
+C 0x8673 0xE709 orden del VDP: X de origen
+C 0x8677 0xE709 orden del VDP: X de origen
+C 0x867a trozo_3_q_b1: 8 de ancho
+C 0x867c +0x01 casilla 1 de debajo
+C 0x867f menos de 0x0B: muro
+C 0x8681 trozo_se_ve_b1: Hay algo que pintar
+C 0x8685 0xE711 ancho
+C 0x8688 trozo_se_ve_b1: Hay algo que pintar
+C 0x868a +0x04 casilla 4 de debajo
+C 0x868d menos de 0x0B: muro
+C 0x868f trozo_3_s_b1: El izquierdo se ve
+C 0x8691 +0x05 casilla 5 de debajo
+C 0x8694 menos de 0x0B: muro
+C 0x8696 trozo_tapado_b1: Lo tapa el muro entero
+C 0x8698 trozo_3_o_b1: Sin su cuarto izquierdo
+C 0x869a +0x05 casilla 5 de debajo
+C 0x869d menos de 0x0B: muro
+C 0x869f trozo_se_ve_b1: Hay algo que pintar
+C 0x86a1 trozo_3_q_b1: 8 de ancho
+C 0x86a3 +0x01 casilla 1 de debajo
+C 0x86a6 menos de 0x0B: muro
+C 0x86a8 trozo_3_v_b1: El de arriba se ve
+C 0x86aa +0x05 casilla 5 de debajo
+C 0x86ad menos de 0x0B: muro
+C 0x86af trozo_tapado_b1: Lo tapa el muro entero
+C 0x86b1 0xE70F Y de destino
+C 0x86b8 0xE70F Y de destino
+C 0x86bb 0xE70B Y de origen
+C 0x86bf 0xE70B Y de origen
+C 0x86c2 trozo_3_w_b1: 8 de alto
+C 0x86c4 +0x05 casilla 5 de debajo
+C 0x86c7 menos de 0x0B: muro
+C 0x86c9 trozo_se_ve_b1: Hay algo que pintar
+C 0x86cd 0xE713 alto
+C 0x86d0 trozo_se_ve_b1: Hay algo que pintar
+C 0x86d2 +0x00 casilla 0 de debajo
+C 0x86d5 menos de 0x0B: muro
+C 0x86d7 trozo_3_y_b1: El de arriba se ve
+C 0x86d9 +0x04 casilla 4 de debajo
+C 0x86dc menos de 0x0B: muro
+C 0x86de trozo_tapado_b1: Lo tapa el muro entero
+C 0x86e0 trozo_3_u_b1: Sin su cuarto de arriba
+C 0x86e2 +0x04 casilla 4 de debajo
+C 0x86e5 menos de 0x0B: muro
+C 0x86e7 trozo_se_ve_b1: Hay algo que pintar
+C 0x86e9 trozo_3_w_b1: 8 de alto
+C 0x86ef ancho_der_b1: Lo mismo del derecho
+C 0x86f3 alto_abajo_b1: Lo mismo del de abajo
+C 0x86f7 +0x0B clase
+C 0x8700 0xEA0C Detect Monster
+C 0x8705 0xE71D las 8 casillas de debajo
+C 0x8709 0xE71B recorte a lo ancho
+C 0x870e trozo_4_izq_b1: Recortado a la izquierda
+C 0x8712 trozo_4_der_b1: Recortado a la derecha
+C 0x8714 trozo_4_entero_b1: Sus cuartos
+C 0x8716 0xE71C recorte a lo alto
+C 0x871b trozo_4_m_b1: Cuarto 7
+C 0x8720 trozo_4_k_b1: Cuarto 3
+C 0x8723 trozo_4_t_b1: Solo la columna izquierda
+C 0x8726 0xE71C recorte a lo alto
+C 0x872b trozo_4_l_b1: Cuarto 6
+C 0x8730 trozo_4_j_b1: Una esquina
+C 0x8733 trozo_4_x_b1: Solo la columna derecha
+C 0x8736 0xE71C recorte a lo alto
+C 0x873b trozo_4_r_b1: Solo la de abajo
+C 0x8740 trozo_4_n_b1: Solo la fila de arriba
+C 0x8743 +0x02 casilla 2 de debajo
+C 0x8746 menos de 0x0B: muro
+C 0x8748 trozo_4_b_b1: El 2 se ve
+C 0x874a +0x03 casilla 3 de debajo
+C 0x874d menos de 0x0B: muro
+C 0x874f trozo_4_no_b1: Lo tapa el muro entero
+C 0x8752 0xE70D X de destino
+C 0x8759 0xE70D X de destino
+C 0x875c 0xE709 orden del VDP: X de origen
+C 0x8760 0xE709 orden del VDP: X de origen
+C 0x8765 0xE711 ancho
+C 0x8768 trozo_4_ve_b1: Hay algo que pintar
+C 0x876b +0x03 casilla 3 de debajo
+C 0x876e menos de 0x0B: muro
+C 0x8770 trozo_4_c_b1: La mitad de arriba, libre
+C 0x8774 0xE711 ancho
+C 0x8777 +0x06 casilla 6 de debajo
+C 0x877a menos de 0x0B: muro
+C 0x877c trozo_4_ve_b1: Hay algo que pintar
+C 0x8781 0xE713 alto
+C 0x8784 trozo_4_ve_b1: Hay algo que pintar
+C 0x8787 +0x06 casilla 6 de debajo
+C 0x878a menos de 0x0B: muro
+C 0x878c trozo_4_g_b1: Falta el de abajo a la derecha
+C 0x878e +0x07 casilla 7 de debajo
+C 0x8791 menos de 0x0B: muro
+C 0x8793 trozo_4_d_b1: Falta el de abajo a la izquierda
+C 0x8797 0xE713 alto
+C 0x879a trozo_4_ve_b1: Hay algo que pintar
+C 0x879f 0xE711 ancho
+C 0x87a2 0xE713 alto
+C 0x87a8 0xE709 orden del VDP: X de origen
+C 0x87ad 0xE709 orden del VDP: X de origen
+C 0x87b0 0xE70B Y de origen
+C 0x87b5 0xE70B Y de origen
+C 0x87b8 0xE70D X de destino
+C 0x87bd 0xE70D X de destino
+C 0x87c0 0xE70F Y de destino
+C 0x87c5 0xE70F Y de destino
+C 0x87c8 0xE72A se pinta un enemigo
+C 0x87cc trozo_4_f_b1: Pinta el cuarto suelto y repone la orden
+C 0x87ce 0xE8C6 el dibujo es de un enemigo
+C 0x87d2 trozo_4_e_b1: Es Gil
+C 0x87d4 y_de_su_clase_b1: La Y de origen, segun donde se cargaron los dibujos de su clase
+C 0x87d7 trozo_4_f_b1: Pinta el cuarto suelto y repone la orden
+C 0x87d9 y_de_gil_b1: Los dibujos de Gil, 0x50 lineas mas abajo
+C 0x87dc pinta_trozo_b1: La orden de 0xE709, sin el color 0
+C 0x87e0 0xE70F Y de destino
+C 0x87e4 0xE70D X de destino
+C 0x87e8 0xE70B Y de origen
+C 0x87ec 0xE709 orden del VDP: X de origen
+C 0x87f1 0xE711 ancho
+C 0x87f4 trozo_4_ve_b1: Hay algo que pintar
+C 0x87f7 +0x07 casilla 7 de debajo
+C 0x87fa menos de 0x0B: muro
+C 0x87fc trozo_4_ve_b1: Hay algo que pintar
+C 0x8801 0xE711 ancho
+C 0x8804 0xE713 alto
+C 0x880a 0xE70B Y de origen
+C 0x880f 0xE70B Y de origen
+C 0x8812 0xE70F Y de destino
+C 0x8817 0xE70F Y de destino
+C 0x881a 0xE72A se pinta un enemigo
+C 0x881e trozo_4_i_b1: Pinta el cuarto suelto y repone la orden
+C 0x8820 0xE8C6 el dibujo es de un enemigo
+C 0x8824 trozo_4_h_b1: Es Gil
+C 0x8826 y_de_su_clase_b1: La Y de origen, segun donde se cargaron los dibujos de su clase
+C 0x8829 trozo_4_i_b1: Pinta el cuarto suelto y repone la orden
+C 0x882b y_de_gil_b1: Los dibujos de Gil, 0x50 lineas mas abajo
+C 0x882e pinta_trozo_b1: La orden de 0xE709, sin el color 0
+C 0x8832 0xE70F Y de destino
+C 0x8836 0xE70B Y de origen
+C 0x883b 0xE711 ancho
+C 0x883e trozo_4_ve_b1: Hay algo que pintar
+C 0x8841 +0x02 casilla 2 de debajo
+C 0x8844 menos de 0x0B: muro
+C 0x8846 trozo_4_ve_b1: Hay algo que pintar
+C 0x8849 trozo_4_no_b1: Lo tapa el muro entero
+C 0x884c +0x03 casilla 3 de debajo
+C 0x884f menos de 0x0B: muro
+C 0x8851 trozo_4_ve_b1: Hay algo que pintar
+C 0x8854 trozo_4_no_b1: Lo tapa el muro entero
+C 0x8857 +0x06 casilla 6 de debajo
+C 0x885a menos de 0x0B: muro
+C 0x885c trozo_4_ve_b1: Hay algo que pintar
+C 0x885f trozo_4_no_b1: Lo tapa el muro entero
+C 0x8862 +0x07 casilla 7 de debajo
+C 0x8865 menos de 0x0B: muro
+C 0x8867 trozo_4_ve_b1: Hay algo que pintar
+C 0x886a trozo_4_no_b1: Lo tapa el muro entero
+C 0x886d +0x02 casilla 2 de debajo
+C 0x8870 menos de 0x0B: muro
+C 0x8872 trozo_4_p_b1: El izquierdo se ve
+C 0x8874 +0x03 casilla 3 de debajo
+C 0x8877 menos de 0x0B: muro
+C 0x8879 trozo_4_no_b1: Lo tapa el muro entero
+C 0x887c 0xE70D X de destino
+C 0x8883 0xE70D X de destino
+C 0x8886 0xE709 orden del VDP: X de origen
+C 0x888a 0xE709 orden del VDP: X de origen
+C 0x888d trozo_4_q_b1: 8 de ancho
+C 0x888f +0x03 casilla 3 de debajo
+C 0x8892 menos de 0x0B: muro
+C 0x8894 trozo_4_ve_b1: Hay algo que pintar
+C 0x8898 0xE711 ancho
+C 0x889b trozo_4_ve_b1: Hay algo que pintar
+C 0x889d +0x06 casilla 6 de debajo
+C 0x88a0 menos de 0x0B: muro
+C 0x88a2 trozo_4_s_b1: El izquierdo se ve
+C 0x88a4 +0x07 casilla 7 de debajo
+C 0x88a7 menos de 0x0B: muro
+C 0x88a9 trozo_4_no_b1: Lo tapa el muro entero
+C 0x88ab trozo_4_o_b1: Sin su cuarto izquierdo
+C 0x88ad +0x07 casilla 7 de debajo
+C 0x88b0 menos de 0x0B: muro
+C 0x88b2 trozo_4_ve_b1: Hay algo que pintar
+C 0x88b4 trozo_4_q_b1: 8 de ancho
+C 0x88b6 +0x03 casilla 3 de debajo
+C 0x88b9 menos de 0x0B: muro
+C 0x88bb trozo_4_v_b1: El de arriba se ve
+C 0x88bd +0x07 casilla 7 de debajo
+C 0x88c0 menos de 0x0B: muro
+C 0x88c2 trozo_4_no_b1: Lo tapa el muro entero
+C 0x88c4 0xE70F Y de destino
+C 0x88cb 0xE70F Y de destino
+C 0x88ce 0xE70B Y de origen
+C 0x88d2 0xE70B Y de origen
+C 0x88d5 trozo_4_w_b1: 8 de alto
+C 0x88d7 +0x07 casilla 7 de debajo
+C 0x88da menos de 0x0B: muro
+C 0x88dc trozo_4_ve_b1: Hay algo que pintar
+C 0x88e0 0xE713 alto
+C 0x88e3 trozo_4_ve_b1: Hay algo que pintar
+C 0x88e5 +0x02 casilla 2 de debajo
+C 0x88e8 menos de 0x0B: muro
+C 0x88ea trozo_4_y_b1: El de arriba se ve
+C 0x88ec +0x06 casilla 6 de debajo
+C 0x88ef menos de 0x0B: muro
+C 0x88f1 trozo_4_no_b1: Lo tapa el muro entero
+C 0x88f3 trozo_4_u_b1: Sin su cuarto de arriba
+C 0x88f5 +0x06 casilla 6 de debajo
+C 0x88f8 menos de 0x0B: muro
+C 0x88fa trozo_4_ve_b1: Hay algo que pintar
+C 0x88fc trozo_4_w_b1: 8 de alto
+C 0x8902 0xE71B recorte a lo ancho
+C 0x8906 ancho_16_b1: Entero
+C 0x890a trozo_no_vale_b1: No se ve
+C 0x890d ancho_8_der_b1: Su mitad derecha
+C 0x8911 ancho_8_izq_b1: Su mitad izquierda
+C 0x8913 ancho_16_b1: Entero
+C 0x8915 0xE71B recorte a lo ancho
+C 0x8919 ancho_16_b1: Entero
+C 0x891d ancho_8_der_b1: Su mitad derecha
+C 0x8921 ancho_8_izq_b1: Su mitad izquierda
+C 0x8923 trozo_no_vale_b1: No se ve
+C 0x8928 0xE711 ancho
+C 0x892b origen_x_b1: La cifra baja del dibujo
+C 0x892e 0xE709 orden del VDP: X de origen
+C 0x8931 trozo_vale_b1: Se ve
+C 0x8936 0xE711 ancho
+C 0x8939 origen_x_b1: La cifra baja del dibujo
+C 0x8940 0xE709 orden del VDP: X de origen
+C 0x8943 trozo_vale_b1: Se ve
+C 0x8948 0xE711 ancho
+C 0x894b origen_x_b1: La cifra baja del dibujo
+C 0x894e 0xE709 orden del VDP: X de origen
+C 0x8951 trozo_vale_b1: Se ve
+C 0x8953 0xE71C recorte a lo alto
+C 0x8957 alto_16_b1: Entero
+C 0x895b trozo_no_vale_b1: No se ve
+C 0x895d alto_8_abajo_b1: Su mitad de abajo
+C 0x8961 alto_8_arriba_b1: Su mitad de arriba
+C 0x8963 alto_16_b1: Entero
+C 0x8965 0xE71C recorte a lo alto
+C 0x8969 alto_16_b1: Entero
+C 0x896d alto_8_abajo_b1: Su mitad de abajo
+C 0x8971 alto_8_arriba_b1: Su mitad de arriba
+C 0x8973 trozo_no_vale_b1: No se ve
+C 0x8978 0xE713 alto
+C 0x897b origen_y_b1: La alta, desde la linea 0x200 de la VRAM
+C 0x897e 0xE70B Y de origen
+C 0x8981 trozo_vale_b1: Se ve
+C 0x8986 0xE713 alto
+C 0x8989 origen_y_b1: La alta, desde la linea 0x200 de la VRAM
+C 0x8990 0xE70B Y de origen
+C 0x8993 trozo_vale_b1: Se ve
+C 0x8998 0xE713 alto
+C 0x899b origen_y_b1: La alta, desde la linea 0x200 de la VRAM
+C 0x899e 0xE70B Y de origen
+C 0x89a6 0 a 15
+C 0x89a8 x2
+C 0x89a9 x4
+C 0x89aa x8
+C 0x89ab x16
+C 0x89bb cabe_izquierda_b1: 1 y 2
+C 0x89bf cabe_encima_b1: La mitad de arriba
+C 0x89c1 cabe_derecha_b1: La mitad derecha
+C 0x89c5 cabe_encima_b1: La mitad de arriba
+C 0x89c7 cabe_izquierda_b1: 1 y 2
+C 0x89cb cabe_debajo_b1: La de abajo
+C 0x89cd cabe_derecha_b1: La mitad derecha
+C 0x89d1 cabe_debajo_b1: La de abajo
+C 0x89d3 0xE71B recorte a lo ancho
+C 0x89d7 cabe_si_b1: Se ve
+C 0x89db cabe_no_b1: No se ve
+C 0x89dd cabe_si_b1: Se ve
+C 0x89df 0xE71B recorte a lo ancho
+C 0x89e3 cabe_derecha_16_b1: 16 puntos mas alla
+C 0x89e7 cabe_derecha_8_b1: 8
+C 0x89e9 cabe_si_b1: Se ve
+C 0x89ed cabe_derecha_16_b1: 16 puntos mas alla
+C 0x89ef cabe_no_b1: No se ve
+C 0x89f1 0xE70D X de destino
+C 0x89f8 0xE70D X de destino
+C 0x89fb cabe_si_b1: Se ve
+C 0x89fd 0xE70D X de destino
+C 0x8a04 0xE70D X de destino
+C 0x8a07 cabe_si_b1: Se ve
+C 0x8a09 0xE71C recorte a lo alto
+C 0x8a0d cabe_si_b1: Se ve
+C 0x8a11 cabe_no_b1: No se ve
+C 0x8a13 cabe_si_b1: Se ve
+C 0x8a15 0xE71C recorte a lo alto
+C 0x8a19 cabe_debajo_16_b1: 16 lineas mas abajo
+C 0x8a1d cabe_debajo_8_b1: 8
+C 0x8a1f cabe_si_b1: Se ve
+C 0x8a23 cabe_debajo_16_b1: 16 lineas mas abajo
+C 0x8a25 cabe_no_b1: No se ve
+C 0x8a27 0xE70F Y de destino
+C 0x8a2e 0xE70F Y de destino
+C 0x8a31 cabe_si_b1: Se ve
+C 0x8a33 0xE70F Y de destino
+C 0x8a3a 0xE70F Y de destino
+C 0x8a42 +0x01 X, en casillas (0 a 127)
+C 0x8a45 +0x02 Y, en casillas (0 a 63)
+C 0x8a4a suma_y_b1: A + B, en 64 filas
+C 0x8a4e 0xE71D las 8 casillas de debajo
+C 0x8a57 casilla_b1: A = la casilla L, H del mapa
+C 0x8a5f suma_x_b1: A + B, en 128 columnas
+C 0x8a64 mira_debajo_b_b1: Una casilla
+C 0x8a6a suma_y_b1: A + B, en 64 filas
+C 0x8a6f mira_debajo_a_b1: Una fila
+C 0x8a85 en_ventana_b1: Con la casilla de IX
+C 0x8a8d +0x04 fila en la ventana
+C 0x8a91 x2
+C 0x8a93 x8: puntos
+C 0x8a97 0xE70D X de destino
+C 0x8a9b x2
+C 0x8a9c x4
+C 0x8a9d x8: puntos
+C 0x8a9f 0xE708 pagina que se ve (0 o 1)
+C 0x8aa6 0xE70F Y de destino
+C 0x8aaa +0x01 X, en casillas (0 a 127)
+C 0x8aad +0x02 Y, en casillas (0 a 63)
+C 0x8ab0 0xE706 ventana: X, en casillas
+C 0x8ab6 en_ventana_cero_b1: La ventana empieza en las tres primeras
+C 0x8abd en_ventana_borde_b1: La ventana da la vuelta por la derecha
+C 0x8ac7 en_ventana_no_b1: Fuera
+C 0x8acc en_ventana_mas_b1: Asoma por la derecha
+C 0x8ace en_ventana_menos_b1: Asoma por la izquierda
+C 0x8ade en_ventana_otro_b1: Al otro lado del borde
+C 0x8ae2 en_ventana_mas_b1: Asoma por la derecha
+C 0x8ae4 en_ventana_menos_b1: Asoma por la izquierda
+C 0x8aec en_ventana_no_b1: Fuera
+C 0x8af2 en_ventana_mas_b1: Asoma por la derecha
+C 0x8afe en_ventana_cero_b_b1: Dentro
+C 0x8b03 en_ventana_cero_a_b1: Columna 0
+C 0x8b09 en_ventana_cero_a_b1: Columna 0
+C 0x8b0d en_ventana_x0_b1: Columna 0
+C 0x8b15 en_ventana_no_b1: Fuera
+C 0x8b1f en_ventana_mas_b1: Asoma por la derecha
+C 0x8b25 en_ventana_x0_b1: Columna 0
+C 0x8b2a en_ventana_y_b1: Y lo mismo a lo alto
+C 0x8b30 en_ventana_menos_a_b1: Columna 0
+C 0x8b36 en_ventana_menos_a_b1: Columna 0
+C 0x8b3b en_ventana_y_b1: Y lo mismo a lo alto
+C 0x8b41 en_ventana_y_b1: Y lo mismo a lo alto
+C 0x8b47 en_ventana_y_b1: Y lo mismo a lo alto
+C 0x8b4d en_ventana_y_b1: Y lo mismo a lo alto
+C 0x8b53 0xE71B recorte a lo ancho
+C 0x8b59 en_ventana_y_cero_b1: Empieza en las tres primeras
+C 0x8b60 en_ventana_y_borde_b1: La ventana da la vuelta por abajo
+C 0x8b6a en_ventana_no_b1: Fuera
+C 0x8b6f en_ventana_y_mas_b1: Asoma por abajo
+C 0x8b71 en_ventana_y_menos_b1: Asoma por arriba
+C 0x8b81 en_ventana_y_otro_b1: Al otro lado
+C 0x8b85 en_ventana_y_mas_b1: Asoma por abajo
+C 0x8b87 en_ventana_y_menos_b1: Asoma por arriba
+C 0x8b8f en_ventana_no_b1: Fuera
+C 0x8b94 en_ventana_y_mas_b1: Asoma por abajo
+C 0x8ba0 en_ventana_y_cero_b_b1: Dentro
+C 0x8ba5 en_ventana_y_cero_a_b1: Fila 0
+C 0x8bab en_ventana_y_cero_a_b1: Fila 0
+C 0x8baf en_ventana_y0_b1: Fila 0
+C 0x8bb7 en_ventana_no_b1: Fuera
+C 0x8bc0 en_ventana_y_mas_b1: Asoma por abajo
+C 0x8bc6 en_ventana_y0_b1: Fila 0
+C 0x8bcb en_ventana_si_b1: C columna, B fila
+C 0x8bd1 en_ventana_y_menos_a_b1: Fila 0
+C 0x8bd7 en_ventana_y_menos_a_b1: Fila 0
+C 0x8bdc en_ventana_si_b1: C columna, B fila
+C 0x8be2 en_ventana_si_b1: C columna, B fila
+C 0x8be8 en_ventana_si_b1: C columna, B fila
+C 0x8bee en_ventana_si_b1: C columna, B fila
+C 0x8bf4 0xE71C recorte a lo alto
+C 0x8bfe 0xE70B Y de origen
+C 0x8c05 0xE70B Y de origen
+C 0x8c09 banco 7
+C 0x8c0b 0x67FF mapper: ventana 0x4000
+C 0x8c11 0xE709 orden del VDP: X de origen
+C 0x8c17 0xE70B Y de origen
+C 0x8c1d 0xE70D X de destino
+C 0x8c20 0xE70F Y de destino
+C 0x8c28 manda_filas: C filas de 16 dibujos de 16 x 16 desde DE
+C 0x8c2b banco 8
+C 0x8c2d 0x67FF mapper: ventana 0x4000
+C 0x8c33 0xE709 orden del VDP: X de origen
+C 0x8c39 0xE70B Y de origen
+C 0x8c3f 0xE70D X de destino
+C 0x8c42 0xE70F Y de destino
+C 0x8c4a manda_filas: C filas de 16 dibujos de 16 x 16 desde DE
+C 0x8c4d banco 5
+C 0x8c4f 0x67FF mapper: ventana 0x4000
+C 0x8c55 0xE709 orden del VDP: X de origen
+C 0x8c5b 0xE70B Y de origen
+C 0x8c61 0xE70D X de destino
+C 0x8c64 0xE70F Y de destino
+C 0x8c6c manda_filas: C filas de 16 dibujos de 16 x 16 desde DE
+C 0x8c71 0xE709 orden del VDP: X de origen
+C 0x8c77 0xE70B Y de origen
+C 0x8c7d 0xE70D X de destino
+C 0x8c80 0xE70F Y de destino
+C 0x8c83 banco 8
+C 0x8c85 0x67FF mapper: ventana 0x4000
+C 0x8c8d manda_filas: C filas de 16 dibujos de 16 x 16 desde DE
+C 0x8c90 banco 8
+C 0x8c92 0x67FF mapper: ventana 0x4000
+C 0x8c98 0xE709 orden del VDP: X de origen
+C 0x8c9e 0xE70B Y de origen
+C 0x8ca6 manda_filas: C filas de 16 dibujos de 16 x 16 desde DE
+C 0x8ca9 banco 9
+C 0x8cab 0x67FF mapper: ventana 0x4000
+C 0x8cb6 manda_dibujo_b1: DE a la VRAM con una HMMC
+C 0x8cb9 0xE709 orden del VDP: X de origen
+C 0x8cc0 0xE709 orden del VDP: X de origen
+C 0x8cc4 manda_filas_a: Uno
+C 0x8cc9 0xE709 orden del VDP: X de origen
+C 0x8ccc 0xE70B Y de origen
+C 0x8cd5 0xE70B Y de origen
+C 0x8cd9 manda_filas: C filas de 16 dibujos de 16 x 16 desde DE
+C 0x8cdb banco 0
+C 0x8cdc 0x67FF mapper: ventana 0x4000
+C 0x8ce0 0xEA27 adorno cogido
+C 0x8ce8 0xE300 piso
+C 0x8cf1 adorno_cerca: Gil a menos de tres columnas y dos filas
+C 0x8cf4 adorno_busca: ¿Es este piso?
+C 0x8cf8 0xE447 Gil: X, en casillas (0 a 127)
+C 0x8d00 0xE448 Gil: Y, en casillas (0 a 63)
+C 0x8d0f HL un bit a la derecha...
+C 0x8d20 x4
+C 0x8d21 x8
+C 0x8d22 x16
+C 0x8d31 adorno_una: Una
+C 0x8d3a adorno_fila: Cuatro
+C 0x8d4b efecto 0x13
+C 0x8d4d 0xED02 efecto que se pide
+C 0x8d52 0xEA27 adorno cogido
+C 0x8d58 adorno_paraliza: Paralizado
+C 0x8d5c adorno_veneno: Envenenado
+C 0x8d64 0xE44E vida maxima de Gil (BCD)
+C 0x8d69 en BCD
+C 0x8d6d en BCD
+C 0x8d6f quita_maxima_a: Y la de ahora, igual
+C 0x8d74 0xE44E vida maxima de Gil (BCD)
+C 0x8d77 0xE453 vida de Gil (BCD, alto)
+C 0x8d7a escribe_vidas: Las dos vidas, al marcador
+C 0x8d7f 0xEA1F Gil envenenado
+C 0x8d84 0xEA20 Gil paralizado
+C 0x8e00 0xE40E hechizo elegido
+C 0x8e06 0xE717 lo que da el mando: bit 4 A, bit 5 B
+C 0x8e0c 0xEA26 cofre abierto
+C 0x8e14 0xE300 piso
+C 0x8e1d cofre_aqui: Ki a menos de tres columnas y justo debajo
+C 0x8e20 cofre_busca: ¿Es este piso?
+C 0x8e24 0xE427 Ki: X, en casillas
+C 0x8e2c 0xE428 Ki: Y, en casillas
+C 0x8e3a HL un bit a la derecha...
+C 0x8e4f cofre_una: Una
+C 0x8e58 cofre_fila: Cuatro
+C 0x8e6b 0xEA26 cofre abierto
+C 0x8e70 0xED02 efecto que se pide
+C 0x8e77 premio: 0x40 a 0x43
+C 0x8e7e 0xE433 MP que le queda a Ki en el piso
+C 0x8e84 x2
+C 0x8e9a cofre_fin: Repone la MP
+C 0x8e9c x2
+C 0x8eae 0xE42E MP de Ki, la suya
+C 0x8eb2 0xE433 MP que le queda a Ki en el piso
+C 0x8eb5 sin_efecto: Fin de todos
+C 0x8eba premio_vida100: 100 al menos
+C 0x8ebd premio_mp800: La MP de Ki, 800 al menos
+C 0x8ec0 premio_vida400: La vida maxima de Gil, 400 al menos
+C 0x8ec5 premio_mp: Si tenia menos
+C 0x8ecb 0xE42E MP de Ki, la suya
+C 0x8ecf sin acarreo
+C 0x8ed4 0xE42E MP de Ki, la suya
+C 0x8edb premio_vida: Si tenia menos
+C 0x8ee1 0xE44E vida maxima de Gil (BCD)
+C 0x8ee8 sin acarreo
+C 0x8ef0 0xE44E vida maxima de Gil (BCD)
+C 0x8ef3 0xE453 vida de Gil (BCD, alto)
+C 0x8ef6 0xE453 vida de Gil (BCD, alto)
+C 0x8ef9 cifras_3: HL en BCD
+C 0x8efc 0xE7B2 la vida, en letras
+C 0x8f07 0xE44E vida maxima de Gil (BCD)
+C 0x8f0a cifras_3: HL en BCD
+C 0x8f18 cifras_3_a: La primera
+C 0x8f1e a ASCII
+C 0x8f22 la cifra alta
+C 0x8f28 cifras_3_b: La segunda
+C 0x8f2c cifras_3_b: La segunda
+C 0x8f30 a ASCII
+C 0x8f34 0 a 15
+C 0x8f36 a ASCII
+C 0x8f7b 0xE453 vida de Gil (BCD, alto)
+C 0x8f80 en BCD
+C 0x8f84 en BCD
+C 0x8f86 quita_vida_a: Al marcador
+C 0x8f8a 0xE464 que ha pasado con Gil (0x0A muere)
+C 0x8f90 0xE453 vida de Gil (BCD, alto)
+C 0x8f93 0xE7B2 la vida, en letras
+C 0x8f9a quita_vida_b: La segunda cifra
+C 0x8fa0 a ASCII
+C 0x8fa5 la cifra alta
+C 0x8fab quita_vida_c: La tercera
+C 0x8faf quita_vida_c: La tercera
+C 0x8fb3 a ASCII
+C 0x8fb8 0 a 15
+C 0x8fba a ASCII
+C 0x8fbe 0xEA09 Rock to Mud
+C 0x8fc3 0xEA21 Rock Hold I
+C 0x8fc6 0xEA22 Rock Hold II
+C 0x8fcb 0xE466 los 21 enemigos (0x20 bytes cada uno)
+C 0x8fd4 +0x00 vive
+C 0x8fd8 barro_d: El siguiente
+C 0x8fda +0x0F fuera de la ventana
+C 0x8fde barro_d: El siguiente
+C 0x8fe0 +0x0B clase
+C 0x8fe5 barro_c: Fuera
+C 0x8fe9 barro_d: El siguiente
+C 0x8fed barro_b: Estos, solo con el Rock Hold II
+C 0x8ff1 barro_d: El siguiente
+C 0x8ff3 0xEA22 Rock Hold II
+C 0x8ff7 barro_d: El siguiente
+C 0x8ff9 +0x00 vive
+C 0x8fff barro_a: Uno de los 21
+C 0x9002 0xEA1E cuadros del letrero
+C 0x9007 0xEA1E cuadros del letrero
+C 0x900f pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0x9018 borra_letrero_a: Uno
+C 0x901d pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0x9035 borra_letrero_b: Ocho bytes
+C 0x903d x2
+C 0x903e x4
+C 0x903f x8
+C 0x9040 x16
+C 0x904b pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0x9051 banco 3
+C 0x9053 0x67FF mapper: ventana 0x4000
+C 0x905b x2
+C 0x905c x4
+C 0x905d x8
+C 0x9062 banco b
+C 0x9064 0x67FF mapper: ventana 0x4000
+C 0x907c borra_letrero_d: Media vacia
+C 0x9081 borra_letrero_c: Una letra
+C 0x9083 banco 0
+C 0x9084 0x67FF mapper: ventana 0x4000
+C 0x9089 0xEA0E Detect Magic
+C 0x908e 0xEA1E cuadros del letrero
+C 0x9094 0xEA0E Detect Magic
+C 0x9099 0xEA1F Gil envenenado
+C 0x909d 0xEA20 Gil paralizado
+C 0x90a1 letrero_estado_a: Ese
+C 0x90a6 letrero_estado_a: Ese
+C 0x90ad letrero: El letrero L
+C 0x90b0 0xEA1E cuadros del letrero
+C 0x90b5 0xEA0B Identify Monster I
+C 0x90bf letrero_enemigo_a: Su clase
+C 0x90c1 +0x0B clase
+C 0x90cc letrero_enemigo_a: Su clase
+C 0x90d0 letrero: El letrero L
+C 0x90d3 +0x0B clase
+C 0x90d8 x2
+C 0x90d9 x4
+C 0x90da x8
+C 0x90db x16
+C 0x90dc x32
+C 0x90e8 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0x90ee banco a
+C 0x90f0 0x67FF mapper: ventana 0x4000
+C 0x90f8 x2
+C 0x90f9 x4
+C 0x90fa x8
+C 0x90ff banco b
+C 0x9101 0x67FF mapper: ventana 0x4000
+C 0x9114 banco a
+C 0x9116 0x67FF mapper: ventana 0x4000
+C 0x911e x2
+C 0x911f x4
+C 0x9120 x8
+C 0x9125 banco b
+C 0x9127 0x67FF mapper: ventana 0x4000
+C 0x913d letrero_a: Una letra de cada linea
+C 0x9142 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0x914b letrero_b: Una linea
+C 0x9150 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0x9168 letrero_c: Ocho bytes
+C 0x916b banco 0
+C 0x916c 0x67FF mapper: ventana 0x4000
+C 0x9172 0xEA1E cuadros del letrero
+C 0x91d7 banco 4
+C 0x91d9 0x67FF mapper: ventana 0x4000
+C 0x91e5 0xE70B Y de origen
+C 0x91eb 0xE70D X de destino
+C 0x91ee 0xE70F Y de destino
+C 0x91f1 0xEA1A Detect Key
+C 0x91fc manda_casillas_b1: B casillas de 8 x 8 desde DE
+C 0x91ff todo_por_pintar: Las 768 casillas de la ventana
+C 0x9209 manda_casillas_b1: B casillas de 8 x 8 desde DE
+C 0x920d monstruos_b: Una
+C 0x920f todo_por_pintar: Las 768 casillas de la ventana
+C 0x9212 0xE300 piso
+C 0x9217 destapa: Las casillas de verdad del adorno, donde se cargo un muro
+C 0x921b destapa: Las casillas de verdad del adorno, donde se cargo un muro
+C 0x921d destapa_no: No es este piso
+C 0x9220 0xE300 piso
+C 0x9225 destapa_no: No es este piso
+C 0x9228 banco 3
+C 0x922a 0x67FF mapper: ventana 0x4000
+C 0x9230 0xE709 orden del VDP: X de origen
+C 0x9236 0xE70B Y de origen
+C 0x923c 0xE70D X de destino
+C 0x923f 0xE70F Y de destino
+C 0x9242 0xE300 piso
+C 0x9247 x2
+C 0x9253 sin acarreo
+C 0x925a destapa_no: No es este piso
+C 0x9261 destapa_b: No es
+C 0x9265 destapa_c: Como en b00
+C 0x9268 destapa_a: El primer adorno
+C 0x9271 destapa_d: 32 casillas
+C 0x927d x2
+C 0x9280 0x67FF mapper: ventana 0x4000
+C 0x9286 manda_casillas_b1: B casillas de 8 x 8 desde DE
+C 0x9289 fila_siguiente_b1: 8 lineas mas abajo, X = 0
+C 0x928e manda_casillas_b1: B casillas de 8 x 8 desde DE
+C 0x9291 todo_por_pintar: Las 768 casillas de la ventana
+C 0x9294 banco 0
+C 0x9295 0x67FF mapper: ventana 0x4000
+C 0x929a banco 4
+C 0x929c 0x67FF mapper: ventana 0x4000
+C 0x92a2 0xE709 orden del VDP: X de origen
+C 0x92a8 0xE70B Y de origen
+C 0x92ae 0xE70D X de destino
+C 0x92b1 0xE70F Y de destino
+C 0x92b9 manda_casillas_b1: B casillas de 8 x 8 desde DE
+C 0x92bc todo_por_pintar: Las 768 casillas de la ventana
+C 0x92bf banco 4
+C 0x92c1 0x67FF mapper: ventana 0x4000
+C 0x92c7 0xE709 orden del VDP: X de origen
+C 0x92cd 0xE70B Y de origen
+C 0x92d3 0xE70D X de destino
+C 0x92d6 0xE70F Y de destino
+C 0x92db 0xEA0C Detect Monster
+C 0x92df llaves_a: Sin el, 10
+C 0x92e6 manda_casillas_b1: B casillas de 8 x 8 desde DE
+C 0x92e9 banco 0
+C 0x92ea 0x67FF mapper: ventana 0x4000
+C 0x92ff 0xE709 orden del VDP: X de origen
+C 0x9302 0xE70B Y de origen
+C 0x9309 0xE70B Y de origen
+C 0x930e manda_dibujo_b1: DE a la VRAM con una HMMC
+C 0x9311 0xE709 orden del VDP: X de origen
+C 0x9318 0xE709 orden del VDP: X de origen
+C 0x931c manda_casillas_b1: B casillas de 8 x 8 desde DE
+C 0x931f espera_vdp_b1: Hasta que acabe la orden anterior
+C 0x9326 wrtvdp_b1: A al registro B
+C 0x932b 0xE709 orden del VDP: X de origen
+C 0x9341 0
+C 0x9342 R#45: a la derecha y abajo
+C 0x9344 HMMC: del Z80 a la VRAM
+C 0x9346 en marcha
+C 0x9348 R#17 = 44, sin avanzar
+C 0x934c wrtvdp_b1: A al registro B
+C 0x9353 S#2
+C 0x9357 R#15
+C 0x935b el estado
+C 0x935f manda_dibujo_b1_b: Ya
+C 0x9362 manda_dibujo_b1_a: Mientras la orden siga
+C 0x9366 manda_dibujo_b1_a: Mientras la orden siga
+C 0x936b lee_s0_b1: Deja S#0 elegido
+C 0x9390 0xE455 Gil esta fuera de la ventana
+C 0x9395 0xE466 los 21 enemigos (0x20 bytes cada uno)
+C 0x93a2 espada_c: El siguiente
+C 0x93a4 +0x0F fuera de la ventana
+C 0x93a8 espada_c: El siguiente
+C 0x93aa 0xE449 Gil: columna en la ventana
+C 0x93ad +0x03 columna en la ventana
+C 0x93b2 espada_b: Seis filas
+C 0x93b6 espada_c: El siguiente
+C 0x93b8 0xE44A Gil: fila en la ventana
+C 0x93bb +0x04 fila en la ventana
+C 0x93c0 espada_d: La saca, y suena si no la tenia fuera
+C 0x93c4 espada_d: La saca, y suena si no la tenia fuera
+C 0x93c8 espada_a: Uno
+C 0x93cb 0xE44D Gil: espada en alto
+C 0x93cf 0xE44D Gil: espada en alto
+C 0x93d6 0xE44D Gil: espada en alto
+C 0x93db pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0x93de 0xE464 que ha pasado con Gil (0x0A muere)
+C 0x93e3 0xE455 Gil esta fuera de la ventana
+C 0x93e7 toca_fin: Ya
+C 0x93ea 0xE9FC Heat Body: destello
+C 0x93ee toca: Sin Heat Body
+C 0x93f7 0xE466 los 21 enemigos (0x20 bytes cada uno)
+C 0x93fe +0x00 vive
+C 0x9402 heat_h: El siguiente
+C 0x9405 +0x0F fuera de la ventana
+C 0x9409 heat_h: El siguiente
+C 0x940c +0x0B clase
+C 0x9419 heat_h: El siguiente
+C 0x941d heat_c: Una casilla de margen
+C 0x9421 heat_e: Los pequenos
+C 0x9423 +0x04 fila en la ventana
+C 0x9429 heat_d: Y de columnas
+C 0x942d heat_h: El siguiente
+C 0x942f +0x03 columna en la ventana
+C 0x9435 heat_g: Muerto
+C 0x9439 heat_h: El siguiente
+C 0x943b heat_g: Muerto
+C 0x943e +0x04 fila en la ventana
+C 0x9444 heat_f: Su columna o la de al lado
+C 0x9448 heat_h: El siguiente
+C 0x944a +0x03 columna en la ventana
+C 0x944e heat_g: Muerto
+C 0x9452 heat_h: El siguiente
+C 0x9454 +0x00 vive
+C 0x9458 +0x12 experiencia, bajo
+C 0x945b +0x13 experiencia, alto
+C 0x9460 gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0x9463 letrero_enemigo: El nombre del enemigo que se toca, con el Identify Monster
+C 0x946c heat_a: Uno de los 21
+C 0x946e toca_fin: Ya
+C 0x9471 0xE466 los 21 enemigos (0x20 bytes cada uno)
+C 0x9478 +0x00 vive
+C 0x947c toca_sig: El siguiente
+C 0x947f +0x0F fuera de la ventana
+C 0x9483 toca_sig: El siguiente
+C 0x9486 0xE449 Gil: columna en la ventana
+C 0x9489 +0x0B clase
+C 0x948e toca_b: Una fila de margen
+C 0x9492 toca_d: Los pequenos, del 0x0C al 0x1B
+C 0x9494 +0x04 fila en la ventana
+C 0x949a toca_c: Y una columna
+C 0x949e toca_sig: El siguiente
+C 0x94a1 +0x03 columna en la ventana
+C 0x94a7 toca_f: Tocado
+C 0x94ab toca_sig: El siguiente
+C 0x94ae toca_f: Tocado
+C 0x94b1 +0x04 fila en la ventana
+C 0x94b7 toca_e: Tres columnas
+C 0x94bb toca_sig: El siguiente
+C 0x94be +0x03 columna en la ventana
+C 0x94c2 toca_f: Tocado
+C 0x94c6 toca_sig: El siguiente
+C 0x94c9 +0x0B clase
+C 0x94ce toca_g: A las serpientes solo las hiere si Gil esta quieto
+C 0x94d2 toca_g: A las serpientes solo las hiere si Gil esta quieto
+C 0x94d6 0xE464 que ha pasado con Gil (0x0A muere)
+C 0x94d9 +0x0B clase
+C 0x94de toca_h: Y a los murcielagos, si no vuelan
+C 0x94e2 toca_h: Y a los murcielagos, si no vuelan
+C 0x94e4 0xE719 rumbo del mando de Gil
+C 0x94e8 toca_i: No los hiere
+C 0x94ea toca_hiere: Gil quita 12
+C 0x94ef toca_hiere: Gil quita 12
+C 0x94f3 toca_hiere: Gil quita 12
+C 0x94f5 +0x07 estado
+C 0x94f9 toca_hiere: Gil quita 12
+C 0x94fb +0x08 vida, BCD alto
+C 0x94fe +0x09 vida, BCD bajo
+C 0x9502 toca_dano: Gil pierde lo que le quede al enemigo menos 1, y como mucho 12, 6, 4 o
+C 0x950c en BCD
+C 0x950e +0x08 vida, BCD alto
+C 0x9512 en BCD
+C 0x9514 toca_mata: Muerto
+C 0x9517 toca_vive: Le queda vida
+C 0x9519 +0x00 vive
+C 0x951d +0x10 vida que da a Gil, BCD alto
+C 0x9520 +0x11 vida que da a Gil, BCD bajo
+C 0x9523 0xE454 vida de Gil (BCD, bajo)
+C 0x9527 en BCD
+C 0x9529 0xE453 vida de Gil (BCD, alto)
+C 0x952d en BCD
+C 0x9538 sin acarreo
+C 0x953c toca_mata_a: Apuntada
+C 0x953e 0xE44E vida maxima de Gil (BCD)
+C 0x9541 0xE453 vida de Gil (BCD, alto)
+C 0x9544 +0x12 experiencia, bajo
+C 0x9547 +0x13 experiencia, alto
+C 0x954c gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0x9553 toca_dano: Gil pierde lo que le quede al enemigo menos 1, y como mucho 12, 6, 4 o
+C 0x955a +0x09 vida, BCD bajo
+C 0x955e en BCD
+C 0x9560 +0x08 vida, BCD alto
+C 0x9564 en BCD
+C 0x956a +0x09 vida, BCD bajo
+C 0x956d toca_sig: El siguiente
+C 0x956f toca_escudo: El tope segun el escudo
+C 0x9574 toca_resta: Se lo quita
+C 0x9576 0xEA04 Shield Blueline
+C 0x957d toca_resta: Se lo quita
+C 0x957f 0xEA02 Shield Redline
+C 0x9586 toca_resta: Se lo quita
+C 0x9588 0xEA00 Shield
+C 0x958f toca_resta: Se lo quita
+C 0x9594 0xE454 vida de Gil (BCD, bajo)
+C 0x9598 en BCD
+C 0x959a 0xE453 vida de Gil (BCD, alto)
+C 0x959e en BCD
+C 0x95a0 toca_escribe: La vida, al marcador
+C 0x95a4 0xE464 que ha pasado con Gil (0x0A muere)
+C 0x95aa 0xE453 vida de Gil (BCD, alto)
+C 0x95ae 0xE7B2 la vida, en letras
+C 0x95b3 toca_escribe_a: La primera cifra
+C 0x95b9 la cifra alta
+C 0x95bf toca_escribe_b: La segunda
+C 0x95c4 toca_escribe_c: Y la tercera
+C 0x95c6 a ASCII
+C 0x95cb la cifra alta
+C 0x95d1 a ASCII
+C 0x95d6 0 a 15
+C 0x95d8 a ASCII
+C 0x95db letrero_enemigo: El nombre del enemigo que se toca, con el Identify Monster
+C 0x95e5 toca_a: Uno de los 21
+C 0x95e9 0xE444 que ha pasado con Ki (9 sale, 0x0A muere)
+C 0x95ee 0xE466 los 21 enemigos (0x20 bytes cada uno)
+C 0x95f5 +0x00 vive
+C 0x95f9 ki_sig: El siguiente
+C 0x95fc +0x0F fuera de la ventana
+C 0x9600 ki_sig: El siguiente
+C 0x9603 +0x0B clase
+C 0x9608 ki_b: Los demas
+C 0x960c ki_b: Los demas
+C 0x9613 ki_sig: El siguiente
+C 0x9618 ki_sig: El siguiente
+C 0x961b ki_c: Y en la fila 10
+C 0x961d +0x03 columna en la ventana
+C 0x9622 ki_sig: El siguiente
+C 0x9627 ki_sig: El siguiente
+C 0x962a +0x04 fila en la ventana
+C 0x962f ki_sig: El siguiente
+C 0x9634 ki_sig: El siguiente
+C 0x963a 0xEA24 Metamorphose
+C 0x963e ki_d: Convertida solo le hacen dano los fuegos fatuos
+C 0x9640 0xE9FA escudo en marcha
+C 0x9644 ki_muere: Muere
+C 0x964b ki_escudo: El escudo le quita 3 al enemigo, o lo que le quede
+C 0x964f ki_muere: Muere
+C 0x9651 ki_escudo: El escudo le quita 3 al enemigo, o lo que le quede
+C 0x9654 +0x0B clase
+C 0x9659 ki_muere: Muere
+C 0x965d ki_sig: El siguiente
+C 0x9662 0xE444 que ha pasado con Ki (9 sale, 0x0A muere)
+C 0x9668 0xE435 aguante del escudo (BCD alto)
+C 0x966c ki_escudo_a: Su vida menos eso
+C 0x9672 ki_escudo_a: Su vida menos eso
+C 0x9675 +0x09 vida, BCD bajo
+C 0x9679 en BCD
+C 0x967b +0x08 vida, BCD alto
+C 0x967f en BCD
+C 0x9681 ki_escudo_mata: Muerto, y Ki gana experiencia
+C 0x9684 ki_escudo_vive: Le queda vida
+C 0x9686 +0x00 vive
+C 0x968a +0x12 experiencia, bajo
+C 0x968d +0x13 experiencia, alto
+C 0x9692 gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0x9695 ki_escudo_gasta: Y el escudo pierde lo que le quede al enemigo, hasta 5
+C 0x9698 +0x08 vida, BCD alto
+C 0x969b +0x09 vida, BCD bajo
+C 0x969e +0x09 vida, BCD bajo
+C 0x96a1 +0x08 vida, BCD alto
+C 0x96a7 sin acarreo
+C 0x96aa ki_escudo_5: 5
+C 0x96af ki_escudo_b: Se le resta
+C 0x96b5 0xE436 aguante del escudo (BCD bajo)
+C 0x96b9 en BCD
+C 0x96bb 0xE435 aguante del escudo (BCD alto)
+C 0x96bf en BCD
+C 0x96c1 ki_escudo_c: ¿Se ha acabado?
+C 0x96c5 0xE444 que ha pasado con Ki (9 sale, 0x0A muere)
+C 0x96c8 ki_escudo_fin: Fuera el escudo
+C 0x96cb ki_escudo_apunta: Lo que aguanta
+C 0x96ce 0xE9FA escudo en marcha
+C 0x96d1 0xE8D1 los ocho sprites de los hechizos
+C 0x96da +0x00 en marcha
+C 0x96de ki_escudo_sig: La siguiente
+C 0x96e0 +0x05 hechizo
+C 0x96e5 ki_escudo_borra: Los cuatro, fuera de la vista
+C 0x96e9 ki_escudo_busca: Una ficha
+C 0x96eb +0x01 Y
+C 0x96ef Y = 0xD8: fuera de la vista
+C 0x96f3 Y = 0xD8: fuera de la vista
+C 0x96f7 Y = 0xD8: fuera de la vista
+C 0x96fe 0xE435 aguante del escudo (BCD alto)
+C 0x9708 ki_a: Uno de los 21
+C 0x970c 0xE8D1 los ocho sprites de los hechizos
+C 0x9713 +0x00 en marcha
+C 0x9717 alcanza_otro: El sprite siguiente
+C 0x971a +0x06 que trozo es
+C 0x971e alcanza_otro: El sprite siguiente
+C 0x9721 +0x05 hechizo
+C 0x9726 alcanza_nube: Sus cuatro trozos
+C 0x972a alcanza_b: Los que no vuelan no cuentan
+C 0x972c +0x09 quieto en su sitio
+C 0x973e alcanza_c: Su casilla, redondeada
+C 0x9742 alcanza_otro: El sprite siguiente
+C 0x9745 +0x01 Y
+C 0x9748 +0x02 X
+C 0x975b alcanza_d: La X igual
+C 0x976e alcanza_e: Los que se miran por delante, segun el rumbo
+C 0x9771 +0x05 hechizo
+C 0x9776 alcanza_muro: Un muro macizo lo para
+C 0x977a alcanza_muro: Un muro macizo lo para
+C 0x977c menos de 0x0B: muro
+C 0x977e alcanza_muro: Un muro macizo lo para
+C 0x9780 +0x04 rumbo
+C 0x9784 alcanza_1: Arriba
+C 0x9787 alcanza_2: Arriba y derecha
+C 0x978a alcanza_3: Derecha
+C 0x978d alcanza_4: Abajo y derecha
+C 0x9790 alcanza_5: Abajo
+C 0x9793 alcanza_6: Abajo e izquierda
+C 0x9796 alcanza_7: Izquierda
+C 0x9798 alcanza_muro: Un muro macizo lo para
+C 0x979c alcanza_muro: Un muro macizo lo para
+C 0x97a2 alcanza_muro: Un muro macizo lo para
+C 0x97a9 alcanza_muro: Un muro macizo lo para
+C 0x97b2 alcanza_muro: Un muro macizo lo para
+C 0x97b9 alcanza_muro: Un muro macizo lo para
+C 0x97bf alcanza_muro: Un muro macizo lo para
+C 0x97c3 alcanza_muro: Un muro macizo lo para
+C 0x97c6 0xE706 ventana: X, en casillas
+C 0x97cb ¿pasa del borde?
+C 0x97cd alcanza_muro_a: Con la vuelta
+C 0x97cf da la vuelta: 64 casillas de alto
+C 0x97d4 ¿pasa del borde?
+C 0x97d6 alcanza_muro_b: La casilla de debajo
+C 0x97d8 da la vuelta: 128 casillas de ancho
+C 0x97df HL un bit a la derecha...
+C 0x97ea alcanza_enemigos: Su casilla en la ventana, contra los 21
+C 0x97ec +0x05 hechizo
+C 0x97f1 alcanza_muro_2: Los dos fuera
+C 0x97f5 alcanza_muro_4: Los cuatro fuera
+C 0x97f9 alcanza_muro_4: Los cuatro fuera
+C 0x97fd alcanza_muro_4: Los cuatro fuera
+C 0x9801 alcanza_muro_4: Los cuatro fuera
+C 0x9803 +0x01 Y
+C 0x9807 alcanza_otro: El sprite siguiente
+C 0x980a +0x01 Y
+C 0x980e Y = 0xD8: fuera de la vista
+C 0x9812 alcanza_otro: El sprite siguiente
+C 0x9815 +0x01 Y
+C 0x9819 Y = 0xD8: fuera de la vista
+C 0x981d Y = 0xD8: fuera de la vista
+C 0x9821 Y = 0xD8: fuera de la vista
+C 0x9825 alcanza_otro: El sprite siguiente
+C 0x9828 +0x01 Y
+C 0x982b +0x02 X
+C 0x983a 0xE466 los 21 enemigos (0x20 bytes cada uno)
+C 0x9845 +0x00 vive
+C 0x9849 alcanza_sig: El enemigo siguiente
+C 0x984c +0x0F fuera de la ventana
+C 0x9850 alcanza_sig: El enemigo siguiente
+C 0x9853 +0x0B clase
+C 0x9858 alcanza_en_gr: Grande
+C 0x985c alcanza_en_peq: Pequeno
+C 0x9860 alcanza_en_gr: Grande
+C 0x9862 alcanza_en_peq: Pequeno
+C 0x9864 alcanza_en_gr: Grande
+C 0x9867 +0x05 hechizo
+C 0x986c alcanza_en_peq_nube: Contra una nube
+C 0x9870 alcanza_en_peq_nube: Contra una nube
+C 0x9874 alcanza_en_peq_nube: Contra una nube
+C 0x9876 +0x04 fila en la ventana
+C 0x987a alcanza_sig: El enemigo siguiente
+C 0x987f alcanza_sig: El enemigo siguiente
+C 0x9882 +0x03 columna en la ventana
+C 0x9888 alcanza_da: Le da
+C 0x988c alcanza_sig: El enemigo siguiente
+C 0x988f alcanza_da: Le da
+C 0x9892 +0x04 fila en la ventana
+C 0x9896 alcanza_en_peq_b: Tres columnas
+C 0x989a alcanza_sig: El enemigo siguiente
+C 0x989d +0x03 columna en la ventana
+C 0x98a3 alcanza_sig: El enemigo siguiente
+C 0x98a6 alcanza_da: Le da
+C 0x98a9 +0x05 hechizo
+C 0x98ae alcanza_en_gr_nube: Contra una nube
+C 0x98b2 alcanza_en_gr_nube: Contra una nube
+C 0x98b6 alcanza_en_gr_nube: Contra una nube
+C 0x98b8 +0x04 fila en la ventana
+C 0x98be alcanza_sig: El enemigo siguiente
+C 0x98c1 +0x03 columna en la ventana
+C 0x98c5 alcanza_da: Le da
+C 0x98ca alcanza_sig: El enemigo siguiente
+C 0x98cd alcanza_da: Le da
+C 0x98d0 +0x04 fila en la ventana
+C 0x98d6 alcanza_en_gr_b: Tres columnas
+C 0x98db alcanza_sig: El enemigo siguiente
+C 0x98de +0x03 columna en la ventana
+C 0x98e4 alcanza_da: Le da
+C 0x98e8 alcanza_sig: El enemigo siguiente
+C 0x98eb +0x05 hechizo
+C 0x98f0 x2
+C 0x98f9 +0x0B clase
+C 0x98ff alcanza_sig: El enemigo siguiente
+C 0x9905 +0x09 vida, BCD bajo
+C 0x9909 en BCD
+C 0x990b +0x09 vida, BCD bajo
+C 0x990e +0x08 vida, BCD alto
+C 0x9912 en BCD
+C 0x9913 +0x08 vida, BCD alto
+C 0x9916 da_fire_ball_mata: Muerto
+C 0x9919 da_fire_ball_fin: Se gasta
+C 0x991c +0x00 vive
+C 0x9920 +0x12 experiencia, bajo
+C 0x9923 +0x13 experiencia, alto
+C 0x9928 gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0x992b +0x01 Y
+C 0x992f alcanza_sig: El enemigo siguiente
+C 0x9934 alcanza_sig: El enemigo siguiente
+C 0x993a +0x09 vida, BCD bajo
+C 0x993e en BCD
+C 0x9940 +0x09 vida, BCD bajo
+C 0x9943 +0x08 vida, BCD alto
+C 0x9947 en BCD
+C 0x9948 +0x08 vida, BCD alto
+C 0x994b da_disk_mata: Muerto
+C 0x994e da_disk_fin: Se gasta
+C 0x9950 +0x00 vive
+C 0x9954 +0x12 experiencia, bajo
+C 0x9957 +0x13 experiencia, alto
+C 0x995c gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0x995f +0x01 Y
+C 0x9963 alcanza_sig: El enemigo siguiente
+C 0x9968 da_bolt_a: Su vida
+C 0x996c alcanza_sig: El enemigo siguiente
+C 0x9972 +0x09 vida, BCD bajo
+C 0x9976 en BCD
+C 0x9978 +0x09 vida, BCD bajo
+C 0x997b +0x08 vida, BCD alto
+C 0x997f en BCD
+C 0x9980 +0x08 vida, BCD alto
+C 0x9983 da_bolt_mata: Muerto
+C 0x9986 da_bolt_fin: Se gasta
+C 0x9988 +0x00 vive
+C 0x998c +0x12 experiencia, bajo
+C 0x998f +0x13 experiencia, alto
+C 0x9994 gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0x9997 +0x01 Y
+C 0x999b alcanza_sig: El enemigo siguiente
+C 0x99a0 da_element_a: Su vida
+C 0x99a4 alcanza_sig: El enemigo siguiente
+C 0x99aa +0x09 vida, BCD bajo
+C 0x99ae en BCD
+C 0x99b0 +0x09 vida, BCD bajo
+C 0x99b3 +0x08 vida, BCD alto
+C 0x99b7 en BCD
+C 0x99b8 +0x08 vida, BCD alto
+C 0x99bb da_element_mata: Muerto
+C 0x99be da_element_fin: Sus dos llamas se gastan
+C 0x99c0 +0x00 vive
+C 0x99c4 +0x12 experiencia, bajo
+C 0x99c7 +0x13 experiencia, alto
+C 0x99cc gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0x99cf +0x01 Y
+C 0x99d3 Y = 0xD8: fuera de la vista
+C 0x99d7 alcanza_sig: El enemigo siguiente
+C 0x99dc da_spark_a: Su vida
+C 0x99e0 da_spark_a: Su vida
+C 0x99e4 da_spark_a: Su vida
+C 0x99e8 da_spark_a: Su vida
+C 0x99ec da_spark_a: Su vida
+C 0x99f0 alcanza_sig: El enemigo siguiente
+C 0x99f6 +0x09 vida, BCD bajo
+C 0x99fa en BCD
+C 0x99fc +0x09 vida, BCD bajo
+C 0x99ff +0x08 vida, BCD alto
+C 0x9a03 en BCD
+C 0x9a04 +0x08 vida, BCD alto
+C 0x9a07 da_spark_mata: Muerto
+C 0x9a0a da_spark_fin: Se gasta
+C 0x9a0c +0x00 vive
+C 0x9a10 +0x12 experiencia, bajo
+C 0x9a13 +0x13 experiencia, alto
+C 0x9a18 gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0x9a1b +0x01 Y
+C 0x9a1f alcanza_sig: El enemigo siguiente
+C 0x9a24 alcanza_sig: El enemigo siguiente
+C 0x9a29 da_ice_mata: Muerto
+C 0x9a2d da_ice_mata: Muerto
+C 0x9a31 alcanza_sig: El enemigo siguiente
+C 0x9a34 +0x00 vive
+C 0x9a38 +0x12 experiencia, bajo
+C 0x9a3b +0x13 experiencia, alto
+C 0x9a40 gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0x9a48 alcanza_sig: El enemigo siguiente
+C 0x9a4d alcanza_sig: El enemigo siguiente
+C 0x9a50 +0x01 Y
+C 0x9a54 Y = 0xD8: fuera de la vista
+C 0x9a58 Y = 0xD8: fuera de la vista
+C 0x9a5c Y = 0xD8: fuera de la vista
+C 0x9a60 alcanza_sig: El enemigo siguiente
+C 0x9a65 alcanza_sig: El enemigo siguiente
+C 0x9a6a da_explosion_mata: Se gasta y mata
+C 0x9a6e alcanza_sig: El enemigo siguiente
+C 0x9a71 +0x01 Y
+C 0x9a75 Y = 0xD8: fuera de la vista
+C 0x9a79 Y = 0xD8: fuera de la vista
+C 0x9a7d Y = 0xD8: fuera de la vista
+C 0x9a81 +0x00 vive
+C 0x9a85 +0x12 experiencia, bajo
+C 0x9a88 +0x13 experiencia, alto
+C 0x9a8d gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0x9a90 alcanza_sig: El enemigo siguiente
+C 0x9a95 alcanza_sig: El enemigo siguiente
+C 0x9a9a da_cloud_a: Su vida
+C 0x9a9e alcanza_sig: El enemigo siguiente
+C 0x9aa4 +0x09 vida, BCD bajo
+C 0x9aa8 en BCD
+C 0x9aaa +0x09 vida, BCD bajo
+C 0x9aad +0x08 vida, BCD alto
+C 0x9ab1 en BCD
+C 0x9ab2 +0x08 vida, BCD alto
+C 0x9ab5 da_cloud_mata: Muerto
+C 0x9ab8 da_cloud_vive: Sigue vivo
+C 0x9aba +0x00 vive
+C 0x9abe +0x12 experiencia, bajo
+C 0x9ac1 +0x13 experiencia, alto
+C 0x9ac6 gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0x9ac9 +0x09 quieto en su sitio
+C 0x9ad9 +0x0B clase
+C 0x9ade da_cloud_c: Hacia abajo se gasta
+C 0x9ae2 da_cloud_quieta: Y sigue con su rumbo
+C 0x9ae6 da_cloud_c: Hacia abajo se gasta
+C 0x9ae8 +0x0A cuadros quieto
+C 0x9af8 +0x0B rumbo guardado
+C 0x9afb +0x04 rumbo
+C 0x9b07 +0x0B rumbo guardado
+C 0x9b0c alcanza_sig: El enemigo siguiente
+C 0x9b11 alcanza_sig: El enemigo siguiente
+C 0x9b14 +0x01 Y
+C 0x9b18 Y = 0xD8: fuera de la vista
+C 0x9b1c Y = 0xD8: fuera de la vista
+C 0x9b20 Y = 0xD8: fuera de la vista
+C 0x9b24 alcanza_sig: El enemigo siguiente
+C 0x9b27 +0x0B rumbo guardado
+C 0x9b2c da_cloud_pega: La nube se pone encima
+C 0x9b30 da_cloud_pega: La nube se pone encima
+C 0x9b32 +0x01 Y
+C 0x9b36 Y = 0xD8: fuera de la vista
+C 0x9b3a Y = 0xD8: fuera de la vista
+C 0x9b3e Y = 0xD8: fuera de la vista
+C 0x9b42 alcanza_sig: El enemigo siguiente
+C 0x9b45 +0x04 fila en la ventana
+C 0x9b48 x2
+C 0x9b49 x4
+C 0x9b4a x8: puntos
+C 0x9b4e da_cloud_x: Y a lo ancho
+C 0x9b52 alcanza_sig: El enemigo siguiente
+C 0x9b55 +0x03 columna en la ventana
+C 0x9b58 x2
+C 0x9b59 x4
+C 0x9b5a x8: puntos
+C 0x9b5c alcanza_sig: El enemigo siguiente
+C 0x9b61 alcanza_sig: El enemigo siguiente
+C 0x9b64 +0x0B clase
+C 0x9b69 alcanza_sig: El enemigo siguiente
+C 0x9b6e da_cloud_pon: Los cuatro trozos, sobre el enemigo
+C 0x9b72 alcanza_sig: El enemigo siguiente
+C 0x9b76 +0x01 Y
+C 0x9b85 +0x02 X
+C 0x9b93 +0x05 rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9b96 +0x04 rumbo
+C 0x9bb2 alcanza_sig: El enemigo siguiente
+C 0x9bb7 alcanza_sig: El enemigo siguiente
+C 0x9bbc da_death_mata: Muerto
+C 0x9bc0 alcanza_sig: El enemigo siguiente
+C 0x9bc3 +0x12 experiencia, bajo
+C 0x9bc6 +0x13 experiencia, alto
+C 0x9bcb gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0x9bce +0x00 vive
+C 0x9bd2 alcanza_sig: El enemigo siguiente
+C 0x9bd7 alcanza_sig: El enemigo siguiente
+C 0x9bdc alcanza_sig: El enemigo siguiente
+C 0x9bdf +0x04 fila en la ventana
+C 0x9be2 x2
+C 0x9be3 x4
+C 0x9be4 x8: puntos
+C 0x9be8 da_smoke_x: Si cabe en la pantalla
+C 0x9bec alcanza_sig: El enemigo siguiente
+C 0x9bef +0x03 columna en la ventana
+C 0x9bf2 x2
+C 0x9bf3 x4
+C 0x9bf4 x8: puntos
+C 0x9bf6 alcanza_sig: El enemigo siguiente
+C 0x9bfb alcanza_sig: El enemigo siguiente
+C 0x9bff +0x01 Y
+C 0x9c0e +0x02 X
+C 0x9c1c +0x05 rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9c1f +0x04 rumbo
+C 0x9c2b +0x09 quieto en su sitio
+C 0x9c3f alcanza_sig: El enemigo siguiente
+C 0x9c46 alcanza_en: Uno
+C 0x9c50 alcanza_a: Uno de los ocho
+C 0x9cd4 0xEA15 disparo en marcha
+C 0x9cd8 mueve_hechizos: Los ocho sprites
+C 0x9cdb 0xEA18 disparo: paso
+C 0x9ce1 0xEA18 disparo: paso
+C 0x9ce5 x4
+C 0x9ce8 0xEA14 disparo de un mago: dibujo
+C 0x9ceb 0xEA16 disparo: rumbo
+C 0x9cf0 disparo_arriba: 2 lineas
+C 0x9cf4 disparo_derecha: 2 puntos
+C 0x9cf8 disparo_abajo: 2 lineas
+C 0x9cff disparo_fuera: Se acaba
+C 0x9d02 0xEA13 disparo de un mago: X
+C 0x9d05 disparo_gil: ¿Le da a Gil?
+C 0x9d08 0xEA12 disparo de un mago: Y
+C 0x9d0d disparo_y: Por el pie de la pantalla se pierde
+C 0x9d10 0xEA13 disparo de un mago: X
+C 0x9d15 disparo_fuera: Se acaba
+C 0x9d18 0xEA13 disparo de un mago: X
+C 0x9d1b disparo_gil: ¿Le da a Gil?
+C 0x9d1e 0xEA12 disparo de un mago: Y
+C 0x9d25 disparo_y_a: Su sitio
+C 0x9d29 disparo_fuera: Se acaba
+C 0x9d2c 0xEA12 disparo de un mago: Y
+C 0x9d2f 0xE455 Gil esta fuera de la ventana
+C 0x9d33 disparo_muro: Los cuatro primeros magos no atraviesan los muros
+C 0x9d36 0xEA05 High Speed
+C 0x9d3a disparo_caja: Dos columnas
+C 0x9d3d 0xEA17 disparo: de quien
+C 0x9d42 disparo_caja: Dos columnas
+C 0x9d46 disparo_muro: Los cuatro primeros magos no atraviesan los muros
+C 0x9d49 0xEA12 disparo de un mago: Y
+C 0x9d58 0xE449 Gil: columna en la ventana
+C 0x9d5e disparo_caja_y: Tres filas
+C 0x9d62 disparo_muro: Los cuatro primeros magos no atraviesan los muros
+C 0x9d65 0xE44A Gil: fila en la ventana
+C 0x9d6b disparo_muro: Los cuatro primeros magos no atraviesan los muros
+C 0x9d6e 0xEA16 disparo: rumbo
+C 0x9d73 refleja_1: Hacia arriba
+C 0x9d77 refleja_3: Hacia la derecha
+C 0x9d7c refleja_5: Hacia abajo
+C 0x9d83 refleja_7: Con el Reflect Spell II, de cualquier lado menos de espaldas
+C 0x9d85 0xEA01 Reflect Spell I
+C 0x9d89 refleja_7_I: Con el I, de tres rumbos
+C 0x9d8b 0xE44B Gil: rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9d90 disparo_da: Le da a Gil
+C 0x9d93 rebota_7: Rebota a la derecha
+C 0x9d96 0xEA17 disparo: de quien
+C 0x9d9b refleja_7_hw: El del Hyper Wizard pide mas punteria
+C 0x9d9d 0xE44B Gil: rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9da2 disparo_da: Le da a Gil
+C 0x9da5 rebota_7: Rebota a la derecha
+C 0x9da8 0xE44B Gil: rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9dad disparo_da: Le da a Gil
+C 0x9db0 rebota_7: Rebota a la derecha
+C 0x9db3 0xE44B Gil: rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9db8 disparo_da: Le da a Gil
+C 0x9dbd disparo_da: Le da a Gil
+C 0x9dc0 efecto 0x7
+C 0x9dc2 pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0x9dc7 0xEA16 disparo: rumbo
+C 0x9dca rebota_dibujo: Su dibujo para el rumbo nuevo
+C 0x9dcd 0xEA03 Reflect Spell II
+C 0x9dd1 refleja_1_II: Con el II
+C 0x9dd3 0xEA01 Reflect Spell I
+C 0x9dd7 refleja_1_I: Con el I
+C 0x9dd9 0xE44B Gil: rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9dde disparo_da: Le da a Gil
+C 0x9de1 rebota_1: Rebota hacia abajo
+C 0x9de4 0xEA17 disparo: de quien
+C 0x9de9 refleja_1_hw: El del Hyper Wizard
+C 0x9deb 0xE44B Gil: rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9df0 disparo_da: Le da a Gil
+C 0x9df3 rebota_1: Rebota hacia abajo
+C 0x9df6 0xE44B Gil: rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9dfb disparo_da: Le da a Gil
+C 0x9e00 disparo_da: Le da a Gil
+C 0x9e03 rebota_1: Rebota hacia abajo
+C 0x9e06 0xE44B Gil: rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9e0b disparo_da: Le da a Gil
+C 0x9e10 disparo_da: Le da a Gil
+C 0x9e13 efecto 0x7
+C 0x9e15 pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0x9e1a 0xEA16 disparo: rumbo
+C 0x9e1d rebota_dibujo: Su dibujo para el rumbo nuevo
+C 0x9e20 0xEA03 Reflect Spell II
+C 0x9e24 refleja_3_II: Con el II
+C 0x9e26 0xEA01 Reflect Spell I
+C 0x9e2a refleja_3_I: Con el I
+C 0x9e2c 0xE44B Gil: rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9e31 disparo_da: Le da a Gil
+C 0x9e34 rebota_3: Rebota a la izquierda
+C 0x9e37 0xEA17 disparo: de quien
+C 0x9e3c refleja_3_hw: El del Hyper Wizard
+C 0x9e3e 0xE44B Gil: rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9e43 disparo_da: Le da a Gil
+C 0x9e46 rebota_3: Rebota a la izquierda
+C 0x9e49 0xE44B Gil: rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9e4e rebota_3: Rebota a la izquierda
+C 0x9e53 disparo_da: Le da a Gil
+C 0x9e56 rebota_3: Rebota a la izquierda
+C 0x9e59 0xE44B Gil: rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9e5e rebota_3: Rebota a la izquierda
+C 0x9e60 disparo_da: Le da a Gil
+C 0x9e63 efecto 0x7
+C 0x9e65 pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0x9e6a 0xEA16 disparo: rumbo
+C 0x9e6d rebota_dibujo: Su dibujo para el rumbo nuevo
+C 0x9e70 0xEA03 Reflect Spell II
+C 0x9e74 refleja_5_II: Con el II
+C 0x9e76 0xEA01 Reflect Spell I
+C 0x9e7a refleja_5_I: Con el I
+C 0x9e7c 0xE44B Gil: rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9e81 disparo_da: Le da a Gil
+C 0x9e84 rebota_5: Rebota hacia arriba
+C 0x9e87 0xEA17 disparo: de quien
+C 0x9e8c refleja_5_hw: El del Hyper Wizard
+C 0x9e8e 0xE44B Gil: rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9e93 disparo_da: Le da a Gil
+C 0x9e96 rebota_5: Rebota hacia arriba
+C 0x9e99 0xE44B Gil: rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9e9e rebota_5: Rebota hacia arriba
+C 0x9ea3 disparo_da: Le da a Gil
+C 0x9ea6 rebota_5: Rebota hacia arriba
+C 0x9ea9 0xE44B Gil: rumbo (1 arriba, 3 derecha, 5 abajo, 7 izquierda)
+C 0x9eae rebota_5: Rebota hacia arriba
+C 0x9eb2 rebota_5: Rebota hacia arriba
+C 0x9eb4 disparo_da: Le da a Gil
+C 0x9eb7 efecto 0x7
+C 0x9eb9 pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0x9ebe 0xEA16 disparo: rumbo
+C 0x9ec7 x4
+C 0x9ec8 x8
+C 0x9ec9 x16
+C 0x9ed4 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0x9ed7 banco a
+C 0x9ed9 0x67FF mapper: ventana 0x4000
+C 0x9ee4 x2
+C 0x9ee5 x4
+C 0x9ee6 x8
+C 0x9eff rebota_dibujo_a: Ocho bytes
+C 0x9f02 banco 0
+C 0x9f03 0x67FF mapper: ventana 0x4000
+C 0x9f06 0xEA17 disparo: de quien
+C 0x9f0b disparo_pinta: Su sprite, el 31
+C 0x9f10 disparo_pinta: Su sprite, el 31
+C 0x9f15 disparo_pinta: Su sprite, el 31
+C 0x9f1a disparo_pinta: Su sprite, el 31
+C 0x9f1d 0xE706 ventana: X, en casillas
+C 0x9f20 0xEA12 disparo de un mago: Y
+C 0x9f29 ¿pasa del borde?
+C 0x9f2b disparo_muro_a: Con la vuelta
+C 0x9f2d da la vuelta: 64 casillas de alto
+C 0x9f30 0xEA13 disparo de un mago: X
+C 0x9f39 ¿pasa del borde?
+C 0x9f3b disparo_muro_b: La casilla de debajo
+C 0x9f3d da la vuelta: 128 casillas de ancho
+C 0x9f43 HL un bit a la derecha...
+C 0x9f4e disparo_pinta: Su sprite, el 31
+C 0x9f52 0xEA15 disparo en marcha
+C 0x9f57 0xEA12 disparo de un mago: Y
+C 0x9f5a disparo_pinta: Su sprite, el 31
+C 0x9f5e 0xEA15 disparo en marcha
+C 0x9f63 0xEA12 disparo de un mago: Y
+C 0x9f66 0xEA17 disparo: de quien
+C 0x9f6b da_mage: 10 de vida
+C 0x9f6f da_sorcerer: 10 y veneno
+C 0x9f73 da_druid: 10, y le quita los escudos y no le deja poner otros
+C 0x9f77 da_wizard: 10 y paralisis
+C 0x9f7b da_hyper_mage: 50 menos de vida maxima
+C 0x9f7f da_hyper_sorcerer: 50, veneno y paralisis
+C 0x9f83 da_hyper_druid: 50 y sin escudos
+C 0x9f85 da_hyper_wizard: 250
+C 0x9f8b quita_vida: Le quita DE
+C 0x9f8e disparo_pinta: Su sprite, el 31
+C 0x9f94 quita_vida: Le quita DE
+C 0x9f99 0xEA1F Gil envenenado
+C 0x9f9c disparo_pinta: Su sprite, el 31
+C 0x9fa2 quita_vida: Le quita DE
+C 0x9fa7 0xEA23 escudos anulados
+C 0x9fab 0xEA00 Shield
+C 0x9fae 0xEA02 Shield Redline
+C 0x9fb1 0xEA04 Shield Blueline
+C 0x9fb4 disparo_pinta: Su sprite, el 31
+C 0x9fba quita_vida: Le quita DE
+C 0x9fbf 0xEA20 Gil paralizado
+C 0x9fc2 disparo_pinta: Su sprite, el 31
+C 0x9fc8 quita_maxima: Le quita DE a la vida maxima de Gil
+C 0x9fcb disparo_pinta: Su sprite, el 31
+C 0x9fd1 quita_vida: Le quita DE
+C 0x9fd6 0xEA1F Gil envenenado
+C 0x9fd9 0xEA20 Gil paralizado
+C 0x9fdc disparo_pinta: Su sprite, el 31
+C 0x9fe2 quita_vida: Le quita DE
+C 0x9fe7 0xEA23 escudos anulados
+C 0x9feb 0xEA00 Shield
+C 0x9fee 0xEA02 Shield Redline
+C 0x9ff1 0xEA04 Shield Blueline
+C 0x9ff4 disparo_pinta: Su sprite, el 31
+C 0x9ffa quita_vida: Le quita DE
+C 0xa000 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xa003 0xEA12 disparo de un mago: Y
+C 0xa00c 0xE8D1 los ocho sprites de los hechizos
+C 0xa010 0xE9D1 sprites de los hechizos, para la VRAM
+C 0xa016 +0x00 en marcha
+C 0xa01a mueve_hechizos_b: A la rutina de su hechizo
+C 0xa022 m_siguiente: Su ficha
+C 0xa026 +0x05 hechizo
+C 0xa029 x2
+C 0xa034 +0x00 vive
+C 0xa037 +0x01 X, en casillas (0 a 127)
+C 0xa03f hechizo_anda: 2 puntos en su rumbo
+C 0xa042 m_vuelve: El siguiente
+C 0xa045 0xE7BC cuenta de cuadros
+C 0xa04a m_vuelve: El siguiente
+C 0xa04d +0x07 paso
+C 0xa053 +0x07 paso
+C 0xa058 m_fire_ball_a: Puesto
+C 0xa05c +0x03 dibujo
+C 0xa05f m_vuelve: El siguiente
+C 0xa062 hechizo_anda: 2 puntos en su rumbo
+C 0xa065 m_vuelve: El siguiente
+C 0xa068 hechizo_anda: 2 puntos en su rumbo
+C 0xa06b m_vuelve: El siguiente
+C 0xa06e 0xE7BC cuenta de cuadros
+C 0xa073 m_vuelve: El siguiente
+C 0xa076 +0x07 paso
+C 0xa07c m_disk_a: El que toca
+C 0xa080 +0x07 paso
+C 0xa086 m_disk_b: Puesto
+C 0xa08b m_disk_b: Puesto
+C 0xa08f +0x03 dibujo
+C 0xa092 m_vuelve: El siguiente
+C 0xa095 +0x07 paso
+C 0xa099 m_element_arde: Arde en su sitio
+C 0xa09b hechizo_anda: 2 puntos en su rumbo
+C 0xa09e m_vuelve: El siguiente
+C 0xa0a1 +0x08 cuenta
+C 0xa0a5 +0x08 cuenta
+C 0xa0aa m_element_prende: Se queda
+C 0xa0ac 0xE9F2 el boton A
+C 0xa0b0 m_vuelve: El siguiente
+C 0xa0b3 0xEB80 la barra
+C 0xa0ba +0x07 paso
+C 0xa0be +0x08 cuenta
+C 0xa0c2 m_vuelve: El siguiente
+C 0xa0c5 +0x08 cuenta
+C 0xa0cb m_element_arde_a: Dos dibujos
+C 0xa0ce +0x08 cuenta
+C 0xa0d3 x2
+C 0xa0d4 x4
+C 0xa0d5 x8: puntos
+C 0xa0d9 +0x06 que trozo es
+C 0xa0dd m_element_arde_b: La otra llama
+C 0xa0e2 +0x03 dibujo
+C 0xa0e5 +0x07 paso
+C 0xa0e9 +0x07 paso
+C 0xa0ee m_element_fondo: Si la ventana se mueve, ella con el suelo
+C 0xa0f1 +0x01 Y
+C 0xa0f5 m_element_pon: Puesta
+C 0xa0f8 0xE71A hay cuadro nuevo que ensenar
+C 0xa0fc m_element_pon: Puesta
+C 0xa0ff 0xE9F7 rumbo en que se mueve el fondo
+C 0xa103 m_el_1: Ki sube
+C 0xa106 m_el_2: Arriba y derecha
+C 0xa109 m_el_3: Derecha
+C 0xa10c m_el_4: Abajo y derecha
+C 0xa10f m_el_5: Abajo
+C 0xa112 m_el_6: Abajo e izquierda
+C 0xa115 m_el_7: Izquierda
+C 0xa118 m_el_8: Arriba e izquierda
+C 0xa11a m_element_pon: Puesta
+C 0xa121 m_element_corre: 8 puntos al contrario
+C 0xa127 m_element_corre: 8 puntos al contrario
+C 0xa12d m_element_corre: 8 puntos al contrario
+C 0xa133 m_element_corre: 8 puntos al contrario
+C 0xa139 m_element_corre: 8 puntos al contrario
+C 0xa13f m_element_corre: 8 puntos al contrario
+C 0xa145 m_element_corre: 8 puntos al contrario
+C 0xa14b +0x01 Y
+C 0xa14f +0x01 Y
+C 0xa152 +0x02 X
+C 0xa156 +0x02 X
+C 0xa159 +0x01 Y
+C 0xa15c +0x02 X
+C 0xa15f hechizo_pon: A la tabla de sprites, si no se sale
+C 0xa162 m_vuelve: El siguiente
+C 0xa165 +0x08 cuenta
+C 0xa169 +0x08 cuenta
+C 0xa16e m_press_fondo: Se mueve con el
+C 0xa171 +0x01 Y
+C 0xa175 m_press_pon: Puesta
+C 0xa178 0xE71A hay cuadro nuevo que ensenar
+C 0xa17c m_press_pon: Puesta
+C 0xa17f 0xE9F7 rumbo en que se mueve el fondo
+C 0xa183 m_pr_1: Ki sube
+C 0xa186 m_pr_2: Arriba y derecha
+C 0xa189 m_pr_3: Derecha
+C 0xa18c m_pr_4: Abajo y derecha
+C 0xa18f m_pr_5: Abajo
+C 0xa192 m_pr_6: Abajo e izquierda
+C 0xa195 m_pr_7: Izquierda
+C 0xa198 m_pr_8: Arriba e izquierda
+C 0xa19a m_press_pon: Puesta
+C 0xa1a1 m_press_corre: 8 puntos al contrario
+C 0xa1a7 m_press_corre: 8 puntos al contrario
+C 0xa1ad m_press_corre: 8 puntos al contrario
+C 0xa1b3 m_press_corre: 8 puntos al contrario
+C 0xa1b9 m_press_corre: 8 puntos al contrario
+C 0xa1bf m_press_corre: 8 puntos al contrario
+C 0xa1c5 m_press_corre: 8 puntos al contrario
+C 0xa1cb +0x01 Y
+C 0xa1cf +0x01 Y
+C 0xa1d2 +0x02 X
+C 0xa1d6 +0x02 X
+C 0xa1d9 +0x01 Y
+C 0xa1dc +0x02 X
+C 0xa1df hechizo_pon: A la tabla de sprites, si no se sale
+C 0xa1e2 m_vuelve: El siguiente
+C 0xa1e5 +0x0A cuadros quieto
+C 0xa1e9 m_ice: El hielo y el humo
+C 0xa1ec +0x0A cuadros quieto
+C 0xa1ef m_cloud_quieta: En su sitio
+C 0xa1f2 +0x09 quieto en su sitio
+C 0xa1f6 m_ice_anda: Anda
+C 0xa1f8 +0x01 Y
+C 0xa1fb +0x02 X
+C 0xa1fe hechizo_pon: A la tabla de sprites, si no se sale
+C 0xa201 m_ice_a: Fuera de la pantalla
+C 0xa204 hechizo_anda: 2 puntos en su rumbo
+C 0xa207 m_vuelve: El siguiente
+C 0xa20a +0x08 cuenta
+C 0xa20e +0x08 cuenta
+C 0xa213 m_ice_crece: 16 dibujos mas alla
+C 0xa217 m_ice_crece: 16 dibujos mas alla
+C 0xa21b m_ice_crece: 16 dibujos mas alla
+C 0xa21d m_ice_b: Dos dibujos que se alternan
+C 0xa21f +0x08 cuenta
+C 0xa223 m_ice_b: Dos dibujos que se alternan
+C 0xa226 +0x03 dibujo
+C 0xa22b +0x03 dibujo
+C 0xa22e +0x07 paso
+C 0xa234 +0x07 paso
+C 0xa237 +0x03 dibujo
+C 0xa23c m_ice_c: Puesto
+C 0xa241 +0x03 dibujo
+C 0xa244 m_vuelve: El siguiente
+C 0xa247 +0x07 paso
+C 0xa24b m_explosion_crece: Diez cuadros
+C 0xa24d hechizo_anda: 2 puntos en su rumbo
+C 0xa250 m_vuelve: El siguiente
+C 0xa253 +0x08 cuenta
+C 0xa257 +0x08 cuenta
+C 0xa25c m_explosion_ya: Cada trozo a su esquina
+C 0xa25e 0xE9F2 el boton A
+C 0xa262 m_vuelve: El siguiente
+C 0xa265 0xEB80 la barra
+C 0xa269 m_vuelve: El siguiente
+C 0xa26c +0x07 paso
+C 0xa270 +0x08 cuenta
+C 0xa274 +0x06 que trozo es
+C 0xa277 +0x01 Y
+C 0xa27a +0x02 X
+C 0xa27e m_ex_der: Arriba a la derecha
+C 0xa281 m_ex_abajo: Abajo a la izquierda
+C 0xa284 m_ex_abajo_der: Abajo a la derecha
+C 0xa289 +0x02 X
+C 0xa28f +0x01 Y
+C 0xa292 m_vuelve: El siguiente
+C 0xa298 +0x02 X
+C 0xa29e +0x01 Y
+C 0xa2a1 m_vuelve: El siguiente
+C 0xa2a7 +0x02 X
+C 0xa2ad +0x01 Y
+C 0xa2b0 m_vuelve: El siguiente
+C 0xa2b6 +0x02 X
+C 0xa2bc +0x01 Y
+C 0xa2bf m_vuelve: El siguiente
+C 0xa2c2 +0x08 cuenta
+C 0xa2c6 +0x08 cuenta
+C 0xa2cb m_explosion_fin: Se acabo
+C 0xa2cf x2
+C 0xa2d0 x4
+C 0xa2d1 x8
+C 0xa2d2 x16
+C 0xa2d6 +0x06 que trozo es
+C 0xa2dc m_explosion_a: El dibujo de su trozo
+C 0xa2e1 m_explosion_a: El dibujo de su trozo
+C 0xa2e6 m_explosion_a: El dibujo de su trozo
+C 0xa2ec +0x03 dibujo
+C 0xa2ef m_explosion_pon: Puesto
+C 0xa2f2 +0x01 Y
+C 0xa2f6 +0x01 Y
+C 0xa2f9 +0x02 X
+C 0xa2fc hechizo_pon: A la tabla de sprites, si no se sale
+C 0xa2ff m_vuelve: El siguiente
+C 0xa303 +0x07 paso
+C 0xa307 +0x07 paso
+C 0xa30c m_thunder_fin: Repone los colores y los sprites del pie
+C 0xa30e +0x08 cuenta
+C 0xa314 m_thunder_a: Cuatro dibujos
+C 0xa317 +0x08 cuenta
+C 0xa31d x2
+C 0xa31e x4
+C 0xa31f x8
+C 0xa320 x16
+C 0xa321 x32
+C 0xa32d pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xa342 m_thunder_b: Ocho bytes
+C 0xa34a m_hay: Hay alguno
+C 0xa34e 0xE9F9 Thunder Bolt en marcha
+C 0xa354 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xa35f m_thunder_d: Uno
+C 0xa362 m_thunder_c: 384 bytes
+C 0xa364 m_hay: Hay alguno
+C 0xa367 +0x00 en marcha
+C 0xa36e pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xa377 m_th_col_a: Como en b00
+C 0xa383 m_th_col_c: Ocho lineas
+C 0xa389 m_th_col_d: Y otras ocho
+C 0xa38c m_th_col_b: Cuatro de dos colores
+C 0xa395 m_th_col_e: Los del hechizo
+C 0xa397 color 23
+C 0xa399 16 lineas
+C 0xa39d m_th_col_f: Uno mas
+C 0xa39f 0xE72B tabla de sprites del marcador
+C 0xa3aa fila_de_sprites_b1: B sprites a la altura E, desde X = A, de 16 en 16
+C 0xa3b3 fila_de_sprites_b1: B sprites a la altura E, desde X = A, de 16 en 16
+C 0xa3bc fila_de_sprites_b1: B sprites a la altura E, desde X = A, de 16 en 16
+C 0xa3c5 fila_de_sprites_b1: B sprites a la altura E, desde X = A, de 16 en 16
+C 0xa3cb pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xa3ce 0xE72B tabla de sprites del marcador
+C 0xa3db m_th_col_g: 11 sprites fuera de la vista
+C 0xa3de 0xE9F9 Thunder Bolt en marcha
+C 0xa3e2 m_a_la_vram: Los 8 sprites a la VRAM, si hay alguno
+C 0xa3f2 fila_de_sprites_b1: B sprites a la altura E, desde X = A, de 16 en 16
+C 0xa3f5 +0x06 que trozo es
+C 0xa3fb m_escudo_a: El dibujo de su trozo
+C 0xa400 m_escudo_a: El dibujo de su trozo
+C 0xa405 m_escudo_a: El dibujo de su trozo
+C 0xa409 +0x08 cuenta
+C 0xa40f m_escudo_b: Dos dibujos que se alternan
+C 0xa412 +0x08 cuenta
+C 0xa417 m_escudo_pon: Puesto
+C 0xa419 x2
+C 0xa41a x4
+C 0xa41b x8
+C 0xa41c x16
+C 0xa41e +0x03 dibujo
+C 0xa421 +0x01 Y
+C 0xa424 +0x02 X
+C 0xa427 hechizo_pon: A la tabla de sprites, si no se sale
+C 0xa42a m_vuelve: El siguiente
+C 0xa434 mueve_hechizos_a: Uno
+C 0xa439 0xE9F8 hay sprites de hechizos
+C 0xa43c m_fin: Repone el banco
+C 0xa450 0xE9D1 sprites de los hechizos, para la VRAM
+C 0xa465 m_a_la_vram_a: Ocho bytes
+C 0xa46a 0xE9F8 hay sprites de hechizos
+C 0xa46d banco 0
+C 0xa46e 0x67FF mapper: ventana 0x4000
+C 0xa471 0xE71A hay cuadro nuevo que ensenar
+C 0xa477 0xE9F7 rumbo en que se mueve el fondo
+C 0xa47b +0x01 Y
+C 0xa47e +0x02 X
+C 0xa481 +0x04 rumbo
+C 0xa485 h_anda_1: Arriba
+C 0xa488 h_anda_2: Arriba y derecha
+C 0xa48b h_anda_3: Derecha
+C 0xa48e h_anda_4: Abajo y derecha
+C 0xa491 h_anda_5: Abajo
+C 0xa494 h_anda_6: Abajo e izquierda
+C 0xa497 h_anda_7: Izquierda
+C 0xa49d h_anda_pon: Su sitio nuevo
+C 0xa4a2 h_anda_pon: Su sitio nuevo
+C 0xa4a9 h_anda_pon: Su sitio nuevo
+C 0xa4ae h_anda_pon: Su sitio nuevo
+C 0xa4b5 h_anda_pon: Su sitio nuevo
+C 0xa4ba h_anda_pon: Su sitio nuevo
+C 0xa4c1 h_anda_pon: Su sitio nuevo
+C 0xa4c6 +0x01 Y
+C 0xa4c9 +0x02 X
+C 0xa4cf hechizo_pon_a: Y, X y dibujo
+C 0xa4d3 hechizo_fuera: Se sale
+C 0xa4d8 hechizo_fuera: Se sale
+C 0xa4dd +0x03 dibujo
+C 0xa4e7 +0x00 en marcha
+C 0xa571 0xEB7F marcas puestas
+C 0xa576 sin_efecto: Fin de todos
+C 0xa579 0xE40E hechizo elegido
+C 0xa57c x2
+C 0xa589 efecto 0x5
+C 0xa58b pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0xa58e ficha_libre: HL = una ficha de sprite libre
+C 0xa591 sin_efecto: Fin de todos
+C 0xa5a2 0xE42B Ki: rumbo
+C 0xa5b0 0xE8D1 los ocho sprites de los hechizos
+C 0xa5b4 su desplazamiento
+C 0xa5b6 la tabla de colores de los sprites
+C 0xa5bb pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xa5be color 28
+C 0xa5c0 16 lineas
+C 0xa5c4 h00_fire_ball_A5C2
+C 0xa5c6 sin_efecto: Fin de todos
+C 0xa5c9 efecto 0x5
+C 0xa5cb pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0xa5ce ficha_libre: HL = una ficha de sprite libre
+C 0xa5d1 sin_efecto: Fin de todos
+C 0xa5e2 0xE42B Ki: rumbo
+C 0xa5ed 0xE8D1 los ocho sprites de los hechizos
+C 0xa5f1 su desplazamiento
+C 0xa5f3 la tabla de colores de los sprites
+C 0xa5f8 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xa603 h01_flying_disk_A601
+C 0xa609 h01_flying_disk_A607
+C 0xa60b sin_efecto: Fin de todos
+C 0xa60e efecto 0x5
+C 0xa610 pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0xa613 ficha_libre: HL = una ficha de sprite libre
+C 0xa616 sin_efecto: Fin de todos
+C 0xa627 0xE42B Ki: rumbo
+C 0xa635 0xE8D1 los ocho sprites de los hechizos
+C 0xa639 su desplazamiento
+C 0xa63b la tabla de colores de los sprites
+C 0xa640 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xa643 color 2f
+C 0xa645 16 lineas
+C 0xa649 h02_lightning_bolt_A647
+C 0xa64b sin_efecto: Fin de todos
+C 0xa64e efecto 0x5
+C 0xa650 pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0xa653 hay_dos: ¿Quedan dos libres?
+C 0xa656 sin_efecto: Fin de todos
+C 0xa659 ficha_libre: HL = una ficha de sprite libre
+C 0xa66a 0xE42B Ki: rumbo
+C 0xa67b 0xE8D1 los ocho sprites de los hechizos
+C 0xa67f su desplazamiento
+C 0xa681 la tabla de colores de los sprites
+C 0xa686 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xa689 color 28
+C 0xa68b 16 lineas
+C 0xa68f h03_fire_element_A68D
+C 0xa691 ficha_libre: HL = una ficha de sprite libre
+C 0xa6a2 0xE42B Ki: rumbo
+C 0xa6b3 0xE8D1 los ocho sprites de los hechizos
+C 0xa6b7 su desplazamiento
+C 0xa6b9 la tabla de colores de los sprites
+C 0xa6be pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xa6c1 color 25
+C 0xa6c3 16 lineas
+C 0xa6c7 h03_fire_element_A6C5
+C 0xa6c9 sin_efecto: Fin de todos
+C 0xa6cd 0xE9F7 rumbo en que se mueve el fondo
+C 0xa6d0 0xE466 los 21 enemigos (0x20 bytes cada uno)
+C 0xa6d7 +0x00 vive
+C 0xa6db press_sig: El siguiente enemigo
+C 0xa6de +0x0F fuera de la ventana
+C 0xa6e2 press_sig: El siguiente enemigo
+C 0xa6e5 +0x0B clase
+C 0xa6ea press_sig: El siguiente enemigo
+C 0xa6ef press_sig: El siguiente enemigo
+C 0xa6f4 press_vampiro: Un vampiro
+C 0xa6f9 press_slime: Un slime
+C 0xa6fe press_murcielago: Un murcielago
+C 0xa703 press_serpiente: Una serpiente
+C 0xa708 press_mage: El Mage, si se ve
+C 0xa70d press_blue_knight: Un Blue Knight
+C 0xa710 press_sig: El siguiente enemigo
+C 0xa713 +0x00 vive
+C 0xa717 +0x12 experiencia, bajo
+C 0xa71a +0x13 experiencia, alto
+C 0xa71f gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0xa722 hay_dos: ¿Quedan dos libres?
+C 0xa725 press_sig: El siguiente enemigo
+C 0xa728 huella: La mitad de la huella que deja uno grande
+C 0xa72b press_sig: El siguiente enemigo
+C 0xa731 huella: La mitad de la huella que deja uno grande
+C 0xa737 press_vampiro_a: La segunda mitad no cabe
+C 0xa73d press_sig: El siguiente enemigo
+C 0xa743 press_sig: El siguiente enemigo
+C 0xa746 ficha_libre: HL = una ficha de sprite libre
+C 0xa751 +0x02 Y, en casillas (0 a 63)
+C 0xa755 huella_a: Y
+C 0xa75b x2
+C 0xa75c x4
+C 0xa75d x8: puntos
+C 0xa760 +0x01 X, en casillas (0 a 127)
+C 0xa764 huella_c: x 8
+C 0xa768 huella_b: X
+C 0xa76b huella_c: x 8
+C 0xa76f x2
+C 0xa770 x4
+C 0xa771 x8: puntos
+C 0xa772 huella_d: Nunca 0
+C 0xa789 0xE8D1 los ocho sprites de los hechizos
+C 0xa78d su desplazamiento
+C 0xa78f la tabla de colores de los sprites
+C 0xa797 +0x0B clase
+C 0xa79d huella_color: De ese color
+C 0xa7a2 huella_color: De ese color
+C 0xa7a7 huella_color: De ese color
+C 0xa7b0 huella_color_a: Una linea
+C 0xa7b4 +0x00 vive
+C 0xa7ba gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0xa7bd hay_dos: ¿Quedan dos libres?
+C 0xa7c0 press_sig: El siguiente enemigo
+C 0xa7c3 huella_slime: Lo mismo, con sus colores
+C 0xa7c6 press_sig: El siguiente enemigo
+C 0xa7cc huella_slime: Lo mismo, con sus colores
+C 0xa7d2 press_slime_a: La segunda mitad no cabe
+C 0xa7d8 press_sig: El siguiente enemigo
+C 0xa7de press_sig: El siguiente enemigo
+C 0xa7e1 ficha_libre: HL = una ficha de sprite libre
+C 0xa7e8 0xE706 ventana: X, en casillas
+C 0xa7ec +0x02 Y, en casillas (0 a 63)
+C 0xa7f0 huella_slime_a: Y
+C 0xa7f6 x2
+C 0xa7f7 x4
+C 0xa7f8 x8: puntos
+C 0xa7fb +0x01 X, en casillas (0 a 127)
+C 0xa7ff huella_slime_c: x 8
+C 0xa803 huella_slime_b: X
+C 0xa806 huella_slime_c: x 8
+C 0xa80a x2
+C 0xa80b x4
+C 0xa80c x8: puntos
+C 0xa80d huella_slime_d: Nunca 0
+C 0xa824 0xE8D1 los ocho sprites de los hechizos
+C 0xa828 su desplazamiento
+C 0xa82a la tabla de colores de los sprites
+C 0xa82f pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xa832 +0x0B clase
+C 0xa839 huella_slime_e: De ese color
+C 0xa83e huella_slime_e: De ese color
+C 0xa843 huella_slime_e: De ese color
+C 0xa848 huella_slime_e: De ese color
+C 0xa84d huella_slime_e: De ese color
+C 0xa852 huella_slime_e: De ese color
+C 0xa857 huella_slime_e: De ese color
+C 0xa860 huella_slime_f: Una linea
+C 0xa864 +0x00 vive
+C 0xa86a gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0xa86d ficha_libre: HL = una ficha de sprite libre
+C 0xa870 press_sig: El siguiente enemigo
+C 0xa877 0xE706 ventana: X, en casillas
+C 0xa87b +0x02 Y, en casillas (0 a 63)
+C 0xa87f press_mur_a: Y
+C 0xa885 x2
+C 0xa886 x4
+C 0xa887 x8: puntos
+C 0xa88a +0x01 X, en casillas (0 a 127)
+C 0xa88e press_mur_c: x 8
+C 0xa892 press_mur_b: X
+C 0xa895 press_mur_c: x 8
+C 0xa899 x2
+C 0xa89a x4
+C 0xa89b x8: puntos
+C 0xa89c press_mur_d: Su ficha
+C 0xa8b4 0xE8D1 los ocho sprites de los hechizos
+C 0xa8b8 su desplazamiento
+C 0xa8ba la tabla de colores de los sprites
+C 0xa8bf pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xa8c2 +0x0B clase
+C 0xa8c9 press_mur_e: De ese color
+C 0xa8ce press_mur_e: De ese color
+C 0xa8d3 press_mur_e: De ese color
+C 0xa8dc press_mur_f: Una linea
+C 0xa8de press_sig: El siguiente enemigo
+C 0xa8e1 +0x00 vive
+C 0xa8e7 gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0xa8ea ficha_libre: HL = una ficha de sprite libre
+C 0xa8ed press_sig: El siguiente enemigo
+C 0xa8f4 0xE706 ventana: X, en casillas
+C 0xa8f8 +0x02 Y, en casillas (0 a 63)
+C 0xa8fc press_ser_a: Y
+C 0xa902 x2
+C 0xa903 x4
+C 0xa904 x8: puntos
+C 0xa907 +0x01 X, en casillas (0 a 127)
+C 0xa90b press_ser_c: x 8
+C 0xa90f press_ser_b: X
+C 0xa912 press_ser_c: x 8
+C 0xa916 x2
+C 0xa917 x4
+C 0xa918 x8: puntos
+C 0xa919 press_ser_d: Su ficha
+C 0xa931 0xE8D1 los ocho sprites de los hechizos
+C 0xa935 su desplazamiento
+C 0xa937 la tabla de colores de los sprites
+C 0xa93c pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xa93f +0x0B clase
+C 0xa946 press_ser_e: De ese color
+C 0xa94b press_ser_e: De ese color
+C 0xa950 press_ser_e: De ese color
+C 0xa959 press_ser_f: Una linea
+C 0xa95b press_sig: El siguiente enemigo
+C 0xa95e +0x07 estado
+C 0xa962 press_sig: El siguiente enemigo
+C 0xa965 +0x00 vive
+C 0xa96b gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0xa96e hay_dos: ¿Quedan dos libres?
+C 0xa971 press_sig: El siguiente enemigo
+C 0xa974 huella_mage: Como la del vampiro
+C 0xa977 press_sig: El siguiente enemigo
+C 0xa97d huella_mage: Como la del vampiro
+C 0xa983 press_mage_a: La segunda mitad no cabe
+C 0xa989 press_sig: El siguiente enemigo
+C 0xa98f press_sig: El siguiente enemigo
+C 0xa992 ficha_libre: HL = una ficha de sprite libre
+C 0xa999 0xE706 ventana: X, en casillas
+C 0xa99d +0x02 Y, en casillas (0 a 63)
+C 0xa9a1 huella_mage_a: Y
+C 0xa9a7 x2
+C 0xa9a8 x4
+C 0xa9a9 x8: puntos
+C 0xa9ac +0x01 X, en casillas (0 a 127)
+C 0xa9b0 huella_mage_c: x 8
+C 0xa9b4 huella_mage_b: X
+C 0xa9b7 huella_mage_c: x 8
+C 0xa9bb x2
+C 0xa9bc x4
+C 0xa9bd x8: puntos
+C 0xa9be huella_mage_d: Nunca 0
+C 0xa9d5 0xE8D1 los ocho sprites de los hechizos
+C 0xa9d9 su desplazamiento
+C 0xa9db la tabla de colores de los sprites
+C 0xa9e0 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xa9e3 color 24
+C 0xa9e5 16 lineas
+C 0xa9e9 huella_mage_e: Una linea
+C 0xa9ed +0x00 vive
+C 0xa9f3 gana_experiencia: Suma DE a la experiencia de Ki y pide el efecto A
+C 0xa9f6 hay_dos: ¿Quedan dos libres?
+C 0xa9f9 press_sig: El siguiente enemigo
+C 0xa9fd huella_bk: Como la del vampiro
+C 0xaa00 press_sig: El siguiente enemigo
+C 0xaa06 huella_bk: Como la del vampiro
+C 0xaa0c press_bk_a: La segunda mitad no cabe
+C 0xaa12 press_sig: El siguiente enemigo
+C 0xaa18 press_sig: El siguiente enemigo
+C 0xaa1b ficha_libre: HL = una ficha de sprite libre
+C 0xaa22 0xE706 ventana: X, en casillas
+C 0xaa26 +0x02 Y, en casillas (0 a 63)
+C 0xaa2a huella_bk_a: Y
+C 0xaa30 x2
+C 0xaa31 x4
+C 0xaa32 x8: puntos
+C 0xaa35 +0x01 X, en casillas (0 a 127)
+C 0xaa39 huella_bk_c: x 8
+C 0xaa3d huella_bk_b: X
+C 0xaa40 huella_bk_c: x 8
+C 0xaa44 x2
+C 0xaa45 x4
+C 0xaa46 x8: puntos
+C 0xaa47 huella_bk_d: Nunca 0
+C 0xaa5e 0xE8D1 los ocho sprites de los hechizos
+C 0xaa62 su desplazamiento
+C 0xaa64 la tabla de colores de los sprites
+C 0xaa69 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xaa6c color 27
+C 0xaa6e 16 lineas
+C 0xaa72 huella_bk_e: Una linea
+C 0xaa7d press_a: Uno, si esta en la ventana
+C 0xaa80 sin_efecto: Fin de todos
+C 0xaa83 efecto 0x5
+C 0xaa85 pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0xaa88 ficha_libre: HL = una ficha de sprite libre
+C 0xaa8b sin_efecto: Fin de todos
+C 0xaa9c 0xE42B Ki: rumbo
+C 0xaaad 0xE8D1 los ocho sprites de los hechizos
+C 0xaab1 su desplazamiento
+C 0xaab3 la tabla de colores de los sprites
+C 0xaab8 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xaabb color 2f
+C 0xaabd 16 lineas
+C 0xaac1 h05_spark_AABF
+C 0xaac3 sin_efecto: Fin de todos
+C 0xaac6 efecto 0x5
+C 0xaac8 pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0xaacb hay_cuatro: ¿Quedan cuatro?
+C 0xaace sin_efecto: Fin de todos
+C 0xaad1 ficha_libre: HL = una ficha de sprite libre
+C 0xaae2 0xE42B Ki: rumbo
+C 0xaaf6 0xE8D1 los ocho sprites de los hechizos
+C 0xaafa su desplazamiento
+C 0xaafc la tabla de colores de los sprites
+C 0xab01 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xab04 color 22
+C 0xab06 16 lineas
+C 0xab0a h06_ice_breath_AB08
+C 0xab0c ficha_libre: HL = una ficha de sprite libre
+C 0xab1d 0xE42B Ki: rumbo
+C 0xab31 0xE8D1 los ocho sprites de los hechizos
+C 0xab35 su desplazamiento
+C 0xab37 la tabla de colores de los sprites
+C 0xab3c pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xab3f color 22
+C 0xab41 16 lineas
+C 0xab45 h06_ice_breath_AB43
+C 0xab47 ficha_libre: HL = una ficha de sprite libre
+C 0xab58 0xE42B Ki: rumbo
+C 0xab6c 0xE8D1 los ocho sprites de los hechizos
+C 0xab70 su desplazamiento
+C 0xab72 la tabla de colores de los sprites
+C 0xab77 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xab7a color 22
+C 0xab7c 16 lineas
+C 0xab80 h06_ice_breath_AB7E
+C 0xab82 ficha_libre: HL = una ficha de sprite libre
+C 0xab93 0xE42B Ki: rumbo
+C 0xaba7 0xE8D1 los ocho sprites de los hechizos
+C 0xabab su desplazamiento
+C 0xabad la tabla de colores de los sprites
+C 0xabb2 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xabb5 color 22
+C 0xabb7 16 lineas
+C 0xabbb h06_ice_breath_ABB9
+C 0xabbd sin_efecto: Fin de todos
+C 0xabc3 0xE453 vida de Gil (BCD, alto)
+C 0xabc8 en BCD
+C 0xabcc en BCD
+C 0xabce sin_efecto: Fin de todos
+C 0xabd1 0xE453 vida de Gil (BCD, alto)
+C 0xabd4 0xE44E vida maxima de Gil (BCD)
+C 0xabd9 en BCD
+C 0xabdd en BCD
+C 0xabdf sin_efecto: Fin de todos
+C 0xabe2 0xE44E vida maxima de Gil (BCD)
+C 0xabe5 escribe_vidas: Las dos vidas, al marcador
+C 0xabea 0xE9FC Heat Body: destello
+C 0xabed sin_efecto: Fin de todos
+C 0xabf0 efecto 0x5
+C 0xabf2 pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0xabf5 hay_cuatro: ¿Quedan cuatro?
+C 0xabf8 sin_efecto: Fin de todos
+C 0xabfb ficha_libre: HL = una ficha de sprite libre
+C 0xac0c 0xE42B Ki: rumbo
+C 0xac1d 0xE8D1 los ocho sprites de los hechizos
+C 0xac21 su desplazamiento
+C 0xac23 la tabla de colores de los sprites
+C 0xac28 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xac2b color 28
+C 0xac2d 16 lineas
+C 0xac31 h08_fire_explosion_AC2F
+C 0xac33 ficha_libre: HL = una ficha de sprite libre
+C 0xac44 0xE42B Ki: rumbo
+C 0xac55 0xE8D1 los ocho sprites de los hechizos
+C 0xac59 su desplazamiento
+C 0xac5b la tabla de colores de los sprites
+C 0xac60 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xac63 color 28
+C 0xac65 16 lineas
+C 0xac69 h08_fire_explosion_AC67
+C 0xac6b ficha_libre: HL = una ficha de sprite libre
+C 0xac7c 0xE42B Ki: rumbo
+C 0xac8d 0xE8D1 los ocho sprites de los hechizos
+C 0xac91 su desplazamiento
+C 0xac93 la tabla de colores de los sprites
+C 0xac98 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xac9b color 28
+C 0xac9d 16 lineas
+C 0xaca1 h08_fire_explosion_AC9F
+C 0xaca3 ficha_libre: HL = una ficha de sprite libre
+C 0xacb4 0xE42B Ki: rumbo
+C 0xacc5 0xE8D1 los ocho sprites de los hechizos
+C 0xacc9 su desplazamiento
+C 0xaccb la tabla de colores de los sprites
+C 0xacd0 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xacd3 color 28
+C 0xacd5 16 lineas
+C 0xacd9 h08_fire_explosion_ACD7
+C 0xacdb sin_efecto: Fin de todos
+C 0xacde 0xE9F9 Thunder Bolt en marcha
+C 0xace2 sin_efecto: Fin de todos
+C 0xace7 0xE9F9 Thunder Bolt en marcha
+C 0xacea efecto 0x4
+C 0xacec pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0xacef hay_cuatro: ¿Quedan cuatro?
+C 0xacf2 sin_efecto: Fin de todos
+C 0xacf5 ficha_libre: HL = una ficha de sprite libre
+C 0xad0c 0xE466 los 21 enemigos (0x20 bytes cada uno)
+C 0xad13 +0x00 vive
+C 0xad17 thunder_sig: El siguiente
+C 0xad1a +0x0F fuera de la ventana
+C 0xad1e thunder_sig: El siguiente
+C 0xad21 +0x0B clase
+C 0xad26 thunder_sig: El siguiente
+C 0xad2a thunder_mata: Muerto
+C 0xad2e thunder_sig: El siguiente
+C 0xad32 thunder_mata: Muerto
+C 0xad36 thunder_sig: El siguiente
+C 0xad38 +0x00 vive
+C 0xad3c +0x12 experiencia, bajo
+C 0xad3f +0x13 experiencia, alto
+C 0xad42 0xE43B experiencia ganada en el piso
+C 0xad46 thunder_exp: Como mucho 65.535
+C 0xad4b 0xE43B experiencia ganada en el piso
+C 0xad54 thunder_a: Uno de los 21
+C 0xad56 sin_efecto: Fin de todos
+C 0xad59 efecto 0x5
+C 0xad5b pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0xad5e hay_cuatro: ¿Quedan cuatro?
+C 0xad61 sin_efecto: Fin de todos
+C 0xad64 ficha_libre: HL = una ficha de sprite libre
+C 0xad75 0xE42B Ki: rumbo
+C 0xad8e 0xE8D1 los ocho sprites de los hechizos
+C 0xad92 su desplazamiento
+C 0xad94 la tabla de colores de los sprites
+C 0xad99 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xad9c color 21
+C 0xad9e 16 lineas
+C 0xada2 h0A_killer_cloud_ADA0
+C 0xada4 ficha_libre: HL = una ficha de sprite libre
+C 0xadb5 0xE42B Ki: rumbo
+C 0xadce 0xE8D1 los ocho sprites de los hechizos
+C 0xadd2 su desplazamiento
+C 0xadd4 la tabla de colores de los sprites
+C 0xadd9 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xaddc color 21
+C 0xadde 16 lineas
+C 0xade2 h0A_killer_cloud_ADE0
+C 0xade4 ficha_libre: HL = una ficha de sprite libre
+C 0xadf5 0xE42B Ki: rumbo
+C 0xae0e 0xE8D1 los ocho sprites de los hechizos
+C 0xae12 su desplazamiento
+C 0xae14 la tabla de colores de los sprites
+C 0xae19 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xae1c color 21
+C 0xae1e 16 lineas
+C 0xae22 h0A_killer_cloud_AE20
+C 0xae24 ficha_libre: HL = una ficha de sprite libre
+C 0xae35 0xE42B Ki: rumbo
+C 0xae4e 0xE8D1 los ocho sprites de los hechizos
+C 0xae52 su desplazamiento
+C 0xae54 la tabla de colores de los sprites
+C 0xae59 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xae5c color 21
+C 0xae5e 16 lineas
+C 0xae62 h0A_killer_cloud_AE60
+C 0xae64 sin_efecto: Fin de todos
+C 0xae67 efecto 0x5
+C 0xae69 pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0xae6f gasta_mp: Le quita DE a la MP de Ki
+C 0xae72 ficha_libre: HL = una ficha de sprite libre
+C 0xae75 sin_efecto: Fin de todos
+C 0xae86 0xE42B Ki: rumbo
+C 0xae91 0xE8D1 los ocho sprites de los hechizos
+C 0xae95 su desplazamiento
+C 0xae97 la tabla de colores de los sprites
+C 0xae9c pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xae9f color 2f
+C 0xaea1 16 lineas
+C 0xaea5 h0B_death_spell_AEA3
+C 0xaea7 sin_efecto: Fin de todos
+C 0xaeaf escudo_pon: Suma HL al aguante
+C 0xaeb7 escudo_pon: Suma HL al aguante
+C 0xaebf 0xE436 aguante del escudo (BCD bajo)
+C 0xaec3 en BCD
+C 0xaec5 0xE435 aguante del escudo (BCD alto)
+C 0xaec9 en BCD
+C 0xaecb 0xE435 aguante del escudo (BCD alto)
+C 0xaed0 escudo_dibujo: Si no lo tenia ya, sus cuatro sprites
+C 0xaed8 sin acarreo
+C 0xaedb escudo_dibujo: Si no lo tenia ya, sus cuatro sprites
+C 0xaee0 0xE435 aguante del escudo (BCD alto)
+C 0xaee3 0xE9FA escudo en marcha
+C 0xaee7 sin_efecto: Fin de todos
+C 0xaeea hay_cuatro: ¿Quedan cuatro?
+C 0xaeed sin_efecto: Fin de todos
+C 0xaef2 0xE9FA escudo en marcha
+C 0xaef5 ficha_libre: HL = una ficha de sprite libre
+C 0xaef8 0xE437 ficha del escudo
+C 0xaf09 0xE42B Ki: rumbo
+C 0xaf1a 0xE8D1 los ocho sprites de los hechizos
+C 0xaf1e su desplazamiento
+C 0xaf20 la tabla de colores de los sprites
+C 0xaf25 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xaf28 0xE435 aguante del escudo (BCD alto)
+C 0xaf2e escudo_color_1: Azul, o rojo si aguanta menos de 100
+C 0xaf30 color 25
+C 0xaf32 16 lineas
+C 0xaf36 escudo_color_1_AF34
+C 0xaf38 ficha_libre: HL = una ficha de sprite libre
+C 0xaf49 0xE42B Ki: rumbo
+C 0xaf5a 0xE8D1 los ocho sprites de los hechizos
+C 0xaf5e su desplazamiento
+C 0xaf60 la tabla de colores de los sprites
+C 0xaf65 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xaf68 0xE435 aguante del escudo (BCD alto)
+C 0xaf6e escudo_color_2: Lo mismo
+C 0xaf70 color 25
+C 0xaf72 16 lineas
+C 0xaf76 escudo_color_2_AF74
+C 0xaf78 ficha_libre: HL = una ficha de sprite libre
+C 0xaf89 0xE42B Ki: rumbo
+C 0xaf9a 0xE8D1 los ocho sprites de los hechizos
+C 0xaf9e su desplazamiento
+C 0xafa0 la tabla de colores de los sprites
+C 0xafa5 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xafa8 0xE435 aguante del escudo (BCD alto)
+C 0xafae escudo_color_3: Lo mismo
+C 0xafb0 color 25
+C 0xafb2 16 lineas
+C 0xafb6 escudo_color_3_AFB4
+C 0xafb8 ficha_libre: HL = una ficha de sprite libre
+C 0xafc9 0xE42B Ki: rumbo
+C 0xafda 0xE8D1 los ocho sprites de los hechizos
+C 0xafde su desplazamiento
+C 0xafe0 la tabla de colores de los sprites
+C 0xafe5 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xafe8 0xE435 aguante del escudo (BCD alto)
+C 0xafee escudo_color_4: Lo mismo
+C 0xaff0 color 25
+C 0xaff2 16 lineas
+C 0xaff6 escudo_color_4_AFF4
+C 0xaff8 sin_efecto: Fin de todos
+C 0xaffb efecto 0x4
+C 0xaffd pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0xb003 gasta_mp: Le quita DE a la MP de Ki
+C 0xb006 0xE466 los 21 enemigos (0x20 bytes cada uno)
+C 0xb00d +0x00 vive
+C 0xb010 big_burn_sig: El siguiente
+C 0xb013 +0x0F fuera de la ventana
+C 0xb017 big_burn_sig: El siguiente
+C 0xb01a +0x0B clase
+C 0xb01f big_burn_mata: Muerto
+C 0xb023 big_burn_mata: Muerto
+C 0xb027 big_burn_sig: El siguiente
+C 0xb02b big_burn_mata: Muerto
+C 0xb02f big_burn_sig: El siguiente
+C 0xb033 big_burn_mata: Muerto
+C 0xb037 big_burn_sig: El siguiente
+C 0xb039 +0x00 vive
+C 0xb03d +0x12 experiencia, bajo
+C 0xb040 +0x13 experiencia, alto
+C 0xb043 0xE43B experiencia ganada en el piso
+C 0xb047 big_burn_exp: Como mucho 65.535
+C 0xb04c 0xE43B experiencia ganada en el piso
+C 0xb056 big_burn_a: Uno de los 21
+C 0xb05b 0xE9FB Big Burn: destello
+C 0xb05e sin_efecto: Fin de todos
+C 0xb065 sin_efecto: Fin de todos
+C 0xb06a 0xEA00 Shield
+C 0xb06d sin_efecto: Fin de todos
+C 0xb072 0xEA01 Reflect Spell I
+C 0xb075 sin_efecto: Fin de todos
+C 0xb078 0xEA23 escudos anulados
+C 0xb07c sin_efecto: Fin de todos
+C 0xb081 0xEA02 Shield Redline
+C 0xb084 sin_efecto: Fin de todos
+C 0xb089 0xEA03 Reflect Spell II
+C 0xb08c sin_efecto: Fin de todos
+C 0xb08f 0xEA23 escudos anulados
+C 0xb093 sin_efecto: Fin de todos
+C 0xb098 0xEA04 Shield Blueline
+C 0xb09b sin_efecto: Fin de todos
+C 0xb0a0 0xEA05 High Speed
+C 0xb0a3 sin_efecto: Fin de todos
+C 0xb0a6 0xEA06 Sleep
+C 0xb0ac 0xEA06 Sleep
+C 0xb0af sin_efecto: Fin de todos
+C 0xb0b4 0xEA07 Silence: nadie la lee
+C 0xb0b8 0xEA0A Wizard Lock
+C 0xb0bb sin_efecto: Fin de todos
+C 0xb0be efecto 0x5
+C 0xb0c0 pide_efecto: Efecto A, si no es el que ya esta pedido
+C 0xb0c3 hay_cuatro: ¿Quedan cuatro?
+C 0xb0c6 sin_efecto: Fin de todos
+C 0xb0c9 ficha_libre: HL = una ficha de sprite libre
+C 0xb0da 0xE42B Ki: rumbo
+C 0xb0ee 0xE8D1 los ocho sprites de los hechizos
+C 0xb0f2 su desplazamiento
+C 0xb0f4 la tabla de colores de los sprites
+C 0xb0f9 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xb0fc color 2d
+C 0xb0fe 16 lineas
+C 0xb102 h1B_smoke_screen_B100
+C 0xb104 ficha_libre: HL = una ficha de sprite libre
+C 0xb115 0xE42B Ki: rumbo
+C 0xb129 0xE8D1 los ocho sprites de los hechizos
+C 0xb12d su desplazamiento
+C 0xb12f la tabla de colores de los sprites
+C 0xb134 pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xb137 color 2d
+C 0xb139 16 lineas
+C 0xb13d h1B_smoke_screen_B13B
+C 0xb13f ficha_libre: HL = una ficha de sprite libre
+C 0xb150 0xE42B Ki: rumbo
+C 0xb164 0xE8D1 los ocho sprites de los hechizos
+C 0xb168 su desplazamiento
+C 0xb16a la tabla de colores de los sprites
+C 0xb16f pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xb172 color 2d
+C 0xb174 16 lineas
+C 0xb178 h1B_smoke_screen_B176
+C 0xb17a ficha_libre: HL = una ficha de sprite libre
+C 0xb18b 0xE42B Ki: rumbo
+C 0xb19f 0xE8D1 los ocho sprites de los hechizos
+C 0xb1a3 su desplazamiento
+C 0xb1a5 la tabla de colores de los sprites
+C 0xb1aa pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xb1ad color 2d
+C 0xb1af 16 lineas
+C 0xb1b3 h1B_smoke_screen_B1B1
+C 0xb1b5 sin_efecto: Fin de todos
+C 0xb1ba 0xEA08 Panic
+C 0xb1bd sin_efecto: Fin de todos
+C 0xb1c2 0xEA09 Rock to Mud
+C 0xb1c5 sin_efecto: Fin de todos
+C 0xb1ca 0xEA0A Wizard Lock
+C 0xb1cd sin_efecto: Fin de todos
+C 0xb1d2 0xEA0B Identify Monster I
+C 0xb1d5 sin_efecto: Fin de todos
+C 0xb1da 0xEA0C Detect Monster
+C 0xb1dd sin_efecto: Fin de todos
+C 0xb1e2 0xEA0E Detect Magic
+C 0xb1e5 sin_efecto: Fin de todos
+C 0xb1ea 0xEA0F Identify Monster II
+C 0xb1ed sin_efecto: Fin de todos
+C 0xb1f3 cura: Suma DE a la vida de Gil, sin pasar de la maxima
+C 0xb1f6 sin_efecto: Fin de todos
+C 0xb1fc cura: Suma DE a la vida de Gil, sin pasar de la maxima
+C 0xb1ff sin_efecto: Fin de todos
+C 0xb205 cura: Suma DE a la vida de Gil, sin pasar de la maxima
+C 0xb208 sin_efecto: Fin de todos
+C 0xb20b 0xE44E vida maxima de Gil (BCD)
+C 0xb20f cura: Suma DE a la vida de Gil, sin pasar de la maxima
+C 0xb212 sin_efecto: Fin de todos
+C 0xb215 0xE454 vida de Gil (BCD, bajo)
+C 0xb219 en BCD
+C 0xb21b 0xE453 vida de Gil (BCD, alto)
+C 0xb21f en BCD
+C 0xb221 cura_maxima: La maxima
+C 0xb223 0xE44E vida maxima de Gil (BCD)
+C 0xb22b sin acarreo
+C 0xb22e cura_pon: Al marcador
+C 0xb231 0xE44E vida maxima de Gil (BCD)
+C 0xb235 0xE453 vida de Gil (BCD, alto)
+C 0xb239 0xE7B2 la vida, en letras
+C 0xb23e cura_a: La primera cifra
+C 0xb244 la cifra alta
+C 0xb24a cura_b: La segunda
+C 0xb24f cura_c: La tercera
+C 0xb252 a ASCII
+C 0xb257 la cifra alta
+C 0xb25d a ASCII
+C 0xb262 0 a 15
+C 0xb264 a ASCII
+C 0xb26b mas_tiempo: Suma DE al tiempo, hasta 120
+C 0xb26e sin_efecto: Fin de todos
+C 0xb274 mas_tiempo: Suma DE al tiempo, hasta 120
+C 0xb277 sin_efecto: Fin de todos
+C 0xb27d mas_tiempo: Suma DE al tiempo, hasta 120
+C 0xb280 sin_efecto: Fin de todos
+C 0xb286 mas_tiempo: Suma DE al tiempo, hasta 120
+C 0xb289 sin_efecto: Fin de todos
+C 0xb28c 0xE9FE tiempo que queda (BCD, alto)
+C 0xb28f ¿HL = 0?
+C 0xb294 en BCD
+C 0xb298 en BCD
+C 0xb29a tiempo_120: 120
+C 0xb2a1 sin acarreo
+C 0xb2a4 tiempo_pon: Puesto
+C 0xb2aa 0xE9FE tiempo que queda (BCD, alto)
+C 0xb2b5 sin_efecto: Fin de todos
+C 0xb2b9 0xEA1F Gil envenenado
+C 0xb2bc sin_efecto: Fin de todos
+C 0xb2c0 0xEA1F Gil envenenado
+C 0xb2c3 0xEA20 Gil paralizado
+C 0xb2c6 sin_efecto: Fin de todos
+C 0xb2c9 0xE44E vida maxima de Gil (BCD)
+C 0xb2cd cura: Suma DE a la vida de Gil, sin pasar de la maxima
+C 0xb2d3 mas_tiempo: Suma DE al tiempo, hasta 120
+C 0xb2d7 0xEA1F Gil envenenado
+C 0xb2da 0xEA20 Gil paralizado
+C 0xb2dd sin_efecto: Fin de todos
+C 0xb2e0 0xE455 Gil esta fuera de la ventana
+C 0xb2e4 sin_efecto: Fin de todos
+C 0xb2e7 0xE427 Ki: X, en casillas
+C 0xb2ed ¿pasa del borde?
+C 0xb2ef trae_gil: Dos casillas a la derecha de Ki
+C 0xb2f1 da la vuelta: 128 casillas de ancho
+C 0xb2f4 0xE447 Gil: X, en casillas (0 a 127)
+C 0xb2f7 sin_efecto: Fin de todos
+C 0xb2fc 0xE41C Duo Dimension: recargar el piso
+C 0xb2ff sin_efecto: Fin de todos
+C 0xb304 0xEA10 Unseen servant
+C 0xb307 sin_efecto: Fin de todos
+C 0xb30a 0xEA11 Time Stop
+C 0xb30e time_stop_c: 32 cuadros
+C 0xb310 0xE466 los 21 enemigos (0x20 bytes cada uno)
+C 0xb319 +0x0B clase
+C 0xb31e time_stop_b: El siguiente
+C 0xb320 +0x00 vive
+C 0xb324 time_stop_b: El siguiente
+C 0xb326 +0x01 X, en casillas (0 a 127)
+C 0xb329 +0x1C X guardada
+C 0xb32c +0x02 Y, en casillas (0 a 63)
+C 0xb32f +0x1D Y guardada
+C 0xb334 time_stop_a: Apunta donde esta cada Land Archin
+C 0xb338 0xEA11 Time Stop
+C 0xb33b sin_efecto: Fin de todos
+C 0xb340 0xEA19 Identify Door
+C 0xb343 sin_efecto: Fin de todos
+C 0xb348 0xEA1A Detect Key
+C 0xb34b sin_efecto: Fin de todos
+C 0xb350 0xEA1C Find Secret Passage
+C 0xb353 sin_efecto: Fin de todos
+C 0xb358 0xEA1D Detect Magic Ladder
+C 0xb35b sin_efecto: Fin de todos
+C 0xb35e banco 3
+C 0xb360 0x67FF mapper: ventana 0x4000
+C 0xb363 0xE300 piso
+C 0xb368 x2
+C 0xb378 +0x00 X
+C 0xb37d trampas_fin: Todo por repintar
+C 0xb380 +0x02 clase
+C 0xb384 trampas_sig: El siguiente
+C 0xb38a +0x01 Y
+C 0xb38f +0x00 X
+C 0xb393 x2
+C 0xb3a1 trampas_c: Una
+C 0xb3aa trampas_b: Cuatro casillas
+C 0xb3b2 trampas_a: Los que tienen el bit 7
+C 0xb3b5 banco 0
+C 0xb3b6 0x67FF mapper: ventana 0x4000
+C 0xb3d9 0xEA21 Rock Hold I
+C 0xb3e0 wrtvdp_b1: A al registro B
+C 0xb3e3 sin_efecto: Fin de todos
+C 0xb3e8 0xEA22 Rock Hold II
+C 0xb3ef wrtvdp_b1: A al registro B
+C 0xb3f2 sin_efecto: Fin de todos
+C 0xb3f6 0xEA23 escudos anulados
+C 0xb3f9 sin_efecto: Fin de todos
+C 0xb3ff 0xE9FE tiempo que queda (BCD, alto)
+C 0xb402 0xE304 tiempo de cada piso (128 x 2, BCD)
+C 0xb405 0xE304 tiempo de cada piso (128 x 2, BCD)
+C 0xb410 sin_efecto: Fin de todos
+C 0xb415 0xE404 See Status: se ve el tiempo
+C 0xb418 sin_efecto: Fin de todos
+C 0xb41d 0xEA25 Blue Crystal Rod: nadie la lee
+C 0xb420 0xEA24 Metamorphose
+C 0xb424 sin_efecto: Fin de todos
+C 0xb428 0xEA24 Metamorphose
+C 0xb42b 0xEA21 Rock Hold I
+C 0xb42e 0xEA22 Rock Hold II
+C 0xb432 sin_efecto: Fin de todos
+C 0xb438 wrtvdp_b1: A al registro B
+C 0xb43b sin_efecto: Fin de todos
+C 0xb440 0xEA24 Metamorphose
+C 0xb447 wrtvdp_b1: A al registro B
+C 0xb44a sin_efecto: Fin de todos
+C 0xb44d 0xE427 Ki: X, en casillas
+C 0xb454 HL un bit a la derecha...
+C 0xb45e menos de 0x0B: muro
+C 0xb460 sin_efecto: Fin de todos
+C 0xb465 0xEB7F marcas puestas
+C 0xb469 sin_efecto: Fin de todos
+C 0xb46e 0xEB6E Extrasensory Hearing
+C 0xb471 sin_efecto: Fin de todos
+C 0xb474 banco 0
+C 0xb475 0x67FF mapper: ventana 0x4000
+C 0xb479 0xE42E MP de Ki, la suya
+C 0xb47c sin acarreo
+C 0xb47f gasta_mp_a: Puesta
+C 0xb484 0xE42E MP de Ki, la suya
+C 0xb48d 0xE8D1 los ocho sprites de los hechizos
+C 0xb494 ficha_libre_a: Una
+C 0xb49f 0xE8D1 los ocho sprites de los hechizos
+C 0xb4a4 hay_dos_b: Ocupada
+C 0xb4a9 hay_dos_a: Una
+C 0xb4b4 0xE8D1 los ocho sprites de los hechizos
+C 0xb4b9 hay_cuatro_b: Ocupada
+C 0xb4be hay_cuatro_a: Una
+C 0xb542 0xE40E hechizo elegido
+C 0xb547 x2
+C 0xb558 0x67FF mapper: ventana 0x4000
+C 0xb55b 0xE9F3 banco puesto en 0x4000
+C 0xb55e pon_vram_b1: Prepara la VRAM para escribir en DE
+C 0xb567 ¿HL = 0?
+C 0xb569 nombre_hechizo_b: Ya
+C 0xb56b x2
+C 0xb56c x4
+C 0xb56d x8
+C 0xb582 al siguiente
+C 0xb586 nombre_hechizo_a: Un numero de casilla
+C 0xb589 banco 0
+C 0xb58a 0x67FF mapper: ventana 0x4000
+C 0xb58d 0xE9F3 banco puesto en 0x4000
+C 0xb592 el puerto de control del VDP
+C 0xb594 los dos bits altos de la direccion
+C 0xb59b R#14
+C 0xb59f la baja
+C 0xb5a3 para escribir
+C 0xb5a5 y la alta
+C 0xb5a7 queda el puerto de datos
+C 0xb5ac el registro R: azar
+C 0xb5b1 azar_a_b1: Otro, hasta que valga
+C 0xb5b4 0xE301 puntero del azar

@@ -1,0 +1,99 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Return of Ishtar - desensamblado comentado</title>
+<style>
+:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
+  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;
+  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}
+:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;
+  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;
+  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;
+  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.w{max-width:1120px;margin:0 auto}
+.n{max-width:68ch}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+a{color:var(--cyan)}
+img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  padding:4rem 0 2rem;text-align:center}
+header.top img{width:min(100%,642px)}
+.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
+.claim b{color:var(--tinta);font-weight:400}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}
+.ficha b{color:var(--rojo);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}
+nav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  margin-bottom:1rem}
+section{margin-top:4.5rem;scroll-margin-top:1rem}
+section>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}
+.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cifra{background:var(--panel);padding:1.1rem}
+.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}
+.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}
+.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}
+.hall p{margin:0 0 1rem}
+pre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;
+  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}
+.par{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}
+.par figure{margin:0}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;
+  overflow-x:auto}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}
+th{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;color:var(--oro)}
+.nivel{margin-top:2rem}
+.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.nivel em{color:var(--cyan);font-style:normal}
+.sep{color:var(--suave);margin:0 .6rem}
+.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}
+.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;
+  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}
+.dir{font-variant-numeric:tabular-nums;color:var(--verde)}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+  color:var(--suave);font-size:12px}
+
+/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un
+   100% mal leido hace mas dano que no ponerlo. */
+.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;
+  padding:1rem 1.2rem;max-width:900px;border-radius:4px}
+.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin:1.5rem 0}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid var(--linea);border-radius:3px}
+.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
+td audio{min-width:270px}
+audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
+</style>
+<header class="top">
+  <img src="data:image/png;base64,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" alt="The Return of Ishtar">
+  <p class="claim">Ki y Gil bajan los 128 pisos de la torre con 64 hechizos en la mano. El cartucho entero, 256 KB, desmontado y comentado: los 128 planos con sus enemigos y a d&oacute;nde lleva cada puerta, qu&eacute; hace de verdad cada hechizo, los 65 enemigos, diez cofres escondidos, 122 llaves falsas y una palabra de paso que da 65.535 de MP. Todas las im&aacute;genes y los sonidos salen de leer la ROM o de ejecutarla.</p>
+  <p class="ficha">Namcot - <b>1988</b> - MegaROM de <b>256 KB</b> - <b>MSX2</b> - Volcado <b>d17acc97...</b></p>
+</header>
+<p class="ficha" style="border:1px solid var(--oro);padding:.8em 1em;margin:1.5em 0">
+<b>Aqu&iacute; no hay capturas.</b> Cada imagen sale de <b>leer la ROM</b> o de <b>ejecutarla</b> en un Z80 escrito en Python. Los 128 planos, montados desde los datos, son id&eacute;nticos a los que monta el cartucho en marcha.</p>
+<nav><a href="LA-PARTIDA.html">La partida</a><a href="LA-TORRE.html">La torre</a><a href="LOS-HECHIZOS.html">Los hechizos</a><a href="LOS-ENEMIGOS.html">Los enemigos</a><a href="LOS-TEXTOS.html">Los textos</a><a href="EL-SONIDO.html">El sonido</a><span style="opacity:.35">|</span><a href="SECRETOS.html">Secretos y restos</a><span style="opacity:.35">|</span><a href="POR-DENTRO.html">Por dentro</a><a href="../" style="margin-left:auto;color:var(--oro)">In English</a></nav>
+<section id="numbers">
+  <h2>El cartucho en cifras</h2>
+  <div class="cifras"><div class="cifra"><b>100 %</b><span>del binario explicado</span></div><div class="cifra"><b>2.336</b><span>rutinas y etiquetas</span></div><div class="cifra"><b>52,3 %</b><span>del listado comentado</span></div><div class="cifra"><b>39.876</b><span>bytes de código</span></div><div class="cifra"><b>222.268</b><span>bytes de datos</span></div><div class="cifra"><b>0</b><span>bytes sin identificar</span></div></div>
+</section>
+<section id="pages"><h2>Lo que hay dentro</h2><div class="hall"><h3>El juego</h3><ul><li><a href="LA-PARTIDA.html">La partida</a>: los mandos para uno o dos, la vida, la MP, el tiempo, c&oacute;mo se hace fuerte Ki, c&oacute;mo se guarda y el final.</li><li><a href="LA-TORRE.html">La torre</a>: los 128 pisos, con su plano, sus enemigos y a d&oacute;nde lleva cada puerta.</li><li><a href="LOS-HECHIZOS.html">Los hechizos</a>: los 64: lo que cuestan, cu&aacute;ndo se aprenden y lo que hacen de verdad.</li><li><a href="LOS-ENEMIGOS.html">Los enemigos</a>: las 65 clases, en movimiento, con su vida y lo que dan.</li><li><a href="LOS-TEXTOS.html">Los textos</a>: la historia, el reparto, el equipo y todos los mensajes, traducidos.</li><li><a href="EL-SONIDO.html">El sonido</a>: las 13 m&uacute;sicas y los 23 efectos, en MP3.</li></ul></div><div class="hall"><h3>Curiosidades</h3><ul><li><a href="SECRETOS.html">Secretos y restos</a>: cofres, llaves y puertas falsas, la mejor palabra de paso, hechizos que no hacen nada y fallos.</li></ul></div><div class="hall"><h3>Por dentro</h3><ul><li><a href="POR-DENTRO.html">Por dentro</a>: los bancos, c&oacute;mo cabe un piso en 64 bytes, el desplazamiento, los enemigos y c&oacute;mo rehacer la ROM.</li></ul></div></section>
+<footer><p>Esto es trabajo de documentación y preservación: el código y los gráficos siguen siendo de sus autores y de Namcot, y la imagen del cartucho no se distribuye.</p></footer>

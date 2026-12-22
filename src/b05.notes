@@ -1,0 +1,8 @@
+# Banco 0x05: datos.
+D 0x8000 0x9C00 ADORNOS_2  Los adornos: las casillas de las clases 0x39 a 0x46, 16 por clase
+D 0x9C00 0xA000 CASILLAS_FIN  El cofre cerrado y el cofre abierto
+D 0xA000 0xC000 ICONOS  Los dibujos de los 64 hechizos, de 16 x 16
+F 0x8000 4
+F 0x9C00 4
+F 0xA000 8
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
